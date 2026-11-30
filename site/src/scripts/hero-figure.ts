@@ -56,6 +56,9 @@ export async function mountHeroFigure(root: HTMLElement, ui: HeroFigureUI) {
   const canvas = root.querySelector<HTMLCanvasElement>('[data-hf-canvas]')!;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // no WebGL2 → the UI's static list takes over (without three's console errors)
+  if (!document.createElement('canvas').getContext('webgl2')) throw new Error('webgl2 unavailable');
+
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;

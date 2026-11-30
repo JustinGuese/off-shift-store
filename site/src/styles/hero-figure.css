@@ -537,6 +537,7 @@
     width: auto;
     margin-top: var(--space-3);
     padding: var(--space-5);
+    scroll-margin-bottom: 4.5rem; /* clear the fixed day-cycle clock pill */
   }
 
   @keyframes hfCardIn {
@@ -566,8 +567,16 @@
 .hf--static .hf__spots {
   position: static;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+@media (min-width: 1024px) {
+  .hf--static {
+    grid-column: 8 / 13;
+    margin-right: 0;
+  }
 }
 
 .hf--static .hf__spot {
@@ -579,8 +588,9 @@
   visibility: visible;
 }
 
-.hf--static .hf__spot-label {
-  opacity: 1;
+.hf--static .hf__spot-label,
+.hf--static.hf--has-selection .hf__spot-label {
+  opacity: 1 !important;
   translate: none;
 }
 
