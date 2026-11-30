@@ -1,0 +1,164 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/shop/Gallery.astro';
+import Price from '../../components/shop/Price.astro';
+import BuyButton from '../../components/shop/BuyButton.astro';
+import KitUpsell from '../../components/shop/KitUpsell.astro';
+import { catalog, bundleSavings, type CatalogItem } from '../../data/catalog';
+import '../../styles/shop.css';
+
+export async function getStaticPaths() {
+  return catalog.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: CatalogItem;
+}
+
+const { item } = Astro.props;
+const savings = item.kind === 'bundle' ? bundleSavings(item) : 0;
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: item.name,
+  description: item.description.join(' '),
+  image: item.images.map((img) => new URL(img, 'https://off-shift.example').toString()),
+  offers: {
+    '@type': 'Offer',
+    price: item.priceUsd.toFixed(2),
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url: `https://off-shift.example/shop/${item.slug}`,
+  },
+};
+---
+
+<Base
+  title={`${item.name} — Off-Shift`}
+  description={item.tagline || item.story}
+  image={item.images[0]}
+  phase={item.phase}
+  schemas={[productSchema]}
+>
+  <div class="product-page">
+    <!-- Breadcrumb navigation -->
+    <nav class="shop-breadcrumb" aria-label="Breadcrumb">
+      <a href="/shop">← The evening routine</a>
+      <span class="shop-breadcrumb__sep">/</span>
+      <span class="shop-breadcrumb__current">{item.name}</span>
+    </nav>
+
+    <!-- Product Hero (Gallery + Purchase Info) -->
+    <div class="product-hero">
+      <Gallery images={item.images} alt={item.name} />
+
+      <div class="product-details">
+        <div class="product-meta-badge">
+          <span class="product-ritual-time">{item.ritualTime}</span>
+          <span class="product-chapter-title">{item.chapterTitle}</span>
+        </div>
+
+        <h1 class="product-title">{item.name}</h1>
+        <p class="product-tagline">{item.tagline}</p>
+
+        <!-- Purchase Box -->
+        <div class="product-purchase-box">
+          <div class="product-price-row">
+            <Price value={item.priceUsd} />
+            {savings > 0 && (
+              <span class="bundle-savings-pill">
+                Save ${savings.toFixed(2)}
+              </span>
+            )}
+          </div>
+
+          <BuyButton slug={item.slug} price={item.priceUsd} />
+
+          <p class="product-shipping-note">
+            Free US standard shipping · 7–13 business days · 30-day return window
+          </p>
+        </div>
+
+        <!-- Story / Description -->
+        <div class="product-story-block">
+          {item.description.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+
+        <!-- How to Use -->
+        {item.howToUse && item.howToUse.length > 0 && (
+          <div class="product-section-block">
+            <h2 class="product-section-heading">How to use</h2>
+            <ol class="product-steps">
+              {item.howToUse.map((step) => (
+                <li>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
+        <!-- Specifications Table -->
+        {item.specs && item.specs.length > 0 && (
+          <div class="product-section-block">
+            <h2 class="product-section-heading">Specifications</h2>
+            <table class="specs-table">
+              <tbody>
+                {item.specs.map((spec) => (
+                  <tr>
+                    <th scope="row">{spec.label}</th>
+                    <td>{spec.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <!-- In the Box -->
+        {item.inBox && item.inBox.length > 0 && (
+          <div class="product-section-block">
+            <h2 class="product-section-heading">In the box</h2>
+            <ul class="in-box-list">
+              {item.inBox.map((boxItem) => (
+                <li>{boxItem}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <!-- Shipping & Returns Block -->
+        <div class="product-section-block">
+          <h2 class="product-section-heading">Shipping & returns</h2>
+          <div class="shipping-block">
+            <div class="shipping-detail-item">
+              <strong>Free US standard shipping</strong>
+              <span>Dispatched from our partner warehouse; delivered in 7–13 business days with tracking.</span>
+            </div>
+            <div class="shipping-detail-item">
+              <strong>30-day returns</strong>
+              <span>If a tool is not right for your routine, return it within 30 days of delivery.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honest Product Note -->
+        <div class="product-disclaimer">
+          <p class="product-disclaimer__title">Comfort tools, not medical devices</p>
+          <p class="product-disclaimer__text">
+            Off-Shift products are designed for everyday sensory calm, desk breaks, and evening relaxation rituals.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kit Upsell Section -->
+    <KitUpsell item={item} />
+  </div>
+</Base>

@@ -1,0 +1,70 @@
+---
+---
+<header class="site-header">
+  <div class="site-header__container">
+    <a href="/" class="site-header__logo" aria-label="Off-Shift Home">
+      Off-Shift
+    </a>
+    <nav class="site-header__nav" aria-label="Main Navigation">
+      <a href="/#evening" class="site-header__link">The routine</a>
+      <a href="/shop" class="site-header__link">Shop</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background-color: color-mix(in oklch, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--border);
+    transition: background-color var(--duration-luxurious) var(--ease-smooth),
+                border-color var(--duration-luxurious) var(--ease-smooth);
+  }
+
+  .site-header__container {
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: var(--space-4) var(--space-6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-header__logo {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+    transition: opacity var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .site-header__logo:hover {
+    opacity: 0.85;
+  }
+
+  .site-header__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .site-header__link {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .site-header__link:hover {
+    color: var(--ink);
+  }
+</style>

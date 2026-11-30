@@ -1,0 +1,121 @@
+---
+interface Props {
+  images: string[];
+  alt: string;
+}
+
+const { images, alt } = Astro.props;
+const displayImages = images.length > 0 ? images : ['/img/products/posture-brace/01.jpg'];
+const mainImage = displayImages[0];
+---
+
+<div class="gallery" data-gallery>
+  <div class="gallery__stage">
+    <div class="gallery__plinth">
+      <img
+        src={mainImage}
+        alt={alt}
+        width="600"
+        height="600"
+        class="gallery__main-image"
+        data-gallery-main
+      />
+    </div>
+  </div>
+
+  {displayImages.length > 1 && (
+    <div
+      class="gallery__thumbnails"
+      role="tablist"
+      aria-label={`${alt} image gallery`}
+    >
+      {displayImages.map((img, idx) => (
+        <button
+          type="button"
+          role="tab"
+          class={`gallery__thumb ${idx === 0 ? 'is-active' : ''}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-label={`View image ${idx + 1} of ${displayImages.length}`}
+          data-thumb-src={img}
+          data-thumb-index={idx}
+          tabindex={idx === 0 ? 0 : -1}
+        >
+          <span class="gallery__thumb-plinth">
+            <img
+              src={img}
+              alt=""
+              width="100"
+              height="100"
+              loading="lazy"
+              decoding="async"
+              class="gallery__thumb-image"
+            />
+          </span>
+        </button>
+      ))}
+    </div>
+  )}
+</div>
+
+<script>
+  function setupGalleries() {
+    const galleries = document.querySelectorAll<HTMLElement>('[data-gallery]');
+
+    galleries.forEach((gallery) => {
+      const mainImg = gallery.querySelector<HTMLImageElement>('[data-gallery-main]');
+      const thumbs = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-thumb-src]'));
+
+      if (!mainImg || thumbs.length === 0) return;
+
+      function selectThumb(thumb: HTMLButtonElement) {
+        thumbs.forEach((t) => {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('tabindex', '-1');
+        });
+
+        thumb.classList.add('is-active');
+        thumb.setAttribute('aria-selected', 'true');
+        thumb.setAttribute('tabindex', '0');
+
+        const src = thumb.dataset.thumbSrc;
+        if (src && mainImg) {
+          mainImg.src = src;
+        }
+      }
+
+      thumbs.forEach((thumb, index) => {
+        thumb.addEventListener('click', () => {
+          selectThumb(thumb);
+        });
+
+        thumb.addEventListener('keydown', (e) => {
+          let nextIndex = -1;
+
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            nextIndex = (index + 1) % thumbs.length;
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            nextIndex = (index - 1 + thumbs.length) % thumbs.length;
+          } else if (e.key === 'Home') {
+            nextIndex = 0;
+          } else if (e.key === 'End') {
+            nextIndex = thumbs.length - 1;
+          }
+
+          if (nextIndex >= 0) {
+            e.preventDefault();
+            const targetThumb = thumbs[nextIndex];
+            if (targetThumb) {
+              targetThumb.focus();
+              selectThumb(targetThumb);
+            }
+          }
+        });
+      });
+    });
+  }
+
+  // Initialize on load and on astro page updates
+  setupGalleries();
+  document.addEventListener('astro:page-load', setupGalleries);
+</script>

@@ -1,0 +1,81 @@
+---
+import { bundles, bundleSavings } from '../../data/catalog';
+import Price from '../shop/Price.astro';
+import BuyButton from '../shop/BuyButton.astro';
+---
+<section
+  class="story-chapter story-kits"
+  data-time="23:00"
+  data-phase="night"
+  aria-labelledby="kits-heading"
+>
+  <div class="story-chapter__ambient-time" aria-hidden="true">23:00</div>
+
+  <div class="story-kits__header">
+    <div class="story-meta" style="justify-content: center;">
+      <span class="story-meta__time">23:00</span>
+      <span class="story-meta__dot"></span>
+      <span class="story-meta__tag">Chapter 09 · Ritual Bundles</span>
+    </div>
+    <h2 id="kits-heading" class="story-title" style="font-size: var(--text-5xl); margin-bottom: var(--space-4);">
+      Build your evening.
+    </h2>
+    <p class="story-copy" style="margin: 0 auto;">
+      Paired essentials for computer workers. Honest savings compared to separate purchases.
+    </p>
+  </div>
+
+  <div class="story-kits__grid">
+    {bundles.map((kit) => {
+      const savings = bundleSavings(kit);
+      return (
+        <article class="story-kit-card">
+          <div class="story-kit-card__images">
+            {kit.images.slice(0, 2).map((img, idx) => (
+              <div class="story-kit-card__plinth">
+                <img
+                  src={img}
+                  alt={`${kit.name} tool ${idx + 1}`}
+                  width="400"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em;">
+              Complete Set
+            </span>
+            {savings > 0 && (
+              <span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-soft); background: color-mix(in oklch, var(--ink) 8%, transparent); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm);">
+                Save ${savings.toFixed(2)}
+              </span>
+            )}
+          </div>
+
+          <h3 style="font-family: var(--font-serif); font-size: var(--text-2xl); color: var(--ink); margin-bottom: var(--space-2);">
+            <a href={`/shop/${kit.slug}`} style="text-decoration: none; color: inherit;">
+              {kit.name}
+            </a>
+          </h3>
+
+          <p style="font-family: var(--font-sans); font-size: var(--text-sm); line-height: 1.6; color: var(--ink-soft); margin-bottom: var(--space-6); flex-grow: 1;">
+            {kit.story}
+          </p>
+
+          <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--space-4);">
+            <Price value={kit.priceUsd} />
+            <a href={`/shop/${kit.slug}`} style="font-family: var(--font-sans); font-size: var(--text-xs); color: var(--ink-soft); text-decoration: underline;">
+              View set contents →
+            </a>
+          </div>
+
+          <BuyButton slug={kit.slug} price={kit.priceUsd} label={`Get the Kit — $${kit.priceUsd.toFixed(2)}`} />
+        </article>
+      );
+    })}
+  </div>
+</section>

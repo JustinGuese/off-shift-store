@@ -1,0 +1,175 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { startCheckout } from '../src/lib/checkout';
+import { apiUrl, FUNNEL_SITE } from '../src/config/site';
+
+describe('startCheckout', () => {
+  const initialUrl = 'https://off-shift.example/products/posture-brace';
+
+  beforeEach(() => {
+    vi.stubGlobal('location', {
+      href: initialUrl,
+    });
+    document.cookie = '';
+    delete (window as unknown as { fbq?: unknown }).fbq;
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('posts exact body to apiUrl(/v1/checkout/session) and redirects window.location.href on 200', async () => {
+    document.cookie = '_fbp=fb.1.1680000000.123456789';
+    document.cookie = '_fbc=fb.1.1680000000.987654321';
+
+    const checkoutUrl = 'https://checkout.stripe.com/c/pay/cs_test_session123';
+    let requestUrl: string | undefined;
+    let requestOptions: RequestInit | undefined;
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, options: RequestInit) => {
+        requestUrl = url;
+        requestOptions = options;
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ url: checkoutUrl }),
+        } as unknown as Response;
+      })
+    );
+
+    const result = await startCheckout('posture-brace');
+
+    expect(result).toEqual({ ok: true });
+    expect(requestUrl).toBe(apiUrl('/v1/checkout/session'));
+    expect(requestOptions?.method).toBe('POST');
+    expect(requestOptions?.headers).toEqual({ 'Content-Type': 'application/json' });
+
+    const body = JSON.parse(requestOptions?.body as string);
+    expect(body).toEqual({
+      site: FUNNEL_SITE,
+      produkt: 'posture-brace',
+      event_id: expect.stringMatching(
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+      ),
+      fbp: 'fb.1.1680000000.123456789',
+      fbc: 'fb.1.1680000000.987654321',
+      page: initialUrl,
+    });
+
+    expect(window.location.href).toBe(checkoutUrl);
+  });
+
+  it('calls fbq with the same eventID as the posted event_id when window.fbq exists', async () => {
+    const fbqMock = vi.fn();
+    window.fbq = fbqMock;
+
+    let capturedEventId: string | undefined;
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, options: RequestInit) => {
+        const body = JSON.parse(options.body as string);
+        capturedEventId = body.event_id;
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ url: 'https://checkout.stripe.com/c/pay/cs_test_abc' }),
+        } as unknown as Response;
+      })
+    );
+
+    const result = await startCheckout('neck-massager');
+
+    expect(result).toEqual({ ok: true });
+    expect(capturedEventId).toBeDefined();
+    expect(fbqMock).toHaveBeenCalledTimes(1);
+    expect(fbqMock).toHaveBeenCalledWith(
+      'track',
+      'InitiateCheckout',
+      { content_name: 'neck-massager', currency: 'USD' },
+      { eventID: capturedEventId }
+    );
+  });
+
+  it('returns 404 message when server responds with 404', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        return {
+          ok: false,
+          status: 404,
+          json: async () => ({ message: 'Not found' }),
+        } as unknown as Response;
+      })
+    );
+
+    const result = await startCheckout('non-existent-product');
+
+    expect(result).toEqual({
+      ok: false,
+      message: "This item isn't available right now.",
+    });
+    expect(window.location.href).toBe(initialUrl);
+  });
+
+  it('returns generic message when server responds with 503', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        return {
+          ok: false,
+          status: 503,
+          json: async () => ({ message: 'Service unavailable' }),
+        } as unknown as Response;
+      })
+    );
+
+    const result = await startCheckout('posture-brace');
+
+    expect(result).toEqual({
+      ok: false,
+      message: 'Checkout is temporarily unavailable. Please try again.',
+    });
+    expect(window.location.href).toBe(initialUrl);
+  });
+
+  it('returns generic message on other error responses (e.g. 500)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        return {
+          ok: false,
+          status: 500,
+          json: async () => ({ message: 'Internal server error' }),
+        } as unknown as Response;
+      })
+    );
+
+    const result = await startCheckout('posture-brace');
+
+    expect(result).toEqual({
+      ok: false,
+      message: 'Checkout is temporarily unavailable. Please try again.',
+    });
+    expect(window.location.href).toBe(initialUrl);
+  });
+
+  it('returns generic message on fetch network error/rejection', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new Error('Network failure');
+      })
+    );
+
+    const result = await startCheckout('posture-brace');
+
+    expect(result).toEqual({
+      ok: false,
+      message: 'Checkout is temporarily unavailable. Please try again.',
+    });
+    expect(window.location.href).toBe(initialUrl);
+  });
+});

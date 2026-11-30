@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+import Clock from '../components/story/Clock.astro';
+import Hero from '../components/story/Hero.astro';
+import Beat from '../components/story/Beat.astro';
+import ClockOut from '../components/story/ClockOut.astro';
+import Ritual from '../components/story/Ritual.astro';
+import GlowRitual from '../components/story/GlowRitual.astro';
+import Kits from '../components/story/Kits.astro';
+import StraightTalk from '../components/story/StraightTalk.astro';
+import Faq from '../components/story/Faq.astro';
+
+import { getItem, products } from '../data/catalog';
+import { site } from '../config/site';
+
+import '../styles/story.css';
+
+const postureBrace = getItem('posture-brace')!;
+const neckMassager = getItem('neck-massager')!;
+const scalpMassager = getItem('scalp-massager')!;
+const redLightMask = getItem('red-light-mask')!;
+const heatedEyeMask = getItem('heated-eye-mask')!;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/og-image.svg`,
+  description: site.description,
+};
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Off-Shift Evening Routine Collection',
+  itemListElement: products.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Product',
+      name: item.name,
+      description: item.tagline,
+      url: `${site.url}/shop/${item.slug}`,
+      image: `${site.url}${item.images[0]}`,
+      offers: {
+        '@type': 'Offer',
+        price: item.priceUsd.toFixed(2),
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+      },
+    },
+  })),
+};
+
+const pageSchemas = [organizationSchema, itemListSchema];
+---
+<Base
+  title="Off-Shift — Five small tools for the hours after the laptop closes"
+  description="A scroll-driven evening routine for screen workers. Five tactile tools to ease tight muscles, rest tired eyes, and slow down before sleep."
+  phase="morning"
+  schemas={pageSchemas}
+>
+  <div class="story-container">
+    <Clock />
+
+    {/* Chapter 0: 09:00 Morning - Hero */}
+    <Hero />
+
+    {/* Chapter 1: 11:40 Morning - The lean (Posture brace) */}
+    <Beat
+      time={postureBrace.ritualTime}
+      phase={postureBrace.phase}
+      chapterNumber="Chapter 01"
+      title={postureBrace.chapterTitle}
+      headline="The lean."
+      copy={postureBrace.story}
+      product={postureBrace}
+      imageLoading="eager"
+    />
+
+    {/* Chapter 2: 14:15 Afternoon - The knot (Tease neck massager) */}
+    <Beat
+      time="14:15"
+      phase="afternoon"
+      chapterNumber="Chapter 02"
+      title="The knot"
+      headline="The knot."
+      copy="By mid-afternoon, quiet tension gathers at the base of the skull. The workday isn't over yet, but evening relief is already mapped out."
+      teaserProduct={neckMassager}
+      teaserTargetId="evening"
+    />
+
+    {/* Chapter 3: 16:50 Afternoon - The stare (Tease eye mask) */}
+    <Beat
+      time="16:50"
+      phase="afternoon"
+      chapterNumber="Chapter 03"
+      title="The stare"
+      headline="The stare."
+      copy="Eyes locked at arm's length since breakfast. Monitors emit a relentless glare as the final meetings wind down."
+      teaserProduct={heatedEyeMask}
+      teaserTargetId="evening"
+    />
+
+    {/* Chapter 4: 18:00 Dusk - Clock out (Anchor: #evening) */}
+    <ClockOut />
+
+    {/* Chapter 5: 18:30 Dusk - Ritual: warmth (Neck massager) */}
+    <Ritual
+      product={neckMassager}
+      chapterNumber="Chapter 05"
+      imageLoading="eager"
+    />
+
+    {/* Chapter 6: 21:00 Evening - Ritual: slow down (Scalp massager) */}
+    <Ritual
+      product={scalpMassager}
+      chapterNumber="Chapter 06"
+      reverse={true}
+      imageLoading="lazy"
+    />
+
+    {/* Chapter 7: 22:00 Glow - The glow (LED red light mask, Climax) */}
+    <GlowRitual
+      product={redLightMask}
+    />
+
+    {/* Chapter 8: 22:30 Night - Ritual: lights out (Heated eye mask) */}
+    <Ritual
+      product={heatedEyeMask}
+      chapterNumber="Chapter 08"
+      reverse={true}
+      imageLoading="lazy"
+    />
+
+    {/* Chapter 9: 23:00 Night - Kits (Desk Relief Kit, Wind-Down Kit) */}
+    <Kits />
+
+    {/* Chapter 10: Straight talk */}
+    <StraightTalk />
+
+    {/* Chapter 11: FAQ */}
+    <Faq />
+  </div>
+
+  <script>
+    import '../scripts/daycycle';
+  </script>
+</Base>
