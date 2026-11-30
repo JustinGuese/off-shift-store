@@ -67,7 +67,7 @@ export const catalog: CatalogItem[] = [
     phase: 'dusk',
     chapterTitle: 'Ritual: warmth',
     tagline: 'Targeted soothing warmth and gentle rhythmic pulses',
-    story: 'End the workday with fifteen minutes of soothing warmth. Gentle micro-current pulses ease tightness after hours at the keyboard.',
+    story: 'Laptop shut. Fifteen minutes of warmth and gentle pulses where the day collected, right at the base of your neck.',
     description: [
       'When the laptop closes, give your neck the transition it deserves. This ergonomic collar rests lightly around your shoulders, delivering gentle rhythmic micro-current pulses through dual contact pads.',
       'Built-in heating warms within seconds to provide cozy, comforting heat directly against the nape of your neck.',
@@ -143,7 +143,7 @@ export const catalog: CatalogItem[] = [
     phase: 'glow',
     chapterTitle: 'The glow',
     tagline: 'Seven tones of light to drench your evening wind-down',
-    story: 'The climax of the evening routine. Drench your skin in warm ambient wavelengths before sleep.',
+    story: 'Ten minutes, eyes closed, phone face-down. Seven tones of soft light and nothing left to answer.',
     description: [
       'Our hero evening ritual piece. Designed for quiet bedtime hours, this full-coverage light mask wraps the face and neck in calming wavelengths.',
       'Equipped with 142 integrated LEDs—90 across the facial shield and 52 along the neck collar—it offers seven selectable light tones controlled by a single intuitive button.',
@@ -179,7 +179,7 @@ export const catalog: CatalogItem[] = [
     phase: 'night',
     chapterTitle: 'Ritual: lights out',
     tagline: 'Constant soothing warmth and complete darkness',
-    story: 'Rest tired eyes behind total darkness and soothing warmth. The final step before deep sleep.',
+    story: 'Warmth over closed eyes, total darkness, and a timer that switches itself off. The last thing before lights out.',
     description: [
       'After eight hours of monitor glare, grant your eyes complete sensory rest. This contoured velvet eye mask pairs total light blackout with comforting, constant warmth.',
       'Maintains a steady temperature of approximately 45°C across the eye contours, accompanied by gentle vibration modes to soothe screen fatigue.',
