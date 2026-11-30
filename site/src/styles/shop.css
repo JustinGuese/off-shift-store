@@ -147,16 +147,6 @@
   }
 }
 
-.shop-grid--kits {
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 768px) {
-  .shop-grid--kits {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 /* ---------------------------------------------------- */
 /* Product Detail Layout                                */
 /* ---------------------------------------------------- */

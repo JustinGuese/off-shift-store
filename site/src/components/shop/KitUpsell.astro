@@ -1,8 +1,7 @@
 ---
 import type { CatalogItem } from '../../data/catalog';
-import { bundles, getItem, bundleSavings } from '../../data/catalog';
-import Price from './Price.astro';
-import BuyButton from './BuyButton.astro';
+import { bundles, getItem } from '../../data/catalog';
+import NightOffTable from './NightOffTable.astro';
 
 interface Props {
   item: CatalogItem;
@@ -25,54 +24,14 @@ const includedProducts = item.kind === 'bundle' && item.includes
   <section class="kit-upsell" aria-labelledby="kit-upsell-heading">
     <div class="kit-upsell__header">
       <h2 id="kit-upsell-heading" class="kit-upsell__title">
-        Build the complete evening routine
+        Make it a night off
       </h2>
       <p class="kit-upsell__subhead">
-        Save when you pair this tool with its complementary evening ritual step.
+        This piece comes in Night Off {new Intl.ListFormat('en', { type: 'conjunction' }).format(matchingBundles.map((b) => b.size!))}. The bigger the size, the more you keep.
       </p>
     </div>
 
-    {matchingBundles.map((bundle) => {
-      const savings = bundleSavings(bundle);
-      const bundleImage = bundle.images[0];
-
-      return (
-        <div class="kit-upsell__card">
-          <div class="kit-upsell__plinth">
-            {bundleImage ? (
-              <img
-                src={bundleImage}
-                alt={bundle.name}
-                width="240"
-                height="240"
-                loading="lazy"
-                decoding="async"
-                class="kit-upsell__image"
-              />
-            ) : null}
-          </div>
-
-          <div class="kit-upsell__content">
-            <div class="kit-upsell__badge-row">
-              <span class="bundle-savings-pill">Save ${savings.toFixed(2)} when bundled</span>
-            </div>
-
-            <h3 class="kit-upsell__name">{bundle.name}</h3>
-            <p class="kit-upsell__desc">{bundle.tagline}</p>
-
-            <div class="kit-upsell__footer">
-              <Price value={bundle.priceUsd} />
-              <div class="kit-upsell__actions">
-                <a href={`/shop/${bundle.slug}`} class="kit-upsell__link">
-                  View kit details →
-                </a>
-                <BuyButton slug={bundle.slug} price={bundle.priceUsd} />
-              </div>
-            </div>
-          </div>
-        </div>
-      );
-    })}
+    <NightOffTable highlight={item.slug} />
   </section>
 )}
 
@@ -83,7 +42,7 @@ const includedProducts = item.kind === 'bundle' && item.includes
         Tools included in this kit
       </h2>
       <p class="kit-upsell__subhead">
-        Everything you need for an intentional, seamless screen-worker wind-down.
+        Every piece is also sold on its own. <a href="/shop#night-off">Compare S, M and L</a>.
       </p>
     </div>
 

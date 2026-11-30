@@ -17,6 +17,7 @@ export interface CatalogItem {
   inBox: string[];
   images: string[];          // public paths, best first (from cj-manifest.json)
   includes?: string[];       // bundles only: product slugs
+  size?: 'S' | 'M' | 'L';    // bundles only: Night Off size
 }
 
 export const catalog: CatalogItem[] = [
@@ -209,74 +210,121 @@ export const catalog: CatalogItem[] = [
     ],
   },
   {
-    slug: 'desk-relief-kit',
+    slug: 'night-off-s',
     kind: 'bundle',
-    name: 'Desk Relief Kit',
+    size: 'S',
+    name: 'Night Off S',
     priceUsd: 54.99,
     ritualTime: '23:00',
     phase: 'night',
-    chapterTitle: 'Kits',
-    tagline: 'Neck massager and smart posture sensor bundled together',
-    story: 'From afternoon desk focus to post-work neck warmth. Two paired essentials for computer workers.',
+    chapterTitle: 'Night Off',
+    tagline: 'For when today ran long.',
+    story: 'Warmth for the neck when the laptop shuts, warmth for the eyes when the lights go out.',
     description: [
-      'The complete daytime-to-evening desk solution. Pair daytime posture awareness with evening thermal pulse relaxation.',
-      'Includes the Smart Posture Reminder to guide your workday sitting habits and the EMS Pulse Neck Massager to unwind neck stiffness as soon as your workday wraps up.',
-      'Enjoy significant bundle savings compared to individual purchases, backed by honest shipping and easy 30-day returns.',
+      'The small one. Two pieces for the two moments that matter most: right after work, and right before sleep.',
+      'The EMS Pulse Neck Massager for fifteen warm minutes when the laptop closes. The Heated Blackout Eye Mask for the last fifteen minutes of the day.',
+      'Shipped together, free US shipping, 30-day returns.',
     ],
     howToUse: [
-      'Wear the Smart Posture Reminder during daytime screen hours to remain mindful of posture.',
-      'After closing your laptop, switch to the EMS Pulse Neck Massager for 15 minutes of warmth and gentle pulses.',
+      'Laptop shut: neck massager on, lowest setting, fifteen minutes.',
+      'Lights out: heated eye mask on. It switches itself off after fifteen minutes.',
     ],
     specs: [
-      { label: 'Includes', value: 'EMS Pulse Neck Massager + Smart Posture Reminder' },
-      { label: 'Savings', value: '$9.99 off separate purchase price' },
+      { label: 'Includes', value: 'EMS Pulse Neck Massager + Heated Blackout Eye Mask' },
       { label: 'Shipping', value: 'Free US standard shipping (7–13 business days)' },
     ],
     inBox: [
       'EMS Pulse Neck Massager x1',
-      'Smart Posture Reminder x1',
-      'USB charging accessories and manuals',
+      'Heated Blackout Eye Mask x1',
+      'Gel cold pack insert, USB cables and manuals',
     ],
     images: [
       '/img/products/neck-massager/01.jpg',
-      '/img/products/posture-brace/01.jpg',
+      '/img/products/heated-eye-mask/01.jpg',
     ],
-    includes: ['neck-massager', 'posture-brace'],
+    includes: ['neck-massager', 'heated-eye-mask'],
   },
   {
-    slug: 'wind-down-kit',
+    slug: 'night-off-m',
     kind: 'bundle',
-    name: 'Wind-Down Kit',
-    priceUsd: 54.99,
+    size: 'M',
+    name: 'Night Off M',
+    priceUsd: 74.99,
     ritualTime: '23:00',
     phase: 'night',
-    chapterTitle: 'Kits',
-    tagline: 'Heated eye mask and scalp massager bedtime ritual set',
-    story: 'A serene bedtime pairing. Settle a busy mind with eight-claw vibration, then slip into warm total darkness.',
+    chapterTitle: 'Night Off',
+    tagline: 'For when the whole week ran long.',
+    story: 'Everything in S, plus five slow minutes of scalp massage in the middle of the evening.',
     description: [
-      'Crafted for peaceful bedtime transitions. This kit pairs an eight-claw scalp massager with our heated blackout velvet eye mask.',
-      'Begin your wind-down with a five-minute head reset to shake off daytime thoughts, then let warm soothing heat settle over your eyes as you drift off to sleep.',
-      'Both tools recharge easily and pack away neatly on any nightstand.',
+      'The middle one. Everything in Night Off S, plus the Eight-Claw Scalp Massager.',
+      'Neck warmth after work, a five-minute head reset around nine, eye warmth at lights out. Three small moments that turn a weeknight into an evening off.',
+      'Shipped together, free US shipping, 30-day returns.',
     ],
     howToUse: [
-      'Start at 21:00 with 5 minutes of gentle scalp vibration to unwind mental tension.',
-      'At bedtime, place the heated velvet eye mask on and let warmth ease your eyes until the 15-minute auto shut-off.',
+      'Laptop shut: neck massager, fifteen minutes.',
+      'Around nine: scalp massager, five slow minutes.',
+      'Lights out: heated eye mask until it switches itself off.',
     ],
     specs: [
-      { label: 'Includes', value: 'Heated Blackout Eye Mask + Eight-Claw Scalp Massager' },
-      { label: 'Savings', value: '$9.99 off separate purchase price' },
+      { label: 'Includes', value: 'Neck Massager + Scalp Massager + Heated Eye Mask' },
       { label: 'Shipping', value: 'Free US standard shipping (7–13 business days)' },
     ],
     inBox: [
-      'Heated Blackout Eye Mask x1',
+      'EMS Pulse Neck Massager x1',
       'Eight-Claw Scalp Massager x1',
-      'Cold gel insert, USB accessories, and manuals',
+      'Heated Blackout Eye Mask x1',
+      'Gel cold pack insert, USB cables and manuals',
     ],
     images: [
-      '/img/products/heated-eye-mask/01.jpg',
       '/img/products/scalp-massager/01.jpg',
+      '/img/products/neck-massager/01.jpg',
+      '/img/products/heated-eye-mask/01.jpg',
     ],
-    includes: ['heated-eye-mask', 'scalp-massager'],
+    includes: ['neck-massager', 'scalp-massager', 'heated-eye-mask'],
+  },
+  {
+    slug: 'night-off-l',
+    kind: 'bundle',
+    size: 'L',
+    name: 'Night Off L',
+    priceUsd: 159.99,
+    ritualTime: '23:00',
+    phase: 'night',
+    chapterTitle: 'Night Off',
+    tagline: 'For when the whole quarter ran long.',
+    story: 'All five. The full evening, from the first nudge at your desk to the last light before sleep.',
+    description: [
+      'The whole thing. All five Off-Shift pieces, including the LED Light Face Mask.',
+      'A posture nudge during the workday, neck warmth when the laptop shuts, a scalp reset around nine, ten minutes of soft light, and warm darkness at lights out.',
+      'The biggest saving of the three. Shipped together, free US shipping, 30-day returns.',
+    ],
+    howToUse: [
+      'Workday: wear the posture reminder and let it nudge you to sit back.',
+      'Laptop shut: neck massager, fifteen minutes.',
+      'Around nine: scalp massager, five slow minutes.',
+      'Around ten: LED light mask, eyes closed, ten minutes.',
+      'Lights out: heated eye mask until it switches itself off.',
+    ],
+    specs: [
+      { label: 'Includes', value: 'All five Off-Shift pieces' },
+      { label: 'Shipping', value: 'Free US standard shipping (7–13 business days)' },
+    ],
+    inBox: [
+      'Smart Posture Reminder x1',
+      'EMS Pulse Neck Massager x1',
+      'Eight-Claw Scalp Massager x1',
+      'LED Light Face Mask with neck piece x1',
+      'Heated Blackout Eye Mask x1',
+      'Gel cold pack insert, USB cables and manuals',
+    ],
+    images: [
+      '/img/products/red-light-mask/01.jpg',
+      '/img/products/neck-massager/01.jpg',
+      '/img/products/scalp-massager/01.jpg',
+      '/img/products/heated-eye-mask/01.jpg',
+      '/img/products/posture-brace/01.jpg',
+    ],
+    includes: ['posture-brace', 'neck-massager', 'scalp-massager', 'red-light-mask', 'heated-eye-mask'],
   },
 ];
 
@@ -286,6 +334,13 @@ export const bundles: CatalogItem[] = catalog.filter((item) => item.kind === 'bu
 
 export function getItem(slug: string): CatalogItem | undefined {
   return catalog.find((item) => item.slug === slug);
+}
+
+/** What a bundle's pieces cost bought separately. */
+export function bundleSum(b: CatalogItem): number {
+  return Number(
+    (b.includes ?? []).reduce((sum, slug) => sum + (getItem(slug)?.priceUsd ?? 0), 0).toFixed(2)
+  );
 }
 
 export function bundleSavings(b: CatalogItem): number {

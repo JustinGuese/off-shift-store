@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/shop/ProductCard.astro';
-import { products, bundles } from '../../data/catalog';
+import { products } from '../../data/catalog';
+import NightOffTable from '../../components/shop/NightOffTable.astro';
 import '../../styles/shop.css';
 
 // Products in ritual-time order
@@ -76,20 +77,16 @@ const itemListSchema = {
       </div>
     </section>
 
-    <!-- Paired Kits / Bundles -->
+    <!-- Night Off S / M / L -->
     <section class="shop-section" aria-labelledby="kits-heading">
       <div class="shop-section__header">
-        <h2 id="kits-heading" class="shop-section__title">Paired kits</h2>
+        <h2 id="kits-heading" class="shop-section__title">Night Off: S, M or L</h2>
         <p class="shop-section__subhead">
-          Build your evening with paired rituals and honest bundle savings.
+          You've earned it. Pick a size; the bigger the size, the more you keep.
         </p>
       </div>
 
-      <div class="shop-grid shop-grid--kits">
-        {bundles.map((bundle) => (
-          <ProductCard item={bundle} />
-        ))}
-      </div>
+      <NightOffTable />
     </section>
   </div>
 </Base>
