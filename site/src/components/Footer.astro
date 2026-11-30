@@ -1,0 +1,150 @@
+---
+import { store } from '../config/site';
+
+const currentYear = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="site-footer__container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a href="/" class="site-footer__logo">Off-Shift</a>
+        <p class="site-footer__shipping">
+          Ships from partner warehouse in {store.shippingDays} · Free US shipping
+        </p>
+        <p class="site-footer__support">
+          Support: <a href={`mailto:${store.supportEmail}`} class="site-footer__link">{store.supportEmail}</a>
+        </p>
+      </div>
+
+      <div class="site-footer__links-group">
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">Shop</h3>
+          <ul class="site-footer__list" role="list">
+            <li><a href="/shop" class="site-footer__link">All Products</a></li>
+            <li><a href="/#evening" class="site-footer__link">The Routine</a></li>
+            <li><a href="/shop/neck-massager" class="site-footer__link">Neck Massager</a></li>
+            <li><a href="/shop/red-light-mask" class="site-footer__link">LED Light Face Mask</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">Legal & Info</h3>
+          <ul class="site-footer__list" role="list">
+            <li><a href="/shipping" class="site-footer__link">Shipping</a></li>
+            <li><a href="/returns" class="site-footer__link">Returns</a></li>
+            <li><a href="/privacy" class="site-footer__link">Privacy Policy</a></li>
+            <li><a href="/terms" class="site-footer__link">Terms of Service</a></li>
+            <li><a href="/imprint" class="site-footer__link">Imprint</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy">
+        &copy; {currentYear} Off-Shift. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background-color: color-mix(in oklch, var(--bg) 95%, transparent);
+    color: var(--ink-soft);
+    padding: var(--space-16) 0 var(--space-8);
+    margin-top: auto;
+  }
+
+  .site-footer__container {
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__grid {
+      grid-template-columns: 1.5fr 2fr;
+    }
+  }
+
+  .site-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .site-footer__logo {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .site-footer__shipping {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 32ch;
+  }
+
+  .site-footer__support {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+  }
+
+  .site-footer__links-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+  }
+
+  .site-footer__heading {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    margin-bottom: var(--space-4);
+  }
+
+  .site-footer__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .site-footer__link {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .site-footer__link:hover {
+    color: var(--ink);
+  }
+
+  .site-footer__bottom {
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+  }
+
+  .site-footer__copy {
+    color: var(--ink-soft);
+  }
+</style>

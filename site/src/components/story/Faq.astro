@@ -1,0 +1,60 @@
+---
+import { store } from '../../config/site';
+
+const faqs = [
+  {
+    q: 'How long does shipping take to US addresses?',
+    a: `Orders are prepared quickly and ship directly from our partner logistics warehouse. Standard delivery across the United States typically takes ${store.shippingDays}, accompanied by door-to-door tracking updates.`,
+  },
+  {
+    q: 'What is your return policy?',
+    a: `We offer a ${store.returnsDays}-day return window from the date your package arrives. If any item does not fit seamlessly into your evening routine, contact our support team for hassle-free return guidance.`,
+  },
+  {
+    q: 'How long should each evening ritual session last?',
+    a: 'Each product is designed for calm, low-effort use. The neck massager features an automatic 15-minute shut-off; the scalp massager is ideal for a 5-to-10 minute pause; the LED light face mask is recommended for 15 to 20 minutes; and the heated eye mask automatically powers down after 15 minutes as you drift to sleep.',
+  },
+  {
+    q: 'How do these devices charge and operate?',
+    a: 'Every electronic tool in our collection includes its own USB charging cable. Built-in lithium batteries recharge quickly and offer multiple routine cycles per full charge.',
+  },
+  {
+    q: 'Are Off-Shift products medical devices?',
+    a: 'No. Off-Shift creates personal comfort and relaxation accessories designed for sensory ease after long hours in front of screens. They are non-medical wellness tools designed solely for comfort and everyday unwinding.',
+  },
+  {
+    q: 'How is my payment processed and secured?',
+    a: 'Transactions are processed securely through Stripe using bank-grade 256-bit SSL encryption. We never see or store your payment card details.',
+  },
+  {
+    q: 'Can I purchase an Off-Shift kit as a gift?',
+    a: 'Yes. Our tools are packaged in minimalist, elegant boxes that make thoughtful gifts for remote colleagues, screen workers, and friends winding down after busy workdays.',
+  },
+];
+---
+<section class="story-faq" aria-labelledby="faq-title">
+  <div class="story-faq__inner">
+    <div class="story-faq__header">
+      <span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: var(--space-2);">
+        Questions & Details
+      </span>
+      <h2 id="faq-title" class="story-title" style="font-size: var(--text-4xl);">
+        Clear answers.
+      </h2>
+    </div>
+
+    <div class="story-faq__list">
+      {faqs.map((faq, index) => (
+        <details class="story-faq__item" open={index === 0}>
+          <summary class="story-faq__summary">
+            <span>{faq.q}</span>
+            <span class="story-faq__icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="story-faq__answer">
+            <p>{faq.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

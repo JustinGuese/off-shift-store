@@ -1,0 +1,75 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { store, site } from '../config/site';
+---
+
+<LegalPage
+  title="Terms of Service"
+  description="Terms and conditions governing the use of the Off-Shift storefront and purchase of our evening routine tools."
+>
+  <p>
+    Welcome to {site.name}. These Terms of Service ("Terms") govern your access to and use of {site.url} and any purchases made through our store. By accessing our site or placing an order, you agree to be bound by these Terms.
+  </p>
+
+  <h2>1. General Overview</h2>
+  <p>
+    The site is operated by {store.legal.entity}. Throughout the site, the terms "we", "us", and "our" refer to Off-Shift. We offer this website, including all information, tools, and services available from this site to you, the user, conditioned upon your acceptance of all terms, conditions, policies, and notices stated here.
+  </p>
+
+  <h2>2. Store Terms & Product Intent</h2>
+  <p>
+    Off-Shift offers comfort and routine tools designed for personal evening relaxation and unwinding after desk work.
+  </p>
+  <p>
+    <strong>Non-Medical Notice:</strong> Our products are comfort and wellness routine accessories, not medical devices. They are not intended for medical use or to diagnose any condition. Consult a qualified physician if you have health questions or concerns.
+  </p>
+
+  <h2>3. Pricing & Orders</h2>
+  <p>
+    All prices are listed in US Dollars (USD). We reserve the right to modify prices, discontinue products, or adjust promotions at any time without prior notice.
+  </p>
+  <p>
+    We reserve the right to refuse or cancel any order for reasons including, but not limited to: product availability, errors in pricing or product descriptions, or suspected unauthorized or fraudulent transactions.
+  </p>
+
+  <h2>4. Payments & Billing</h2>
+  <p>
+    Payments are collected securely through Stripe. By providing payment information, you represent and warrant that you have the legal right to use the payment method provided.
+  </p>
+
+  <h2>5. Shipping & Delivery</h2>
+  <p>
+    Products ship from our partner fulfillment warehouse. Estimated delivery is <strong>{store.shippingDays}</strong>. Delivery dates are estimates and are not guaranteed, as carrier delays may occur. Please review our <a href="/shipping">Shipping Policy</a> for further information.
+  </p>
+
+  <h2>6. Returns & Refunds</h2>
+  <p>
+    Eligible purchases may be returned within <strong>{store.returnsDays} days</strong> of delivery subject to our <a href="/returns">Returns Policy</a>.
+  </p>
+
+  <h2>7. Intellectual Property</h2>
+  <p>
+    All content on this website—including text, graphics, logos, images, and code—is the property of {store.legal.entity} or its content suppliers and is protected by United States and international copyright laws.
+  </p>
+
+  <h2>8. Limitation of Liability</h2>
+  <p>
+    To the maximum extent permitted by applicable law, in no event shall {store.legal.entity}, its directors, officers, employees, or affiliates be liable for any indirect, incidental, punitive, or consequential damages arising out of your use of the site or any products purchased.
+  </p>
+
+  <h2>9. Governing Law</h2>
+  <p>
+    These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which {store.legal.entity} is organized, without regard to its conflict of law provisions.
+  </p>
+
+  <h2>10. Contact Information</h2>
+  <p>
+    Questions about the Terms of Service should be directed to:
+  </p>
+  <address>
+    {store.legal.entity}<br />
+    {store.legal.address}<br />
+    {store.legal.country}<br />
+    Email: <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>
+  </address>
+</LegalPage>

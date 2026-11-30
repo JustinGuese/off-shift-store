@@ -1,0 +1,115 @@
+---
+import type { CatalogItem } from '../../data/catalog';
+import { bundles, getItem, bundleSavings } from '../../data/catalog';
+import Price from './Price.astro';
+import BuyButton from './BuyButton.astro';
+
+interface Props {
+  item: CatalogItem;
+}
+
+const { item } = Astro.props;
+
+// Case 1: Product page -> Find bundle(s) that include this product
+const matchingBundles = item.kind === 'product'
+  ? bundles.filter((b) => b.includes?.includes(item.slug))
+  : [];
+
+// Case 2: Bundle page -> Get all included products
+const includedProducts = item.kind === 'bundle' && item.includes
+  ? item.includes.map((slug) => getItem(slug)).filter((p): p is CatalogItem => Boolean(p))
+  : [];
+---
+
+{item.kind === 'product' && matchingBundles.length > 0 && (
+  <section class="kit-upsell" aria-labelledby="kit-upsell-heading">
+    <div class="kit-upsell__header">
+      <h2 id="kit-upsell-heading" class="kit-upsell__title">
+        Build the complete evening routine
+      </h2>
+      <p class="kit-upsell__subhead">
+        Save when you pair this tool with its complementary evening ritual step.
+      </p>
+    </div>
+
+    {matchingBundles.map((bundle) => {
+      const savings = bundleSavings(bundle);
+      const bundleImage = bundle.images[0];
+
+      return (
+        <div class="kit-upsell__card">
+          <div class="kit-upsell__plinth">
+            {bundleImage ? (
+              <img
+                src={bundleImage}
+                alt={bundle.name}
+                width="240"
+                height="240"
+                loading="lazy"
+                decoding="async"
+                class="kit-upsell__image"
+              />
+            ) : null}
+          </div>
+
+          <div class="kit-upsell__content">
+            <div class="kit-upsell__badge-row">
+              <span class="bundle-savings-pill">Save ${savings.toFixed(2)} when bundled</span>
+            </div>
+
+            <h3 class="kit-upsell__name">{bundle.name}</h3>
+            <p class="kit-upsell__desc">{bundle.tagline}</p>
+
+            <div class="kit-upsell__footer">
+              <Price value={bundle.priceUsd} />
+              <div class="kit-upsell__actions">
+                <a href={`/shop/${bundle.slug}`} class="kit-upsell__link">
+                  View kit details →
+                </a>
+                <BuyButton slug={bundle.slug} price={bundle.priceUsd} />
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </section>
+)}
+
+{item.kind === 'bundle' && includedProducts.length > 0 && (
+  <section class="kit-upsell" aria-labelledby="bundle-items-heading">
+    <div class="kit-upsell__header">
+      <h2 id="bundle-items-heading" class="kit-upsell__title">
+        Tools included in this kit
+      </h2>
+      <p class="kit-upsell__subhead">
+        Everything you need for an intentional, seamless screen-worker wind-down.
+      </p>
+    </div>
+
+    <div class="bundle-items-grid">
+      {includedProducts.map((prod) => (
+        <a href={`/shop/${prod.slug}`} class="bundle-item-card">
+          <div class="bundle-item-card__plinth">
+            <img
+              src={prod.images[0]}
+              alt={prod.name}
+              width="80"
+              height="80"
+              loading="lazy"
+              decoding="async"
+              class="bundle-item-card__image"
+            />
+          </div>
+          <div class="bundle-item-card__info">
+            <span class="bundle-item-card__time">{prod.ritualTime}</span>
+            <h3 class="bundle-item-card__name">{prod.name}</h3>
+            <span class="bundle-item-card__price">
+              Individual price: ${prod.priceUsd.toFixed(2)}
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

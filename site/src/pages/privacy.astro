@@ -1,0 +1,82 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { store, site } from '../config/site';
+---
+
+<LegalPage
+  title="Privacy Policy"
+  description="How Off-Shift collects, uses, and protects your data with EU-hosted infrastructure and privacy-conscious design."
+>
+  <p>
+    {store.legal.entity} ("Off-Shift", "we", "us", or "our") respects your privacy and is committed to being transparent about how your information is handled. This Privacy Policy explains our data practices when you visit {site.url} (the "Site") or purchase from our catalog.
+  </p>
+
+  <h2>1. Data We Collect</h2>
+  <p>
+    We minimize data collection to only what is strictly necessary to display our site and fulfill your purchases:
+  </p>
+  <ul>
+    <li>
+      <strong>Order & Payment Information:</strong> When you start checkout, your payment and billing details are processed securely and directly by <strong>Stripe</strong>. Off-Shift does not store or have direct access to complete credit card numbers.
+    </li>
+    <li>
+      <strong>Fulfillment Data:</strong> Your name, shipping address, email address, and phone number are gathered to fulfill your order, transmit tracking updates, and provide customer support.
+    </li>
+    <li>
+      <strong>Technical & Log Data:</strong> Standard server logs (IP address, user agent, requested URLs) collected automatically for operational stability and security.
+    </li>
+  </ul>
+
+  <h2>2. How We Process Data & Infrastructure</h2>
+  <p>
+    Our commerce backend uses a modern, privacy-focused architecture:
+  </p>
+  <ul>
+    <li>
+      <strong>Funnel API:</strong> Checkout sessions and server-side conversion records are managed by our secure funnel API hosted on European infrastructure (EU-hosted). Data transfers comply with applicable data protection standards.
+    </li>
+    <li>
+      <strong>Payment Processing (Stripe):</strong> Stripe acts as an independent data controller for payment processing and fraud prevention. You can consult Stripe's Privacy Policy for details on their security practices.
+    </li>
+    <li>
+      <strong>Partner Fulfillment:</strong> We share necessary shipping details (name and address) with our warehouse and logistics partners solely to pack and deliver your order in {store.shippingDays}.
+    </li>
+  </ul>
+
+  <h2>3. Analytics & Cookie Banner</h2>
+  <p>
+    We believe in respectful browsing:
+  </p>
+  <ul>
+    <li>
+      <strong>Consent-Gated Analytics:</strong> We do not load non-essential tracking pixels or marketing cookies unless you explicitly grant permission through our cookie banner.
+    </li>
+    <li>
+      <strong>Cookie Banner:</strong> When you first arrive, you are presented with options to accept or reject optional measurement. You can adjust your consent choices at any time.
+    </li>
+    <li>
+      <strong>Self-Hosted Typography:</strong> Fonts on our site are self-hosted. Your browser does not make requests to third-party font networks like Google Fonts when viewing our pages.
+    </li>
+  </ul>
+
+  <h2>4. Data Retention</h2>
+  <p>
+    We retain order-related records for the period required by law to satisfy accounting, tax, and reporting obligations. Technical logs are purged on rolling schedules.
+  </p>
+
+  <h2>5. Your Rights</h2>
+  <p>
+    Depending on your jurisdiction, you have the right to request access to your personal information, request corrections or deletion, or withdraw previously granted consent. To exercise these rights, please email us at <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>.
+  </p>
+
+  <h2>6. Contact Us</h2>
+  <p>
+    If you have questions about this Privacy Policy or our data practices, please reach out to:
+  </p>
+  <address>
+    {store.legal.entity}<br />
+    {store.legal.address}<br />
+    {store.legal.country}<br />
+    Email: <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>
+  </address>
+</LegalPage>

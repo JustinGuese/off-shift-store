@@ -1,0 +1,298 @@
+{
+  "red-light-mask": {
+    "cjPid": "2412050801151617700",
+    "cjName": "Facial Colorful LED Beauty Mask Beauty Device",
+    "images": [
+      "/img/products/red-light-mask/01.jpg",
+      "/img/products/red-light-mask/02.jpg",
+      "/img/products/red-light-mask/03.jpg",
+      "/img/products/red-light-mask/04.jpg",
+      "/img/products/red-light-mask/05.jpg"
+    ],
+    "imageNotes": "01-02 clean white-bg (02 is the 'Mask Without Box' variant shot, no neck piece); 03 has English 'One-touch operation' overlay; 04 is a tall infographic with English callouts (red LED glow); 05 is the 'White Set' bundle incl. roller + neck device. Excluded: claim-heavy banners, a Chinese-labelled skin diagram and the parameter/size sheet.",
+    "specs": {
+      "material": "Plastic (eye surround described as food-grade silicone in CJ image)",
+      "weightG": null,
+      "weightNote": "CJ net weight 427-1364 g across variants; CJ parameter image: packaging weight 0.55 kg, neck piece 100 g",
+      "dimensions": "Mask 240 x 190 mm; neck piece 150 x 75 x 75 mm (CJ parameter image)",
+      "battery": "Mask 400 mAh; neck piece 300 mA (as printed) (CJ parameter image)",
+      "charging": "USB rechargeable; 5 V; 40 min charging time; 12 W power rating",
+      "modes/heat levels": "7 light colours; short press changes colour, 8th press auto-cycles all 7; long press on/off",
+      "inBox": [
+        "Beauty instrument x1"
+      ]
+    },
+    "variants": [
+      {
+        "vid": "2412050801151618000",
+        "name": "Rechargeable White (mask + neck piece)",
+        "sellPrice": 15.63
+      },
+      {
+        "vid": "2509300319141622700",
+        "name": "Rechargeable White Set",
+        "sellPrice": 21.02
+      },
+      {
+        "vid": "2608040849151639800",
+        "name": "Rechargeable Mask Without Box",
+        "sellPrice": 4.39
+      }
+    ],
+    "descriptionFacts": [
+      "7 selectable light colours",
+      "Mask has 90 LEDs, neck piece has 52 LEDs (142 total)",
+      "One-touch button: long press for on/off, short press to change colour",
+      "USB rechargeable with a 40-minute charging time",
+      "Rated 12 W at 5 V",
+      "Mask measures 240 x 190 mm; neck piece 150 x 75 x 75 mm",
+      "Cut-out eye openings with soft silicone surround",
+      "Designed for home use"
+    ]
+  },
+  "heated-eye-mask": {
+    "cjPid": "1786027615363543040",
+    "cjName": "Eye Massage Hot Compress Eye Protection Eye Mask",
+    "images": [
+      "/img/products/heated-eye-mask/01.jpg",
+      "/img/products/heated-eye-mask/02.jpg",
+      "/img/products/heated-eye-mask/03.jpg",
+      "/img/products/heated-eye-mask/04.jpg",
+      "/img/products/heated-eye-mask/05.jpeg",
+      "/img/products/heated-eye-mask/06.jpeg"
+    ],
+    "imageNotes": "01 (navy, white bg) and 02 (lotus colour on model, white bg) clean; 03 lifestyle no text; 04 packing-list image with English text; 05 heat chart and 06 'Smart Timing' have English text overlays. Note the lotus 'Heating Type' variant has a visibly different control unit than the navy one.",
+    "specs": {
+      "material": "Cloth (fabric; customs name 'Gaoli velvet eye mask')",
+      "weightG": 360,
+      "weightNote": "Packed weight 380 g",
+      "dimensions": "Packing size 290 x 101 x 43 mm",
+      "battery": "Built-in rechargeable, 500-800 mAh",
+      "charging": "Rechargeable; USB cable shown in CJ packing list",
+      "modes/heat levels": "Heat at about 45 +/- 3 C (constant); vibration massage on 'Massage Heating' variant; cold compress via gel pack; 15-minute auto shut-off. No discrete heat levels stated.",
+      "inBox": [
+        "Eye mask",
+        "User manual",
+        "USB charging cable",
+        "Gel cold pack"
+      ]
+    },
+    "variants": [
+      {
+        "vid": "1786027615476789248",
+        "name": "Dark Blue - Massage + Heating",
+        "sellPrice": 7.96
+      },
+      {
+        "vid": "2608311206451605800",
+        "name": "Lotus root color - Heating only",
+        "sellPrice": 5.27
+      }
+    ],
+    "descriptionFacts": [
+      "Three functions: vibration, heat and ice (cold compress)",
+      "Constant heat of about 45 C per CJ internal testing",
+      "15-minute timed auto shut-off",
+      "Built-in rechargeable battery, 500-800 mAh",
+      "3D contoured shape blocks light and does not press on the eyes",
+      "Packing size 290 x 101 x 43 mm",
+      "Comes with user manual, USB cable and gel cold pack (per CJ packing image)"
+    ]
+  },
+  "neck-massager": {
+    "cjPid": "1573246114139222016",
+    "cjName": "EMS Neck Acupoints Lymphvity Massager Device Intelligent Neck Massager With Heat Blue Hot Design",
+    "images": [
+      "/img/products/neck-massager/01.jpg",
+      "/img/products/neck-massager/02.jpg",
+      "/img/products/neck-massager/03.jpg",
+      "/img/products/neck-massager/04.jpg",
+      "/img/products/neck-massager/05.jpg",
+      "/img/products/neck-massager/06.jpg",
+      "/img/products/neck-massager/07.jpg",
+      "/img/products/neck-massager/08.jpg"
+    ],
+    "imageNotes": "01-03 clean product shots (02 shows grey + blue); 04 product on podium; 05-08 lifestyle, no text. Gallery shows a light-grey unit (in 02 and 06-08) with the same design as the gradient models, but no grey version of that design is orderable - the only grey variant ('Space grey Battery') is a different design with a black control panel; 03 is the teal 'Gradient' colourway. Excluded CJ images with weight-loss silhouettes, blood-flow claims and 'Relieves fatigue' text, plus a bundle collage.",
+    "specs": {
+      "material": "Plastic, other",
+      "weightG": 100,
+      "weightNote": "Description states 0.22 lb (100 g); CJ listing weight 152-795 g incl. multi-packs/packaging",
+      "dimensions": "Package 180 x 140 x 50 mm (Gradient blue 1PC variant)",
+      "battery": "Space grey model: 2 x AA batteries; gradient models: built-in rechargeable",
+      "charging": "USB (gradient USB charging models)",
+      "modes/heat levels": "4 massage modes + free combination mode; 12 intensity levels; heat function; 15-minute auto shut-off",
+      "inBox": [
+        "Massager",
+        "Instructions",
+        "Charger (USB models only)"
+      ]
+    },
+    "variants": [
+      {
+        "vid": "2409110614231617900",
+        "name": "Gradient blue USB charging 1PC",
+        "sellPrice": 4.53
+      },
+      {
+        "vid": "2611251300121617500",
+        "name": "Gradient blue USB charging 2PCS",
+        "sellPrice": 9.06
+      },
+      {
+        "vid": "2611251300121617501",
+        "name": "Gradient blue USB charging 3PCS",
+        "sellPrice": 13.59
+      },
+      {
+        "vid": "1573246114214719488",
+        "name": "Gradient USB charging 1PC",
+        "sellPrice": 6.27
+      },
+      {
+        "vid": "1584487508736487424",
+        "name": "Gradient USB charging 2PCS",
+        "sellPrice": 12.54
+      },
+      {
+        "vid": "1584487508740681728",
+        "name": "Gradient USB charging 3PCS",
+        "sellPrice": 18.82
+      },
+      {
+        "vid": "1573246114210525184",
+        "name": "Space grey Battery 1PC",
+        "sellPrice": 4.53
+      },
+      {
+        "vid": "2507170342251605800",
+        "name": "Set Battery 1PC",
+        "sellPrice": 9.59
+      }
+    ],
+    "descriptionFacts": [
+      "EMS micro-current massage through 2 contact pads",
+      "4 massage modes plus a free combination mode",
+      "12 intensity levels; start at the lowest level",
+      "Built-in heating warms up in about 3 seconds",
+      "Automatically shuts off after 15 minutes",
+      "U-shaped design weighing about 100 g",
+      "Wipe the neck with a damp towel before use for better contact",
+      "Fully charge before first use"
+    ]
+  },
+  "posture-brace": {
+    "cjPid": "1357500854936145920",
+    "cjName": "Adjustable Anglel Smart Posture Corrector For Adults Children Correct Hunchback Clavicle Support Trainer Upper Back Brace Black",
+    "images": [
+      "/img/products/posture-brace/01.jpg",
+      "/img/products/posture-brace/02.png",
+      "/img/products/posture-brace/03.jpg",
+      "/img/products/posture-brace/04.jpg",
+      "/img/products/posture-brace/05.jpg",
+      "/img/products/posture-brace/06.jpg",
+      "/img/products/posture-brace/07.png"
+    ],
+    "imageNotes": "01 grey strap on white bg (unbranded, but screen shows small Chinese labels); 02 lifestyle back shot; device screens show small Chinese labels in 01, 02, 06, 07; 04 has English '5-50 angle adjustment' overlay; 05 has small 'DO THE REAL SELF' text; 07 shows a child wearing it. No clean unbranded black-on-white shot exists (all black renders carry 'Feelideal' branding). Excluded CJ images branded 'Feelideal' (third-party brand), a '3pc' label, an 'Orthotics' banner and a personal-alarm bundle collage.",
+    "specs": {
+      "material": "Plastic",
+      "weightG": null,
+      "weightNote": "CJ net weight 100-354 g across variants (single, multi-pack and suit)",
+      "dimensions": "Package 200 x 100 x 30 mm (single unit)",
+      "battery": "Built-in battery (capacity not stated)",
+      "charging": null,
+      "modes/heat levels": "Vibration reminder; trigger angle adjustable 5-50 degrees; sitting and standing modes; LED display with angle and reminder count",
+      "inBox": [
+        "Posture corrector x1"
+      ]
+    },
+    "variants": [
+      {
+        "vid": "1357500854957117440",
+        "name": "Black",
+        "sellPrice": 6.01
+      },
+      {
+        "vid": "1357500854957117442",
+        "name": "Grey",
+        "sellPrice": 5.83
+      },
+      {
+        "vid": "1795361746350252032",
+        "name": "Pink",
+        "sellPrice": 6.14
+      },
+      {
+        "vid": "2607290520431609800",
+        "name": "Black 4",
+        "sellPrice": 5.98
+      },
+      {
+        "vid": "1436257268747341824",
+        "name": "Black2",
+        "sellPrice": 11.85
+      },
+      {
+        "vid": "1436257268759924736",
+        "name": "Black3",
+        "sellPrice": 17.78
+      },
+      {
+        "vid": "1716298913004658688",
+        "name": "Suit",
+        "sellPrice": 10.58
+      }
+    ],
+    "descriptionFacts": [
+      "Detects posture changes via angle and tension sensing",
+      "Vibrates when your back angle passes the set threshold",
+      "Trigger angle adjustable from 5 to 50 degrees for sitting or standing",
+      "LED display counts posture reminders",
+      "High-elasticity adjustable shoulder straps",
+      "Unisex",
+      "Black belt and grey belt versions have an English display; one black version has a Chinese display",
+      "Read the user manual before use"
+    ]
+  },
+  "scalp-massager": {
+    "cjPid": "1387972416516526080",
+    "cjName": "Head Massager Scalp Vibration Massage Eight Claw Electric Household Massager Head Masager Body Care",
+    "images": [
+      "/img/products/scalp-massager/01.jpg",
+      "/img/products/scalp-massager/02.jpg",
+      "/img/products/scalp-massager/03.jpg",
+      "/img/products/scalp-massager/04.jpg",
+      "/img/products/scalp-massager/05.jpg",
+      "/img/products/scalp-massager/06.jpg",
+      "/img/products/scalp-massager/07.jpg"
+    ],
+    "imageNotes": "01-02 clean white-bg product shots; 03-05 lifestyle, no text; 06 feature grid with English captions (incl. battery compartment); 07 four-panel usage grid. Excluded a duplicate, a dimension diagram and an 'Electric Head Massager' text collage. Some lifestyle photos are low-res/dated.",
+    "specs": {
+      "material": "Plastic",
+      "weightG": 161,
+      "weightNote": "Packed weight 181 g",
+      "dimensions": "Approx. 20 x 30 cm (CJ image); package 200 x 160 x 60 mm",
+      "battery": "CJ image shows 2 replaceable batteries in a battery compartment ('two carbon batteries')",
+      "charging": "Conflicting: CJ text says USB power supply / rechargeable, but CJ image shows replaceable batteries - verify with supplier",
+      "modes/heat levels": "Single on/off button (no modes stated)",
+      "inBox": [
+        "Head massager x1"
+      ]
+    },
+    "variants": [
+      {
+        "vid": "1387972417938395136",
+        "name": "White",
+        "sellPrice": 4.12
+      }
+    ],
+    "descriptionFacts": [
+      "8 vibrating massage claws",
+      "Claws are detachable for easy carrying",
+      "Arc-shaped claws follow the curve of the head",
+      "One-button operation",
+      "Can also be used on neck, waist and legs",
+      "Suggested use: 5-10 minutes on clean, dry hair",
+      "Approx. 20 x 30 cm; weighs about 161 g"
+    ]
+  }
+}

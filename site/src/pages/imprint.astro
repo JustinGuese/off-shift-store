@@ -1,0 +1,43 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { store, site } from '../config/site';
+---
+
+<LegalPage
+  title="Imprint / Legal Notice"
+  description="Legal notice, operator identification, and business information for Off-Shift."
+>
+  <h2>Information According to Legal Disclosure Requirements</h2>
+  <p>
+    This website ({site.url}) is operated by:
+  </p>
+
+  <address>
+    <strong>{store.legal.entity}</strong><br />
+    {store.legal.address}<br />
+    {store.legal.country}
+  </address>
+
+  <h2>Contact Information</h2>
+  <p>
+    Electronic contact:<br />
+    Email: <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>
+  </p>
+
+  <h2>Online Dispute Resolution</h2>
+  <p>
+    The European Commission provides a platform for online dispute resolution (ODR):
+    <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr</a>.<br />
+    We are neither obligated nor willing to participate in dispute resolution proceedings before a consumer arbitration board.
+  </p>
+
+  <h2>Liability for Content</h2>
+  <p>
+    As a service provider, we are responsible for our own content on these pages under general statutory laws. While we make every effort to keep the information on our website accurate and up-to-date, we cannot assume liability for any temporary inaccuracy or completeness of information.
+  </p>
+
+  <h2>Liability for External Links</h2>
+  <p>
+    Our website may contain links to external third-party websites over whose content we have no influence. Therefore, we cannot accept any responsibility for these external contents. The respective provider or operator of the linked pages is always responsible for their content.
+  </p>
+</LegalPage>

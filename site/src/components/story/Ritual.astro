@@ -1,0 +1,82 @@
+---
+import type { CatalogItem } from '../../data/catalog';
+import Price from '../shop/Price.astro';
+import BuyButton from '../shop/BuyButton.astro';
+
+interface Props {
+  product: CatalogItem;
+  chapterNumber: string;
+  reverse?: boolean;
+  imageLoading?: 'eager' | 'lazy';
+}
+
+const {
+  product,
+  chapterNumber,
+  reverse = false,
+  imageLoading = 'lazy',
+} = Astro.props;
+
+const gridClass = reverse ? 'story-grid story-grid--reverse' : 'story-grid story-grid--default';
+---
+<section
+  id={product.slug}
+  class="story-chapter"
+  data-time={product.ritualTime}
+  data-phase={product.phase}
+  aria-labelledby={`ritual-title-${product.slug}`}
+>
+  <div class="story-chapter__ambient-time" aria-hidden="true">{product.ritualTime}</div>
+
+  <div class="story-chapter__inner">
+    <div class={gridClass}>
+      <div class="story-grid__text">
+        <div class="story-meta">
+          <span class="story-meta__time">{product.ritualTime}</span>
+          <span class="story-meta__dot"></span>
+          <span class="story-meta__tag">{chapterNumber} · {product.chapterTitle}</span>
+        </div>
+
+        <h2 id={`ritual-title-${product.slug}`} class="story-title">
+          {product.name}
+        </h2>
+
+        <p class="story-copy">
+          {product.story}
+        </p>
+
+        <p style="font-family: var(--font-sans); font-size: var(--text-sm); color: var(--ink-soft); margin-bottom: var(--space-6); opacity: 0.85;">
+          {product.tagline}
+        </p>
+
+        <div style="display: flex; align-items: baseline; gap: var(--space-4); margin-bottom: var(--space-6);">
+          <Price value={product.priceUsd} />
+          <a
+            href={`/shop/${product.slug}`}
+            style="font-family: var(--font-sans); font-size: var(--text-sm); color: var(--ink-soft); text-decoration: underline;"
+          >
+            Explore routine →
+          </a>
+        </div>
+
+        <div style="max-width: 260px;">
+          <BuyButton slug={product.slug} price={product.priceUsd} />
+        </div>
+      </div>
+
+      <div class="story-grid__media">
+        <div class="story-plinth">
+          <img
+            src={product.images[0]}
+            alt={product.name}
+            width="800"
+            height="800"
+            loading={imageLoading}
+            decoding="async"
+            class="story-plinth__image"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,161 @@
+/**
+ * Off-Shift Design Tokens
+ *
+ * Strict rules:
+ * - OKLCH only — NO hex colors!
+ * - 6 phase stops: morning, afternoon, dusk, evening, glow, night
+ * - Accent, spacing scale, fluid type scale with clamp, easing curves, durations
+ */
+
+:root {
+  /* Default phase: night */
+  --bg: oklch(0.15 0.015 30);
+  --bg-2: oklch(0.20 0.02 32);
+  --ink: oklch(0.92 0.015 60);
+  --ink-soft: oklch(0.72 0.02 55);
+  --glow: oklch(0.55 0.12 30);
+
+  /* Primary Accent / CTA */
+  --accent: oklch(0.66 0.19 35);
+  --accent-ink: oklch(0.16 0.02 30);
+  --accent-hover: oklch(0.70 0.20 38);
+  --accent-time: var(--accent);
+
+  /* Kit CookieBanner solid night-phase tokens (do not use vars that change per phase) */
+  --color-canvas: oklch(0.15 0.015 30);
+  --color-canvas-deep: oklch(0.20 0.02 32);
+  --color-ink: oklch(0.92 0.015 60);
+  --color-ink-soft: oklch(0.72 0.02 55);
+  --color-line: oklch(0.26 0.02 35);
+  --color-accent: oklch(0.66 0.19 35);
+
+  /* Card / Plinth */
+  --plinth-bg: oklch(0.96 0.008 60);
+  --plinth-border: oklch(0.88 0.01 60);
+
+  /* Borders & Shadows */
+  --border: color-mix(in oklch, var(--ink) 12%, transparent);
+  --border-strong: color-mix(in oklch, var(--ink) 24%, transparent);
+  --shadow-subtle: 0 4px 20px -2px color-mix(in oklch, var(--bg) 40%, transparent);
+  --shadow-glow: 0 0 40px -10px var(--glow);
+
+  /* Typography */
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale (clamp: min -> max across 360px -> 1280px) */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.38vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.35rem + 0.75vw, 1.875rem);
+  --text-3xl: clamp(1.875rem, 1.65rem + 1.1vw, 2.375rem);
+  --text-4xl: clamp(2.25rem, 1.95rem + 1.5vw, 3rem);
+  --text-5xl: clamp(2.75rem, 2.3rem + 2.2vw, 4rem);
+  --text-hero: clamp(3rem, 1.8rem + 6vw, 6.5rem);
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Border Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Animation & Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 600ms;
+  --duration-luxurious: 1000ms;
+}
+
+/* Phase stops per PLAN-shop.md §1 & §2 */
+
+/* Morning 09:00 — cold monitor */
+[data-phase="morning"] {
+  --bg: oklch(0.97 0.008 240);
+  --bg-2: oklch(0.93 0.012 240);
+  --ink: oklch(0.22 0.02 250);
+  --ink-soft: oklch(0.44 0.025 245);
+  --glow: oklch(0.85 0.06 230);
+  --accent-time: color-mix(in oklch, var(--accent) 65%, var(--ink));
+  --border: color-mix(in oklch, var(--ink) 12%, transparent);
+  --border-strong: color-mix(in oklch, var(--ink) 24%, transparent);
+}
+
+/* Afternoon 14:00 */
+[data-phase="afternoon"] {
+  --bg: oklch(0.94 0.02 90);
+  --bg-2: oklch(0.89 0.03 88);
+  --ink: oklch(0.24 0.02 70);
+  --ink-soft: oklch(0.46 0.025 70);
+  --glow: oklch(0.88 0.08 90);
+  --accent-time: color-mix(in oklch, var(--accent) 65%, var(--ink));
+  --border: color-mix(in oklch, var(--ink) 12%, transparent);
+  --border-strong: color-mix(in oklch, var(--ink) 24%, transparent);
+}
+
+/* Dusk 18:00 — amber clock-out */
+[data-phase="dusk"] {
+  --bg: oklch(0.82 0.07 62);
+  --bg-2: oklch(0.77 0.08 56);
+  --ink: oklch(0.20 0.03 40);
+  --ink-soft: oklch(0.34 0.03 40);
+  --glow: oklch(0.80 0.14 60);
+  --accent-time: color-mix(in oklch, var(--accent) 65%, var(--ink));
+  --border: color-mix(in oklch, var(--ink) 14%, transparent);
+  --border-strong: color-mix(in oklch, var(--ink) 28%, transparent);
+}
+
+/* Evening 21:00 */
+[data-phase="evening"] {
+  --bg: oklch(0.26 0.04 35);
+  --bg-2: oklch(0.32 0.05 35);
+  --ink: oklch(0.93 0.02 70);
+  --ink-soft: oklch(0.74 0.025 65);
+  --glow: oklch(0.60 0.15 40);
+  --border: color-mix(in oklch, var(--ink) 12%, transparent);
+  --border-strong: color-mix(in oklch, var(--ink) 24%, transparent);
+}
+
+/* Glow 22:00 — deep red light climax */
+[data-phase="glow"] {
+  --bg: oklch(0.20 0.07 25);
+  --bg-2: oklch(0.26 0.09 25);
+  --ink: oklch(0.95 0.02 40);
+  --ink-soft: oklch(0.76 0.03 38);
+  --glow: oklch(0.63 0.21 28);
+  --border: color-mix(in oklch, var(--ink) 12%, transparent);
+  --border-strong: color-mix(in oklch, var(--ink) 24%, transparent);
+}
+
+/* Night 23:00 — deep rest */
+[data-phase="night"] {
+  --bg: oklch(0.15 0.015 30);
+  --bg-2: oklch(0.20 0.02 32);
+  --ink: oklch(0.92 0.015 60);
+  --ink-soft: oklch(0.72 0.02 55);
+  --glow: oklch(0.55 0.12 30);
+  --border: color-mix(in oklch, var(--ink) 12%, transparent);
+  --border-strong: color-mix(in oklch, var(--ink) 24%, transparent);
+}

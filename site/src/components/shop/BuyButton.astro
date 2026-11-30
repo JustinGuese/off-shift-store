@@ -1,0 +1,79 @@
+---
+interface Props {
+  slug: string;
+  price: number;
+  label?: string;
+  class?: string;
+}
+
+const { slug, price, label, class: className = '' } = Astro.props;
+const formattedPrice = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+}).format(price);
+
+const buttonText = label ?? `Buy — ${formattedPrice}`;
+---
+<div class="buy-button-wrapper">
+  <button
+    type="button"
+    data-buy={slug}
+    class:list={['buy-button', className]}
+  >
+    <span class="buy-button__text">{buttonText}</span>
+  </button>
+  <span class="buy-error" aria-live="polite"></span>
+</div>
+
+<style>
+  .buy-button-wrapper {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .buy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: var(--space-3) var(--space-6);
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    border-radius: var(--radius-full);
+    text-align: center;
+    transition: background-color var(--duration-fast) var(--ease-out-expo),
+                opacity var(--duration-fast) var(--ease-out-expo),
+                transform var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .buy-button:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .buy-button:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .buy-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .buy-error {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+    min-height: 1.25em;
+    text-align: center;
+  }
+
+  .buy-error:empty {
+    display: none;
+  }
+</style>

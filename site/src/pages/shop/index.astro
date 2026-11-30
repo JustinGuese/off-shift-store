@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/shop/ProductCard.astro';
+import { products, bundles } from '../../data/catalog';
+import '../../styles/shop.css';
+
+// Products in ritual-time order
+const sortedProducts = [...products].sort((a, b) => a.ritualTime.localeCompare(b.ritualTime));
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Off-Shift Evening Routine Collection',
+  description: 'Five intentional tools for the hours after the laptop closes.',
+  itemListElement: sortedProducts.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: `https://off-shift.example/shop/${item.slug}`,
+    name: item.name,
+  })),
+};
+---
+
+<Base
+  title="The Evening Routine — Shop | Off-Shift"
+  description="Five small tools for the hours after the laptop closes. Desk recovery rituals and bedtime tools for screen workers."
+  phase="night"
+  schemas={[itemListSchema]}
+>
+  <div class="shop-page">
+    <!-- Dismissible checkout cancellation notice -->
+    <div
+      id="checkout-cancel-notice"
+      class="shop-notice"
+      hidden
+      role="status"
+      aria-live="polite"
+    >
+      <div class="shop-notice__content">
+        <span class="shop-notice__icon" aria-hidden="true">○</span>
+        <span>Checkout cancelled — your routine is still here.</span>
+      </div>
+      <button
+        type="button"
+        id="dismiss-cancel-notice"
+        class="shop-notice__dismiss"
+        aria-label="Dismiss notice"
+      >
+        ×
+      </button>
+    </div>
+
+    <!-- Shop Header -->
+    <header class="shop-header">
+      <span class="shop-header__eyebrow">The Catalog</span>
+      <h1 class="shop-header__title">The evening routine</h1>
+      <p class="shop-header__subhead">
+        Five intentional tools for the hours after the laptop closes.
+        Designed to unwind desk tension, rest screen-weary eyes, and switch off before bed.
+      </p>
+    </header>
+
+    <!-- Individual Products in Ritual-Time Order -->
+    <section class="shop-section" aria-labelledby="products-heading">
+      <div class="shop-section__header">
+        <h2 id="products-heading" class="shop-section__title">Individual tools</h2>
+        <p class="shop-section__subhead">
+          Ordered by ritual time from afternoon desk awareness to late-night wind-down.
+        </p>
+      </div>
+
+      <div class="shop-grid">
+        {sortedProducts.map((product) => (
+          <ProductCard item={product} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Paired Kits / Bundles -->
+    <section class="shop-section" aria-labelledby="kits-heading">
+      <div class="shop-section__header">
+        <h2 id="kits-heading" class="shop-section__title">Paired kits</h2>
+        <p class="shop-section__subhead">
+          Build your evening with paired rituals and honest bundle savings.
+        </p>
+      </div>
+
+      <div class="shop-grid shop-grid--kits">
+        {bundles.map((bundle) => (
+          <ProductCard item={bundle} />
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  function handleCancelNotice() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('checkout') === 'cancel') {
+      const notice = document.getElementById('checkout-cancel-notice');
+      if (notice) {
+        notice.hidden = false;
+      }
+    }
+
+    const dismissBtn = document.getElementById('dismiss-cancel-notice');
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', () => {
+        const notice = document.getElementById('checkout-cancel-notice');
+        if (notice) {
+          notice.hidden = true;
+        }
+      });
+    }
+  }
+
+  handleCancelNotice();
+  document.addEventListener('astro:page-load', handleCancelNotice);
+</script>

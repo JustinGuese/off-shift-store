@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="bg-glow" cx="80%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="oklch(0.55 0.15 35)" stop-opacity="0.5" />
+      <stop offset="60%" stop-color="oklch(0.20 0.04 30)" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="oklch(0.14 0.015 30)" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg-glow)" />
+
+  <!-- Amber/glow ambient orb -->
+  <circle cx="920" cy="220" r="280" fill="oklch(0.66 0.19 35)" opacity="0.22" filter="blur(60px)" />
+
+  <!-- Off-Shift Brand Typography -->
+  <g transform="translate(100, 240)">
+    <!-- Brand wordmark -->
+    <text font-family="'Instrument Serif', Georgia, serif" font-size="96" fill="oklch(0.95 0.015 60)" letter-spacing="-1">
+      Off-Shift
+    </text>
+
+    <!-- Subtitle / Tagline -->
+    <text y="70" font-family="'Geist Variable', -apple-system, sans-serif" font-size="28" font-weight="400" fill="oklch(0.72 0.02 55)">
+      Five small tools for the hours after the laptop closes.
+    </text>
+
+    <!-- Ritual Times Pill -->
+    <g transform="translate(0, 160)">
+      <rect width="380" height="48" rx="24" fill="oklch(0.22 0.02 32)" stroke="oklch(0.35 0.03 35)" />
+      <text x="28" y="30" font-family="'Geist Mono Variable', monospace" font-size="16" fill="oklch(0.66 0.19 35)" letter-spacing="1">
+        18:00 · 20:00 · 21:00 · 22:00 · 23:00
+      </text>
+    </g>
+  </g>
+</svg>

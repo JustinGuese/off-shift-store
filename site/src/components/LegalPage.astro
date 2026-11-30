@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  lastUpdated?: string;
+}
+
+const { title, description, lastUpdated = 'November 2026' } = Astro.props;
+---
+
+<Base title={`${title} — Off-Shift`} description={description} phase="night">
+  <div class="legal-wrapper">
+    <div class="legal-container">
+      <nav class="legal-nav" aria-label="Breadcrumb">
+        <a href="/" class="legal-back-link">
+          <span aria-hidden="true">&larr;</span> Back to routine
+        </a>
+      </nav>
+
+      <header class="legal-header">
+        <h1 class="legal-title">{title}</h1>
+        <p class="legal-meta">Last updated: {lastUpdated}</p>
+      </header>
+
+      <div class="legal-content">
+        <slot />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .legal-wrapper {
+    min-height: 70vh;
+    padding: var(--space-12) 0 var(--space-24);
+  }
+
+  .legal-container {
+    width: 100%;
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+  }
+
+  .legal-nav {
+    margin-bottom: var(--space-8);
+  }
+
+  .legal-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .legal-back-link:hover {
+    color: var(--ink);
+  }
+
+  .legal-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--space-8);
+    margin-bottom: var(--space-10);
+  }
+
+  .legal-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-4xl);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: var(--space-3);
+  }
+
+  .legal-meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Typography styling for slot content */
+  .legal-content {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+
+  .legal-content :global(h2) {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    font-weight: 400;
+    color: var(--ink);
+    margin-top: var(--space-10);
+    margin-bottom: var(--space-4);
+  }
+
+  .legal-content :global(h3) {
+    font-family: var(--font-sans);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-2);
+  }
+
+  .legal-content :global(p) {
+    margin-bottom: var(--space-4);
+  }
+
+  .legal-content :global(ul),
+  .legal-content :global(ol) {
+    margin-bottom: var(--space-6);
+    padding-left: var(--space-6);
+  }
+
+  .legal-content :global(li) {
+    margin-bottom: var(--space-2);
+  }
+
+  .legal-content :global(strong) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .legal-content :global(a) {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .legal-content :global(a:hover) {
+    color: var(--accent);
+  }
+
+  .legal-content :global(address) {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    padding: var(--space-4);
+    background-color: color-mix(in oklch, var(--bg-2) 60%, transparent);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin: var(--space-4) 0 var(--space-6);
+  }
+</style>

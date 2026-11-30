@@ -1,0 +1,221 @@
+---
+import Base from '../layouts/Base.astro';
+import { store } from '../config/site';
+---
+
+<Base
+  title="You're off shift. — Off-Shift"
+  description="Thank you for your order. Your routine is on its way."
+  noindex={true}
+  phase="night"
+>
+  <div class="thanks-wrapper">
+    <div class="thanks-container">
+      <div class="thanks-badge">
+        <span class="thanks-dot" aria-hidden="true"></span>
+        Order Confirmed
+      </div>
+
+      <h1 class="thanks-title">You're off shift.</h1>
+
+      <p class="thanks-lede">
+        Your evening routine is being prepared. Thank you for making space to unwind.
+      </p>
+
+      <div class="thanks-details">
+        <div class="detail-row">
+          <span class="detail-label">Confirmation & Receipt</span>
+          <span class="detail-value">
+            Sent to your email directly from Stripe.
+          </span>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Estimated Delivery</span>
+          <span class="detail-value">
+            Ships from our partner warehouse in {store.shippingDays}.
+          </span>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Tracking Information</span>
+          <span class="detail-value">
+            We will email your tracking link as soon as your package leaves the facility.
+          </span>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Need Assistance?</span>
+          <span class="detail-value">
+            Reach out to <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a> anytime.
+          </span>
+        </div>
+      </div>
+
+      <div class="thanks-actions">
+        <a href="/" class="btn-primary">Return to routine</a>
+        <a href="/shop" class="btn-secondary">Explore the catalog</a>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .thanks-wrapper {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    padding: var(--space-16) 0 var(--space-24);
+  }
+
+  .thanks-container {
+    width: 100%;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+    text-align: center;
+  }
+
+  .thanks-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-6);
+  }
+
+  .thanks-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent);
+    border-radius: 50%;
+  }
+
+  .thanks-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-hero);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: var(--space-4);
+  }
+
+  .thanks-lede {
+    font-family: var(--font-sans);
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: var(--space-10);
+  }
+
+  .thanks-details {
+    background-color: color-mix(in oklch, var(--bg-2) 70%, transparent);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+    margin-bottom: var(--space-10);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  @media (min-width: 640px) {
+    .detail-row {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+  }
+
+  .detail-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    flex-shrink: 0;
+  }
+
+  .detail-value {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink);
+  }
+
+  .detail-value a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .detail-value a:hover {
+    color: var(--accent);
+  }
+
+  .thanks-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    justify-content: center;
+  }
+
+  @media (min-width: 480px) {
+    .thanks-actions {
+      flex-direction: row;
+      gap: var(--space-4);
+    }
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-6);
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-6);
+    background-color: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: border-color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--border-strong);
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { store } from '../config/site';
+---
+
+<LegalPage
+  title="Returns & Refunds"
+  description={`Clear guidelines on our ${store.returnsDays}-day return window and refund process.`}
+>
+  <p>
+    We want you to feel confident bringing Off-Shift tools into your evening routine. If an item does not suit your space or evening habits, we offer a straightforward return process.
+  </p>
+
+  <h2>{store.returnsDays}-Day Return Window</h2>
+  <p>
+    You may request a return within <strong>{store.returnsDays} days</strong> of receiving your delivery. After {store.returnsDays} days from the delivery date, we can no longer accept returns or offer refunds.
+  </p>
+
+  <h2>Eligibility & Condition</h2>
+  <p>
+    To qualify for a refund, returned items must meet the following guidelines:
+  </p>
+  <ul>
+    <li>Items must be in original, gently handled condition with all original packaging, cords, and accessories included.</li>
+    <li>Items must not show excessive wear, physical damage, or unauthorized modifications.</li>
+    <li>For hygiene and safety reasons, personal items should be clean and repackaged securely.</li>
+  </ul>
+
+  <h2>How to Initiate a Return</h2>
+  <ol>
+    <li>
+      Email our support desk at <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a> with your order number and the item you wish to return.
+    </li>
+    <li>
+      Our team will review your request and provide step-by-step instructions and return address details.
+    </li>
+    <li>
+      Package your return securely. We recommend using a trackable shipping service, as we cannot be responsible for packages lost in transit back to our facility.
+    </li>
+  </ol>
+
+  <h2>Refunds & Processing</h2>
+  <p>
+    Once your return is received and inspected at our facility, we will notify you of the status. If approved, your refund will be processed back to your original payment method via Stripe. Please note that banks and card issuers typically take 5–10 business days to post the credit to your statement.
+  </p>
+
+  <h2>Damaged or Defective Items</h2>
+  <p>
+    If your product arrives defective or damaged during shipment, notify us within 7 days of delivery at <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a> with photographs of the damage. We will arrange a replacement or full refund promptly.
+  </p>
+
+  <h2>Contact</h2>
+  <address>
+    {store.legal.entity}<br />
+    {store.legal.address}<br />
+    {store.legal.country}<br />
+    Email: <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>
+  </address>
+</LegalPage>
