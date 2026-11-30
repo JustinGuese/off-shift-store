@@ -4,6 +4,7 @@
   position: relative;
   z-index: 1;
   margin-top: var(--space-10);
+  margin-bottom: var(--space-12); /* room for the toolbar under the stage */
   --hf-dot: 1.625rem;
 }
 
@@ -252,7 +253,7 @@
 .hf__toolbar {
   position: absolute;
   left: 50%;
-  bottom: var(--space-2);
+  top: 100%;
   translate: -50% 0;
   display: flex;
   align-items: center;
@@ -362,6 +363,7 @@
 
 .hf__card-meta {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   margin: 0;
   font-family: var(--font-mono);
@@ -482,15 +484,58 @@
   color: var(--ink);
 }
 
-/* narrow stage: card becomes a bottom sheet over the figure */
+/* labels on the right half of the stage open leftwards */
+.hf__spot.is-flip {
+  flex-direction: row-reverse;
+  padding: 0 calc((44px - var(--hf-dot)) / 2) 0 0;
+  translate: calc(-100% + 44px) 0;
+}
+
+.hf__spot.is-flip .hf__spot-label {
+  translate: 6px 0;
+}
+
+.hf--exploded .hf__spot.is-flip .hf__spot-label,
+.hf__spot.is-flip:hover .hf__spot-label,
+.hf__spot.is-flip.is-hover .hf__spot-label,
+.hf__spot.is-flip:focus-visible .hf__spot-label {
+  translate: 0 0;
+}
+
+@media (max-width: 479px) {
+  .hf__spot-name {
+    display: none;
+  }
+
+  .hf__spot:focus-visible .hf__spot-name,
+  .hf__spot.is-hover .hf__spot-name {
+    display: inline;
+  }
+}
+
+/* stacked layout: toolbar + card flow under the figure */
 @media (max-width: 767px) {
+  .hf {
+    margin-bottom: 0;
+  }
+
+  .hf__toolbar {
+    position: static;
+    translate: none;
+    justify-content: center;
+    margin-top: var(--space-3);
+  }
+
+  .hf--has-selection .hf__toolbar {
+    display: none;
+  }
+
   .hf__card {
-    left: 0;
-    right: 0;
-    top: auto;
-    bottom: 0;
+    position: relative;
+    inset: auto;
     translate: none;
     width: auto;
+    margin-top: var(--space-3);
     padding: var(--space-5);
   }
 

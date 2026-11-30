@@ -1,0 +1,189 @@
+---
+import type { Source } from '../../data/science';
+
+interface Props {
+  source: Source;
+}
+
+const { source } = Astro.props;
+---
+
+<article class="source-card">
+  <div class="source-card__meta">
+    <span class="source-card__authors">{source.authors}</span>
+    <span class="source-card__year">({source.year})</span>
+  </div>
+
+  <h3 class="source-card__title">{source.title}</h3>
+
+  <p class="source-card__journal">{source.journal}</p>
+
+  <div class="source-card__details">
+    <div class="source-card__row">
+      <span class="source-card__term">Design</span>
+      <p class="source-card__desc">{source.design}</p>
+    </div>
+
+    <div class="source-card__row">
+      <span class="source-card__term">Finding</span>
+      <p class="source-card__desc">{source.found}</p>
+    </div>
+  </div>
+
+  <div class="source-card__links">
+    <a
+      href={source.url}
+      target="_blank"
+      rel="noopener"
+      class="source-card__link"
+    >
+      PubMed <span class="source-card__arrow" aria-hidden="true">&nearr;</span>
+    </a>
+    {source.doiUrl && (
+      <a
+        href={source.doiUrl}
+        target="_blank"
+        rel="noopener"
+        class="source-card__link"
+      >
+        DOI <span class="source-card__arrow" aria-hidden="true">&nearr;</span>
+      </a>
+    )}
+  </div>
+</article>
+
+<style>
+  .source-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    gap: var(--space-4);
+    box-sizing: border-box;
+    transition: border-color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .source-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .source-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  .source-card__authors {
+    font-weight: 500;
+  }
+
+  .source-card__year {
+    color: var(--ink-soft);
+    opacity: 0.85;
+  }
+
+  .source-card__title {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .source-card__journal {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-style: italic;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .source-card__details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border);
+  }
+
+  .source-card__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .source-card__term {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+
+  .source-card__desc {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .source-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .source-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .source-card__link:hover {
+    color: var(--accent);
+  }
+
+  .source-card__arrow {
+    display: inline-block;
+    transition: transform var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .source-card__link:hover .source-card__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .source-card__arrow {
+      transition: none;
+    }
+    .source-card__link:hover .source-card__arrow {
+      transform: none;
+    }
+  }
+</style>

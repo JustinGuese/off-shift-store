@@ -1,0 +1,239 @@
+---
+import type { EvidenceTopic as TopicType } from '../../data/science';
+import { featuredSources, highlights } from '../../data/science';
+import { getItem } from '../../data/catalog';
+import StrengthBadge from './StrengthBadge.astro';
+import SourceCard from './SourceCard.astro';
+
+interface Props {
+  topic: TopicType;
+}
+
+const { topic } = Astro.props;
+
+const product = topic.slug !== 'general' ? getItem(topic.slug) : undefined;
+const highlight = highlights[topic.slug];
+const sources = featuredSources(topic);
+
+const usd = (n: number) =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n);
+---
+
+<section id={topic.slug} class="evidence-topic">
+  <div class="evidence-topic__header">
+    {product ? (
+      <div class="evidence-topic__product">
+        <a href={`/shop/${product.slug}`} class="evidence-topic__product-main">
+          <div class="evidence-topic__thumb">
+            <img
+              src={product.images[0]}
+              alt={product.name}
+              width="64"
+              height="64"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="evidence-topic__heading">
+            <h2 class="evidence-topic__title">{product.name}</h2>
+            <span class="evidence-topic__price">{usd(product.priceUsd)}</span>
+          </div>
+        </a>
+        <a href={`/shop/${product.slug}`} class="evidence-topic__shop-btn">
+          View in shop <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    ) : (
+      <div class="evidence-topic__general">
+        <h2 class="evidence-topic__title">{topic.label}</h2>
+      </div>
+    )}
+
+    {highlight && (
+      <blockquote class="evidence-topic__pull">
+        <p class="evidence-topic__pull-text">{highlight}</p>
+      </blockquote>
+    )}
+
+    <div class="evidence-topic__badge">
+      <StrengthBadge strength={topic.strength} />
+    </div>
+  </div>
+
+  <div class="evidence-topic__grid">
+    {sources.map((s) => (
+      <SourceCard source={s} />
+    ))}
+  </div>
+
+  <footer class="evidence-topic__footer">
+    <p class="evidence-topic__device-note">
+      {product
+        ? `Studies used comparable devices, not ours: ${topic.ourDevice}`
+        : topic.ourDevice}
+    </p>
+  </footer>
+</section>
+
+<style>
+  .evidence-topic {
+    scroll-margin-top: var(--space-12);
+    padding: var(--space-10) 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .evidence-topic:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .evidence-topic__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .evidence-topic__product {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .evidence-topic__product-main {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    text-decoration: none;
+  }
+
+  .evidence-topic__thumb {
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--bg-2);
+    flex-shrink: 0;
+  }
+
+  .evidence-topic__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .evidence-topic__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .evidence-topic__title {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    font-weight: 400;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  .evidence-topic__product-main:hover .evidence-topic__title {
+    color: var(--accent);
+  }
+
+  .evidence-topic__price {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .evidence-topic__shop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    text-decoration: none;
+    background: color-mix(in oklch, var(--bg-2) 60%, transparent);
+    transition: all var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .evidence-topic__shop-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .evidence-topic__general .evidence-topic__title {
+    font-size: var(--text-2xl);
+  }
+
+  .evidence-topic__pull {
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+    background: color-mix(in oklch, var(--bg-2) 60%, transparent);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+  }
+
+  .evidence-topic__pull-text {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .evidence-topic__badge {
+    display: flex;
+    align-items: center;
+  }
+
+  .evidence-topic__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  .evidence-topic__footer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .evidence-topic__device-note {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    background: color-mix(in oklch, var(--bg-2) 40%, transparent);
+    border-left: 2px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  @media (max-width: 480px) {
+    .evidence-topic__product {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .evidence-topic__shop-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

@@ -4,7 +4,10 @@ import Gallery from '../../components/shop/Gallery.astro';
 import Price from '../../components/shop/Price.astro';
 import BuyButton from '../../components/shop/BuyButton.astro';
 import KitUpsell from '../../components/shop/KitUpsell.astro';
+import ResearchNote from '../../components/shop/ResearchNote.astro';
+import Reviews from '../../components/shop/Reviews.astro';
 import { catalog, bundleSavings, type CatalogItem } from '../../data/catalog';
+import { reviews, reviewSummary } from '../../data/reviews';
 import '../../styles/shop.css';
 
 export async function getStaticPaths() {
@@ -20,8 +23,10 @@ interface Props {
 
 const { item } = Astro.props;
 const savings = item.kind === 'bundle' ? bundleSavings(item) : 0;
+const summary = reviewSummary(item.slug);
+const realReviews = reviews.filter((r) => r.slug === item.slug && !r.sample);
 
-const productSchema = {
+const productSchema: Record<string, any> = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: item.name,
@@ -35,6 +40,28 @@ const productSchema = {
     url: `https://off-shift.example/shop/${item.slug}`,
   },
 };
+
+if (summary) {
+  productSchema.aggregateRating = {
+    '@type': 'AggregateRating',
+    ratingValue: summary.average,
+    reviewCount: summary.count,
+  };
+  productSchema.review = realReviews.map((r) => ({
+    '@type': 'Review',
+    author: {
+      '@type': 'Person',
+      name: r.author,
+    },
+    datePublished: r.date,
+    reviewRating: {
+      '@type': 'Rating',
+      ratingValue: r.rating,
+      bestRating: 5,
+    },
+    reviewBody: r.body,
+  }));
+}
 ---
 
 <Base
@@ -155,8 +182,14 @@ const productSchema = {
             Off-Shift products are designed for everyday sensory calm, desk breaks, and evening relaxation rituals.
           </p>
         </div>
+
+        <!-- Research Note -->
+        <ResearchNote slug={item.slug} />
       </div>
     </div>
+
+    <!-- Reviews Section -->
+    <Reviews slug={item.slug} />
 
     <!-- Kit Upsell Section -->
     <KitUpsell item={item} />

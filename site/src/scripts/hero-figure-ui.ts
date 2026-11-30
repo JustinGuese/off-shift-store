@@ -98,6 +98,11 @@ export function initHeroFigureUI(root: HTMLElement): HeroFigureUI {
       void card.offsetWidth;
       card.classList.add('is-in');
       if (opts.focusCard) cardName.focus({ preventScroll: true });
+      // stacked layout: make sure the card below the figure is on screen
+      if (window.matchMedia('(max-width: 767px)').matches) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        requestAnimationFrame(() => card.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }));
+      }
     } else {
       card.classList.remove('is-in');
       card.hidden = true;

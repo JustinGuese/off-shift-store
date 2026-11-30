@@ -151,6 +151,7 @@ export async function mountHeroFigure(root: HTMLElement, ui: HeroFigureUI) {
   }
 
   function assemble(startDelay: number) {
+    started = true;
     exploded = false;
     ui.setToggleLabel(false);
     root.classList.remove('hf--exploded');
@@ -290,18 +291,32 @@ export async function mountHeroFigure(root: HTMLElement, ui: HeroFigureUI) {
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
   };
+  // label widths, measured once per resize (not per frame) to decide flip side
+  const spotW = new Map<HTMLElement, number>();
+  const measureSpots = () => ui.spots.forEach((b) => spotW.set(b, b.offsetWidth));
   resize();
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => {
+    resize();
+    measureSpots();
+  });
   ro.observe(stage);
 
   /* run only while visible */
   let visible = true;
   let running = false;
-  const io = new IntersectionObserver(([en]) => {
-    visible = en.isIntersecting;
-    kick();
-  });
-  io.observe(root);
+  let started = reduced;
+  const io = new IntersectionObserver(
+    ([en]) => {
+      visible = en.isIntersecting;
+      if (!started && en.intersectionRatio >= 0.4) {
+        started = true;
+        assemble(0.6);
+      }
+      kick();
+    },
+    { threshold: [0, 0.4] },
+  );
+  io.observe(stage);
   document.addEventListener('visibilitychange', kick);
 
   let last = performance.now();
@@ -322,7 +337,7 @@ export async function mountHeroFigure(root: HTMLElement, ui: HeroFigureUI) {
 
   function tick(now: number) {
     if (!running) return;
-    const dt = Math.max(0, Math.min((window as unknown as { __hfDtCap?: number }).__hfDtCap ?? 0.05, (now - last) / 1000)); // DEBUG-HF
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
     last = now;
     clock += dt;
     const k = reduced ? 30 : 1;
@@ -372,7 +387,8 @@ export async function mountHeroFigure(root: HTMLElement, ui: HeroFigureUI) {
     root.classList.toggle('hf--exploded', eAvg > 0.55);
 
     /* glow finale */
-    glow += (glowTarget - glow) * damp(glowTarget > glow ? 1.6 : 6, dt) * (reduced ? 30 : 1);
+    glow += (glowTarget - glow) * damp((glowTarget > glow ? 1.6 : 6) * k, dt);
+    glow = Math.min(1, Math.max(0, glow));
     const flicker = reduced ? 1 : 0.94 + 0.06 * Math.sin(clock * 3.1);
     fig.glowMats.led.emissiveIntensity = glow * 2.4 * flicker;
     fig.glowMats.display.emissiveIntensity = glow * 1.6;
@@ -391,13 +407,14 @@ export async function mountHeroFigure(root: HTMLElement, ui: HeroFigureUI) {
     /* camera framing */
     const wide = W / H > 0.95 && W >= 560;
     if (selected) {
+      // keep the whole bust in view, centre on the piece, slide left of the card
       bySlug.get(selected)!.pivot.getWorldPosition(lockW);
-      frame.halfH += (0.82 - frame.halfH) * damp(3, dt);
-      frame.halfW += (0.78 - frame.halfW) * damp(3, dt);
-      const cy = Math.min(1.75, Math.max(0.75, lockW.y));
-      frame.cy += (cy - (wide ? 0 : frame.halfH * 0.42) - frame.cy) * damp(3, dt);
-      frame.cx += ((wide ? -frame.halfW * 0.62 * (W / H) / 1.1 : 0) - frame.cx) * damp(3, dt);
-      frame.cx = Math.max(-1.1, frame.cx);
+      frame.halfH += (1.12 - frame.halfH) * damp(3, dt);
+      frame.halfW += (0.8 - frame.halfW) * damp(3, dt);
+      const cy = Math.min(1.42, Math.max(0.95, lockW.y));
+      frame.cy += (cy - frame.cy) * damp(3, dt);
+      const shift = wide ? -0.3 * frame.halfH * camera.aspect : 0;
+      frame.cx += (shift - frame.cx) * damp(3, dt);
     } else {
       const hh = 1.3 + 0.32 * eAvg;
       const hw = 0.85 + 0.9 * eAvg;
@@ -425,7 +442,6 @@ export async function mountHeroFigure(root: HTMLElement, ui: HeroFigureUI) {
     }
 
     renderer.render(scene, camera);
-    (window as unknown as Record<string, unknown>).__hf = { clock, dist: cam.dist, frame: { ...frame }, aspect: camera.aspect, W, H, eAvg };
 
     /* hotspots follow their pieces */
     camera.getWorldPosition(camPos);
@@ -442,6 +458,7 @@ export async function mountHeroFigure(root: HTMLElement, ui: HeroFigureUI) {
       const y = ((1 - tmpV.y) / 2) * H;
       b.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       b.classList.toggle('is-back', !facing);
+      b.classList.toggle('is-flip', x - 22 + (spotW.get(b) ?? 160) > W - 8);
       b.classList.toggle('is-dim', p.opacity < 0.6 && selected !== p.g.slug);
     }
 
@@ -449,8 +466,13 @@ export async function mountHeroFigure(root: HTMLElement, ui: HeroFigureUI) {
   }
 
   // compile every shader variant up front so the suit-up has no first-frame hitch
-  await renderer.compileAsync(scene, camera).catch(() => undefined);
+  if (renderer.extensions.has('KHR_parallel_shader_compile')) {
+    await renderer.compileAsync(scene, camera).catch(() => undefined);
+  } else {
+    renderer.compile(scene, camera);
+  }
   ui.ready();
+  measureSpots();
   if (reduced) {
     order.forEach((p) => (p.e = 0));
     exploded = false;
@@ -462,7 +484,6 @@ export async function mountHeroFigure(root: HTMLElement, ui: HeroFigureUI) {
   } else {
     ui.setToggleLabel(true);
     root.classList.add('hf--exploded');
-    assemble(0.9);
     yawTarget = 0;
   }
   kick();

@@ -1,0 +1,283 @@
+---
+import { getCollection } from 'astro:content';
+import { evidence, highlights } from '../../data/science';
+
+const teaserSlugs = ['heated-eye-mask', 'red-light-mask', 'neck-massager'] as const;
+
+const cards = teaserSlugs.map((slug) => {
+  const topic = evidence.find((e) => e.slug === slug);
+  return {
+    slug,
+    label: topic?.label ?? slug,
+    highlight: highlights[slug] ?? '',
+  };
+});
+
+const allArticles = await getCollection('journal');
+const articles = allArticles
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
+---
+
+<section class="research-teaser" aria-labelledby="research-teaser-heading">
+  <div class="research-teaser__inner">
+    <!-- Science Section -->
+    <div class="research-teaser__header">
+      <div class="research-teaser__title-group">
+        <span class="research-teaser__eyebrow">Evidence</span>
+        <h2 id="research-teaser-heading" class="research-teaser__heading">The science behind it</h2>
+      </div>
+      <a href="/science" class="research-teaser__top-link">
+        All the research &rarr;
+      </a>
+    </div>
+
+    <div class="research-teaser__grid">
+      {cards.map((card) => (
+        <article class="research-teaser-card">
+          <span class="research-teaser-card__label">{card.label}</span>
+          <p class="research-teaser-card__highlight">{card.highlight}</p>
+          <a href={`/science#${card.slug}`} class="research-teaser-card__link">
+            Read the studies &rarr;
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <!-- Journal Section -->
+    {articles.length > 0 && (
+      <div class="research-teaser__journal">
+        <div class="research-teaser__journal-header">
+          <div class="research-teaser__title-group">
+            <span class="research-teaser__eyebrow">Editorial</span>
+            <h3 class="research-teaser__subheading">From the journal</h3>
+          </div>
+          <a href="/journal" class="research-teaser__top-link">
+            All articles &rarr;
+          </a>
+        </div>
+
+        <div class="research-teaser__articles-grid">
+          {articles.map((entry) => {
+            const formattedDate = new Intl.DateTimeFormat('en-US', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+              timeZone: 'UTC',
+            }).format(entry.data.pubDate);
+
+            return (
+              <article class="journal-teaser-card">
+                <div class="journal-teaser-card__meta">
+                  <span class="journal-teaser-card__kind">{entry.data.kind}</span>
+                  <time datetime={entry.data.pubDate.toISOString()} class="journal-teaser-card__date">
+                    {formattedDate}
+                  </time>
+                </div>
+                <h4 class="journal-teaser-card__title">
+                  <a href={`/journal/${entry.id}`} class="journal-teaser-card__title-link">
+                    {entry.data.title}
+                  </a>
+                </h4>
+                <p class="journal-teaser-card__desc">{entry.data.description}</p>
+                <a href={`/journal/${entry.id}`} class="journal-teaser-card__link">
+                  Read article &rarr;
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .research-teaser {
+    padding: var(--space-20) var(--space-6);
+    border-bottom: 1px solid var(--border);
+    background-color: color-mix(in oklch, var(--bg) 85%, transparent);
+  }
+
+  .research-teaser__inner {
+    max-width: 74rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .research-teaser__header,
+  .research-teaser__journal-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+
+  @media (min-width: 640px) {
+    .research-teaser__header,
+    .research-teaser__journal-header {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+  }
+
+  .research-teaser__title-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .research-teaser__eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .research-teaser__heading,
+  .research-teaser__subheading {
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .research-teaser__subheading {
+    font-size: var(--text-2xl);
+  }
+
+  .research-teaser__top-link {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .research-teaser__top-link:hover {
+    text-decoration: underline;
+  }
+
+  .research-teaser__grid,
+  .research-teaser__articles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .research-teaser__grid,
+    .research-teaser__articles-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .research-teaser-card,
+  .journal-teaser-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    background-color: color-mix(in oklch, var(--bg-2) 30%, transparent);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .research-teaser-card__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .research-teaser-card__highlight {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+    flex: 1;
+  }
+
+  .research-teaser-card__link,
+  .journal-teaser-card__link {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: auto;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .research-teaser-card__link:hover,
+  .journal-teaser-card__link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .research-teaser__journal {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--border);
+  }
+
+  .journal-teaser-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .journal-teaser-card__kind {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background-color: color-mix(in oklch, var(--accent) 12%, transparent);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+  }
+
+  .journal-teaser-card__date {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+  }
+
+  .journal-teaser-card__title {
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .journal-teaser-card__title-link {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .journal-teaser-card__title-link:hover {
+    color: var(--accent);
+  }
+
+  .journal-teaser-card__desc {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+    flex: 1;
+  }
+</style>

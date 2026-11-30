@@ -361,11 +361,11 @@ export function buildFigure(): Figure {
       new Vector3(-Math.cos(phi) * Math.sin(th) / S.x, Math.cos(th) / S.y, Math.sin(phi) * Math.sin(th) / S.z).normalize();
 
     // eye + mouth openings (dark recesses)
-    const hole = new MeshStandardMaterial({ color: PALETTE.ink, roughness: 0.9 });
+    const hole = new MeshStandardMaterial({ color: oklch(0.42, 0.02, 250), roughness: 0.9 });
     const holes: [number, number, number, number][] = [
-      [Math.PI / 2 - 0.38, 1.5, 0.072, 0.03],
-      [Math.PI / 2 + 0.38, 1.5, 0.072, 0.03],
-      [Math.PI / 2, 2.12, 0.085, 0.016],
+      [Math.PI / 2 - 0.37, 1.5, 0.062, 0.024],
+      [Math.PI / 2 + 0.37, 1.5, 0.062, 0.024],
+      [Math.PI / 2, 2.12, 0.07, 0.012],
     ];
     for (const [phi, th, w, h] of holes) {
       const m = new Mesh(new CircleGeometry(1, 32), hole);

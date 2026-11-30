@@ -8,6 +8,7 @@ import Ritual from '../components/story/Ritual.astro';
 import GlowRitual from '../components/story/GlowRitual.astro';
 import Kits from '../components/story/Kits.astro';
 import StraightTalk from '../components/story/StraightTalk.astro';
+import ResearchTeaser from '../components/story/ResearchTeaser.astro';
 import Faq from '../components/story/Faq.astro';
 
 import { getItem, products } from '../data/catalog';
@@ -142,6 +143,9 @@ const pageSchemas = [organizationSchema, itemListSchema];
 
     {/* Chapter 10: Straight talk */}
     <StraightTalk />
+
+    {/* The science behind it */}
+    <ResearchTeaser />
 
     {/* Chapter 11: FAQ */}
     <Faq />

@@ -28,6 +28,15 @@ const currentYear = new Date().getFullYear();
         </div>
 
         <div class="site-footer__col">
+          <h3 class="site-footer__heading">Transparency</h3>
+          <ul class="site-footer__list" role="list">
+            <li><a href="/science" class="site-footer__link">The research</a></li>
+            <li><a href="/reviews" class="site-footer__link">Reviews</a></li>
+            <li><a href="/journal" class="site-footer__link">Journal</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
           <h3 class="site-footer__heading">Legal & Info</h3>
           <ul class="site-footer__list" role="list">
             <li><a href="/shipping" class="site-footer__link">Shipping</a></li>
@@ -106,6 +115,12 @@ const currentYear = new Date().getFullYear();
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-8);
+  }
+
+  @media (min-width: 640px) {
+    .site-footer__links-group {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   .site-footer__heading {
