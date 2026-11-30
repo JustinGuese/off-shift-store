@@ -103,7 +103,7 @@ const promises = [
                   </div>
 
                   <div class="review-card__badges">
-                    <span class="review-badge review-badge--verified">Verified order</span>
+                    {!rev.sample && <span class="review-badge review-badge--verified">Verified order</span>}
                     {rev.sample && <span class="review-badge review-badge--sample">Sample</span>}
                   </div>
                 </header>
