@@ -26,7 +26,26 @@ import { store } from '../../config/site';
         <p class="story-straight-talk__text">
           Non-medical wellness tools crafted for sensory unwinding. We make honest comfort accessories for the hours after screen time ends.
         </p>
+        <a href="/science" class="story-straight-talk__link">What the research says &rarr;</a>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .story-straight-talk__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .story-straight-talk__link:hover {
+    text-decoration: underline;
+  }
+</style>

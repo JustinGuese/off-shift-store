@@ -1,0 +1,274 @@
+---
+import { reviewsFor, type Review } from '../../data/reviews';
+import { getItem } from '../../data/catalog';
+import { store } from '../../config/site';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const isDev = Boolean(import.meta.env.DEV);
+const productReviews: Review[] = reviewsFor(slug, isDev);
+const product = getItem(slug);
+const productName = product ? product.name : slug;
+const mailtoHref = `mailto:${store.supportEmail}?subject=${encodeURIComponent(`Review: ${productName}`)}`;
+---
+
+<section class="reviews-section" id="reviews" aria-labelledby="reviews-heading">
+  <div class="reviews-container">
+    <div class="reviews-header">
+      <h2 id="reviews-heading" class="reviews-title">Customer Reviews</h2>
+      <p class="reviews-subtitle">Honest feedback from people using our tools in their evening routine.</p>
+    </div>
+
+    {productReviews.length > 0 ? (
+      <div class="reviews-grid">
+        {productReviews.map((rev) => (
+          <article class="review-card">
+            <header class="review-card__header">
+              <div class="review-card__meta">
+                <span class="review-card__author">{rev.author}</span>
+                {rev.location && <span class="review-card__location">{rev.location}</span>}
+                <time datetime={rev.date} class="review-card__date">
+                  {new Date(rev.date).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
+                </time>
+              </div>
+
+              <div class="review-card__badges">
+                {!rev.sample && <span class="review-badge review-badge--verified">Verified order</span>}
+                {rev.sample && <span class="review-badge review-badge--sample">Sample</span>}
+              </div>
+            </header>
+
+            <div class="review-card__rating" aria-label={`Rating: ${rev.rating} out of 5 stars`}>
+              <div class="review-stars" aria-hidden="true">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <span class:list={['review-star', star <= rev.rating ? 'is-filled' : 'is-empty']}>
+                    ★
+                  </span>
+                ))}
+              </div>
+              <span class="review-rating-text">{rev.rating} / 5</span>
+            </div>
+
+            {rev.title && <h3 class="review-card__title">{rev.title}</h3>}
+            <p class="review-card__body">{rev.body}</p>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="reviews-empty">
+        <p class="reviews-empty__lead">
+          No reviews yet. This shop is new and we won't make any up. Bought one? Tell us how your evenings are going.
+        </p>
+        <div class="reviews-empty__action">
+          <a href={mailtoHref} class="reviews-empty__link">
+            Send a review by email &rarr;
+          </a>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .reviews-section {
+    padding: var(--space-8, 3rem) 0;
+    border-top: 1px solid var(--border);
+    margin-top: var(--space-8, 3rem);
+  }
+
+  .reviews-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .reviews-header {
+    margin-bottom: var(--space-6, 2rem);
+  }
+
+  .reviews-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl, clamp(1.5rem, 1.3rem + 1vw, 2rem));
+    font-weight: 400;
+    color: var(--ink);
+    margin: 0 0 var(--space-2, 0.5rem) 0;
+    line-height: 1.2;
+  }
+
+  .reviews-subtitle {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4, 1.25rem);
+  }
+
+  @media (min-width: 640px) {
+    .reviews-grid {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+  }
+
+  .review-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 8px);
+    padding: var(--space-4, 1.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3, 0.75rem);
+    box-sizing: border-box;
+  }
+
+  .review-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .review-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+  }
+
+  .review-card__author {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .review-card__location::before,
+  .review-card__date::before {
+    content: '·';
+    margin-right: var(--space-2, 0.5rem);
+  }
+
+  .review-card__badges {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .review-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 9999px;
+    font-weight: 500;
+  }
+
+  .review-badge--verified {
+    background: color-mix(in oklch, var(--ink) 8%, transparent);
+    color: var(--ink-soft);
+    border: 1px solid var(--border);
+  }
+
+  .review-badge--sample {
+    background: color-mix(in oklch, var(--accent) 15%, transparent);
+    color: var(--accent);
+    border: 1px solid color-mix(in oklch, var(--accent) 30%, transparent);
+  }
+
+  .review-card__rating {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .review-stars {
+    display: inline-flex;
+    gap: 2px;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+
+  .review-star.is-filled {
+    color: var(--accent);
+  }
+
+  .review-star.is-empty {
+    opacity: 0.25;
+  }
+
+  .review-rating-text {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+  }
+
+  .review-card__title {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .review-card__body {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .reviews-empty {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 8px);
+    padding: var(--space-6, 1.75rem);
+    text-align: left;
+    box-sizing: border-box;
+  }
+
+  .reviews-empty__lead {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    color: var(--ink);
+    line-height: 1.6;
+    margin: 0 0 var(--space-4, 1.25rem) 0;
+  }
+
+  .reviews-empty__action {
+    display: flex;
+  }
+
+  .reviews-empty__link {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.15s ease;
+  }
+
+  .reviews-empty__link:hover {
+    opacity: 0.8;
+  }
+</style>

@@ -1,0 +1,511 @@
+---
+import Base from '../layouts/Base.astro';
+import NightOffTable from '../components/shop/NightOffTable.astro';
+import { visibleReviews, type Review } from '../data/reviews';
+import { catalog, getItem } from '../data/catalog';
+import { store } from '../config/site';
+
+const isDev = Boolean(import.meta.env.DEV);
+const allReviews: Review[] = visibleReviews(isDev);
+
+const promises = [
+  {
+    title: 'Free standard shipping',
+    text: `Every order ships directly from our partner logistics warehouse to US addresses at no charge, taking ${store.shippingDays} with end-to-end tracking.`,
+  },
+  {
+    title: `${store.returnsDays}-day return window`,
+    text: `Take a full ${store.returnsDays} days to try any tool in your evening routine. If it does not suit your space, send it back for a full refund.`,
+  },
+  {
+    title: 'Comfort, not medicine',
+    text: 'We make tools for evening unwinding and sensory calm. We never make medical claims, promise quick fixes, or invent testimonials.',
+  },
+];
+---
+
+<Base
+  title="Customer Reviews & What You Can Count On — Off-Shift"
+  description="Honest reviews, delivery and return promises, and why we do not display star ratings without authentic customer feedback."
+>
+  <main id="main-content" class="reviews-page">
+    <div class="reviews-page__hero">
+      <span class="reviews-page__eyebrow">Customer reviews</span>
+      <h1 class="reviews-page__title">What you can count on</h1>
+      <p class="reviews-page__lead">
+        Straightforward promises, real reviews from people who use our tools, and our policy on honest feedback.
+      </p>
+    </div>
+
+    <!-- Promises section -->
+    <section class="promises-section" aria-labelledby="promises-heading">
+      <h2 id="promises-heading" class="sr-only">Our promises to you</h2>
+      <div class="promises-grid">
+        {promises.map((p) => (
+          <div class="promise-card">
+            <h3 class="promise-card__title">{p.title}</h3>
+            <p class="promise-card__text">{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Why no star ratings section -->
+    <section class="rating-policy-section" aria-labelledby="policy-heading">
+      <div class="rating-policy-card">
+        <h2 id="policy-heading" class="rating-policy-card__title">Why there are no star ratings here yet</h2>
+        <div class="rating-policy-card__body">
+          <p>
+            Off-Shift is a new store. Many brands launch by buying fake 5-star reviews or copying generic testimonials from other websites. We refuse to do that.
+          </p>
+          <p>
+            Every review on our site must come from a verified customer with an actual order reference. Until customers submit their honest thoughts after using our tools in their evening routine, our score displays stay empty.
+          </p>
+          <p class="rating-policy-card__footer">
+            Want to see the research behind our device choices? <a href="/science" class="text-link">Explore the research page &rarr;</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer reviews listing -->
+    <section class="reviews-list-section" aria-labelledby="all-reviews-heading">
+      <div class="reviews-list-header">
+        <h2 id="all-reviews-heading" class="reviews-list-title">All customer reviews</h2>
+        <p class="reviews-list-subtitle">Unedited feedback from verified orders across our collection.</p>
+      </div>
+
+      {allReviews.length > 0 ? (
+        <div class="reviews-grid">
+          {allReviews.map((rev) => {
+            const product = getItem(rev.slug);
+            const productName = product ? product.name : rev.slug;
+            return (
+              <article class="review-card">
+                <header class="review-card__header">
+                  <div>
+                    <div class="review-card__meta">
+                      <span class="review-card__author">{rev.author}</span>
+                      {rev.location && <span class="review-card__location">{rev.location}</span>}
+                      <time datetime={rev.date} class="review-card__date">
+                        {new Date(rev.date).toLocaleDateString('en-US', {
+                          year: 'numeric',
+                          month: 'short',
+                          day: 'numeric',
+                        })}
+                      </time>
+                    </div>
+                    {product && (
+                      <div class="review-card__product-link">
+                        Purchased: <a href={`/shop/${product.slug}`}>{productName}</a>
+                      </div>
+                    )}
+                  </div>
+
+                  <div class="review-card__badges">
+                    {!rev.sample && <span class="review-badge review-badge--verified">Verified order</span>}
+                    {rev.sample && <span class="review-badge review-badge--sample">Sample</span>}
+                  </div>
+                </header>
+
+                <div class="review-card__rating" aria-label={`Rating: ${rev.rating} out of 5 stars`}>
+                  <div class="review-stars" aria-hidden="true">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <span class:list={['review-star', star <= rev.rating ? 'is-filled' : 'is-empty']}>
+                        ★
+                      </span>
+                    ))}
+                  </div>
+                  <span class="review-rating-text">{rev.rating} / 5</span>
+                </div>
+
+                {rev.title && <h3 class="review-card__title">{rev.title}</h3>}
+                <p class="review-card__body">{rev.body}</p>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="reviews-empty">
+          <p class="reviews-empty__lead">
+            No reviews yet. This shop is new and we won't make any up. Bought one? Tell us how your evenings are going.
+          </p>
+          <div class="reviews-empty__action">
+            <a
+              href={`mailto:${store.supportEmail}?subject=${encodeURIComponent('Review: Evening routine tool')}`}
+              class="reviews-empty__link"
+            >
+              Send a review by email &rarr;
+            </a>
+          </div>
+        </div>
+      )}
+    </section>
+
+    <!-- Night Off table section -->
+    <section class="night-off-section" aria-labelledby="night-off-heading">
+      <div class="night-off-header">
+        <h2 id="night-off-heading" class="night-off-title">The Evening Sets</h2>
+        <p class="night-off-subtitle">Compare our curated Night Off bundles to find the right pieces for your evening wind-down.</p>
+      </div>
+      <NightOffTable />
+    </section>
+  </main>
+</Base>
+
+<style>
+  .reviews-page {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: var(--space-8, 3rem) var(--space-4, 1rem) var(--space-12, 5rem);
+    box-sizing: border-box;
+  }
+
+  .reviews-page__hero {
+    margin-bottom: var(--space-8, 3rem);
+    text-align: left;
+  }
+
+  .reviews-page__eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: var(--space-2, 0.5rem);
+  }
+
+  .reviews-page__title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+    font-weight: 400;
+    color: var(--ink);
+    margin: 0 0 var(--space-3, 0.75rem) 0;
+    line-height: 1.15;
+  }
+
+  .reviews-page__lead {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 640px;
+  }
+
+  /* Promises */
+  .promises-section {
+    margin-bottom: var(--space-8, 3rem);
+  }
+
+  .promises-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4, 1.25rem);
+  }
+
+  @media (min-width: 680px) {
+    .promises-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .promise-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 8px);
+    padding: var(--space-5, 1.5rem);
+    box-sizing: border-box;
+  }
+
+  .promise-card__title {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 var(--space-2, 0.5rem) 0;
+  }
+
+  .promise-card__text {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Policy Card */
+  .rating-policy-section {
+    margin-bottom: var(--space-8, 3rem);
+  }
+
+  .rating-policy-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-md, 8px);
+    padding: var(--space-6, 1.75rem);
+    box-sizing: border-box;
+  }
+
+  .rating-policy-card__title {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl, 1.35rem);
+    font-weight: 400;
+    color: var(--ink);
+    margin: 0 0 var(--space-3, 0.75rem) 0;
+  }
+
+  .rating-policy-card__body p {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin: 0 0 var(--space-3, 0.75rem) 0;
+  }
+
+  .rating-policy-card__body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .rating-policy-card__footer {
+    padding-top: var(--space-2, 0.5rem);
+  }
+
+  .text-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 500;
+  }
+
+  .text-link:hover {
+    opacity: 0.8;
+  }
+
+  /* Reviews List */
+  .reviews-list-section {
+    margin-bottom: var(--space-12, 4.5rem);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-8, 3rem);
+  }
+
+  .reviews-list-header {
+    margin-bottom: var(--space-6, 2rem);
+  }
+
+  .reviews-list-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl, 1.75rem);
+    font-weight: 400;
+    color: var(--ink);
+    margin: 0 0 var(--space-2, 0.5rem) 0;
+  }
+
+  .reviews-list-subtitle {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4, 1.25rem);
+  }
+
+  @media (min-width: 640px) {
+    .reviews-grid {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+  }
+
+  .review-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 8px);
+    padding: var(--space-4, 1.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3, 0.75rem);
+    box-sizing: border-box;
+  }
+
+  .review-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .review-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+  }
+
+  .review-card__author {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .review-card__location::before,
+  .review-card__date::before {
+    content: '·';
+    margin-right: var(--space-2, 0.5rem);
+  }
+
+  .review-card__product-link {
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+    margin-top: var(--space-1, 0.25rem);
+  }
+
+  .review-card__product-link a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .review-card__badges {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .review-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 9999px;
+    font-weight: 500;
+  }
+
+  .review-badge--verified {
+    background: color-mix(in oklch, var(--ink) 8%, transparent);
+    color: var(--ink-soft);
+    border: 1px solid var(--border);
+  }
+
+  .review-badge--sample {
+    background: color-mix(in oklch, var(--accent) 15%, transparent);
+    color: var(--accent);
+    border: 1px solid color-mix(in oklch, var(--accent) 30%, transparent);
+  }
+
+  .review-card__rating {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .review-stars {
+    display: inline-flex;
+    gap: 2px;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+
+  .review-star.is-filled {
+    color: var(--accent);
+  }
+
+  .review-star.is-empty {
+    opacity: 0.25;
+  }
+
+  .review-rating-text {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+  }
+
+  .review-card__title {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .review-card__body {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .reviews-empty {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 8px);
+    padding: var(--space-6, 1.75rem);
+    text-align: left;
+    box-sizing: border-box;
+  }
+
+  .reviews-empty__lead {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    color: var(--ink);
+    line-height: 1.6;
+    margin: 0 0 var(--space-4, 1.25rem) 0;
+  }
+
+  .reviews-empty__action {
+    display: flex;
+  }
+
+  .reviews-empty__link {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.15s ease;
+  }
+
+  .reviews-empty__link:hover {
+    opacity: 0.8;
+  }
+
+  /* Night Off Section */
+  .night-off-section {
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-8, 3rem);
+  }
+
+  .night-off-header {
+    margin-bottom: var(--space-6, 2rem);
+  }
+
+  .night-off-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl, 1.75rem);
+    font-weight: 400;
+    color: var(--ink);
+    margin: 0 0 var(--space-2, 0.5rem) 0;
+  }
+
+  .night-off-subtitle {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+    margin: 0;
+  }
+</style>

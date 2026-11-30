@@ -1,0 +1,269 @@
+---
+import type { CompetitorCategory } from '../../data/competitors';
+import { competitors, priceNote, checkedOn } from '../../data/competitors';
+import { catalog } from '../../data/catalog';
+
+interface Props {
+  category: CompetitorCategory;
+  ours?: string;
+}
+
+const { category, ours } = Astro.props;
+
+// Filter competitors by category
+const categoryCompetitors = competitors.filter((c) => c.category === category);
+
+// Category mapping fallback to find our catalog product if not specified explicitly
+const categoryToSlugMap: Record<CompetitorCategory, string> = {
+  'led-mask': 'red-light-mask',
+  'posture': 'posture-brace',
+  'eye-mask': 'heated-eye-mask',
+  'neck': 'neck-massager',
+  'scalp': 'scalp-massager',
+};
+
+const ourSlug = ours || categoryToSlugMap[category];
+const ourProduct = catalog.find((item) => item.slug === ourSlug);
+
+const usd = (n: number) =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n);
+---
+
+<div class="competitor-table-container">
+  <div class="competitor-table__scroll" tabindex="0" role="region" aria-label="Product comparison table">
+    <table class="competitor-table">
+      <caption class="sr-only">Comparison of products in {category}</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="competitor-table__th">Product</th>
+          <th scope="col" class="competitor-table__th">List price</th>
+          <th scope="col" class="competitor-table__th">Sale price seen</th>
+          <th scope="col" class="competitor-table__th">Headline specs</th>
+          <th scope="col" class="competitor-table__th">Regulatory status</th>
+          <th scope="col" class="competitor-table__th">Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ourProduct && (
+          <tr class="competitor-table__row competitor-table__row--ours">
+            <td class="competitor-table__td competitor-table__td--product">
+              <span class="competitor-table__badge">Our pick</span>
+              <a href={`/shop/${ourProduct.slug}`} class="competitor-table__link competitor-table__link--strong">
+                {ourProduct.name}
+              </a>
+            </td>
+            <td class="competitor-table__td competitor-table__td--num">
+              {usd(ourProduct.priceUsd)}
+            </td>
+            <td class="competitor-table__td competitor-table__td--muted">
+              —
+            </td>
+            <td class="competitor-table__td competitor-table__td--specs">
+              <ul class="competitor-table__specs-list">
+                {ourProduct.specs.slice(0, 4).map((s) => (
+                  <li>
+                    <span class="competitor-table__spec-label">{s.label}:</span> {s.value}
+                  </li>
+                ))}
+              </ul>
+            </td>
+            <td class="competitor-table__td competitor-table__td--muted">
+              Comfort device
+            </td>
+            <td class="competitor-table__td">
+              <a href={`/shop/${ourProduct.slug}`} class="competitor-table__link">
+                Off-Shift
+              </a>
+            </td>
+          </tr>
+        )}
+        {categoryCompetitors.map((comp) => (
+          <tr class="competitor-table__row">
+            <td class="competitor-table__td competitor-table__td--product">
+              <span class="competitor-table__brand">{comp.brand}</span>
+              <span class="competitor-table__comp-name">{comp.name}</span>
+            </td>
+            <td class="competitor-table__td competitor-table__td--num">
+              {usd(comp.listPriceUsd)}
+            </td>
+            <td class="competitor-table__td competitor-table__td--num">
+              {comp.promoPriceUsd ? usd(comp.promoPriceUsd) : '—'}
+            </td>
+            <td class="competitor-table__td competitor-table__td--specs">
+              <ul class="competitor-table__specs-list">
+                {comp.specs.map((spec) => (
+                  <li>{spec}</li>
+                ))}
+              </ul>
+            </td>
+            <td class="competitor-table__td">
+              {comp.regulatoryStatus || '—'}
+            </td>
+            <td class="competitor-table__td">
+              <a
+                href={comp.url}
+                target="_blank"
+                rel="noopener"
+                class="competitor-table__link"
+              >
+                Brand site ↗
+              </a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <footer class="competitor-table__footer">
+    <p class="competitor-table__note">{priceNote}</p>
+    <p class="competitor-table__checked">Checked on {checkedOn}.</p>
+  </footer>
+</div>
+
+<style>
+  .competitor-table-container {
+    margin: var(--space-8) 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-2);
+    overflow: hidden;
+  }
+
+  .competitor-table__scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+  }
+
+  .competitor-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    text-align: left;
+  }
+
+  .competitor-table__th {
+    background: color-mix(in oklch, var(--ink) 5%, var(--bg-2));
+    padding: var(--space-3) var(--space-4);
+    font-weight: 600;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .competitor-table__td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-soft);
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  .competitor-table__row:last-child .competitor-table__td {
+    border-bottom: none;
+  }
+
+  .competitor-table__row--ours {
+    background: color-mix(in oklch, var(--accent) 7%, transparent);
+  }
+
+  .competitor-table__row--ours .competitor-table__td {
+    color: var(--ink);
+  }
+
+  .competitor-table__td--product {
+    min-width: 180px;
+  }
+
+  .competitor-table__badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-1);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .competitor-table__brand {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .competitor-table__comp-name {
+    display: block;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .competitor-table__link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .competitor-table__link:hover {
+    color: var(--accent);
+  }
+
+  .competitor-table__link--strong {
+    font-weight: 600;
+    display: block;
+  }
+
+  .competitor-table__td--num {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .competitor-table__td--muted {
+    color: var(--ink-soft);
+    opacity: 0.7;
+  }
+
+  .competitor-table__td--specs {
+    min-width: 200px;
+  }
+
+  .competitor-table__specs-list {
+    margin: 0;
+    padding-left: var(--space-4);
+    list-style-type: disc;
+  }
+
+  .competitor-table__specs-list li {
+    margin-bottom: var(--space-1);
+  }
+
+  .competitor-table__spec-label {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .competitor-table__footer {
+    padding: var(--space-3) var(--space-4);
+    background: color-mix(in oklch, var(--ink) 3%, var(--bg-2));
+    border-top: 1px solid var(--border);
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+  }
+
+  .competitor-table__note {
+    margin: 0 0 var(--space-1);
+    line-height: 1.4;
+  }
+
+  .competitor-table__checked {
+    margin: 0;
+    opacity: 0.8;
+  }
+</style>

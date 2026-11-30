@@ -1,0 +1,152 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  article: CollectionEntry<'journal'>;
+}
+
+const { article } = Astro.props;
+const { title, description, pubDate, kind } = article.data;
+
+const formattedDate = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+}).format(pubDate);
+
+const kindLabels: Record<string, string> = {
+  guide: 'Guide',
+  comparison: 'Comparison',
+  list: 'List',
+};
+---
+
+<article class="article-card">
+  <div class="article-card__meta">
+    <span class={`article-card__kind article-card__kind--${kind}`}>
+      {kindLabels[kind] || kind}
+    </span>
+    <time datetime={pubDate.toISOString()} class="article-card__date">
+      {formattedDate}
+    </time>
+  </div>
+
+  <h3 class="article-card__title">
+    <a href={`/journal/${article.id}`} class="article-card__title-link">
+      {title}
+    </a>
+  </h3>
+
+  <p class="article-card__description">
+    {description}
+  </p>
+
+  <div class="article-card__footer">
+    <a href={`/journal/${article.id}`} class="article-card__read-more">
+      Read article →
+    </a>
+  </div>
+</article>
+
+<style>
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-subtle);
+    transition: transform var(--duration-fast) var(--ease-out-expo),
+                border-color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .article-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+
+  .article-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    font-size: var(--text-xs);
+  }
+
+  .article-card__kind {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: color-mix(in oklch, var(--ink) 8%, var(--bg-2));
+    color: var(--ink);
+  }
+
+  .article-card__kind--guide {
+    background: color-mix(in oklch, var(--accent) 15%, transparent);
+    color: var(--accent);
+  }
+
+  .article-card__kind--comparison {
+    background: color-mix(in oklch, var(--glow) 20%, transparent);
+    color: var(--ink);
+  }
+
+  .article-card__kind--list {
+    background: color-mix(in oklch, var(--ink) 12%, transparent);
+    color: var(--ink);
+  }
+
+  .article-card__date {
+    color: var(--ink-soft);
+  }
+
+  .article-card__title {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    line-height: 1.25;
+  }
+
+  .article-card__title-link {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .article-card__title-link:hover {
+    color: var(--accent);
+  }
+
+  .article-card__description {
+    margin: 0 0 var(--space-6);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    flex-grow: 1;
+  }
+
+  .article-card__footer {
+    display: flex;
+    align-items: center;
+  }
+
+  .article-card__read-more {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    transition: transform var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .article-card__read-more:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

@@ -1,0 +1,260 @@
+---
+import Base from '../layouts/Base.astro';
+import { evidence, checkedOn } from '../data/science';
+import { site } from '../config/site';
+import StrengthBadge from '../components/science/StrengthBadge.astro';
+import EvidenceTopic from '../components/science/EvidenceTopic.astro';
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'The science behind it',
+  description:
+    'Published research on the types of tools we choose, with paper links, study designs, and findings.',
+  url: `${site.url}/science`,
+};
+---
+
+<Base
+  title="The science behind it — Off-Shift"
+  description="Published research on the types of tools we choose, with paper links, study designs, and findings."
+  phase="night"
+  schemas={[webPageSchema]}
+>
+  <div class="science-page">
+    <div class="science-container">
+      <header class="science-header">
+        <nav class="science-nav" aria-label="Breadcrumb">
+          <a href="/" class="science-back-link">
+            <span aria-hidden="true">&larr;</span> Back to routine
+          </a>
+        </nav>
+
+        <h1 class="science-title">The science behind it</h1>
+
+        <p class="science-lead">
+          We picked these tools because published research on these types of device points the same way.
+          Below are the supportive studies, with direct links to the papers, checked on {checkedOn}.
+          Every study examines categories of devices rather than our specific products.
+        </p>
+
+        <div class="science-legend" aria-label="Evidence strength ratings">
+          <span class="science-legend__title">Evidence ratings:</span>
+          <span class="science-legend__item">
+            <StrengthBadge strength="moderate" />
+            <span class="science-legend__text">Systematic reviews or multiple consistent trials</span>
+          </span>
+          <span class="science-legend__sep" aria-hidden="true">&middot;</span>
+          <span class="science-legend__item">
+            <StrengthBadge strength="limited" />
+            <span class="science-legend__text">Smaller trials or modest certainty</span>
+          </span>
+          <span class="science-legend__sep" aria-hidden="true">&middot;</span>
+          <span class="science-legend__item">
+            <StrengthBadge strength="early" />
+            <span class="science-legend__text">Preliminary, pilot, or lab-only studies</span>
+          </span>
+        </div>
+
+        <nav class="science-jump" aria-label="Jump to section">
+          <span class="science-jump__label">Jump to:</span>
+          <div class="science-jump__links">
+            {evidence.map((t) => (
+              <a href={`#${t.slug}`} class="science-jump__link">
+                {t.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      </header>
+
+      <div class="science-topics">
+        {evidence.map((topic) => (
+          <EvidenceTopic topic={topic} />
+        ))}
+      </div>
+
+      <aside class="science-closing">
+        <p class="science-closing__text">
+          Comfort tools, not medical devices. If you have a health condition, ask your doctor first.
+        </p>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .science-page {
+    min-height: 80vh;
+    padding: var(--space-12) 0 var(--space-24);
+  }
+
+  .science-container {
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+    box-sizing: border-box;
+  }
+
+  .science-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--space-10);
+    margin-bottom: var(--space-10);
+  }
+
+  .science-nav {
+    margin-bottom: var(--space-8);
+  }
+
+  .science-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .science-back-link:hover {
+    color: var(--ink);
+  }
+
+  .science-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-4xl);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: var(--space-4);
+  }
+
+  .science-lead {
+    font-family: var(--font-sans);
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 48rem;
+    margin-bottom: var(--space-6);
+  }
+
+  .science-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    background: color-mix(in oklch, var(--bg-2) 60%, transparent);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+    margin-bottom: var(--space-6);
+    line-height: 1.4;
+  }
+
+  .science-legend__title {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+  }
+
+  .science-legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .science-legend__sep {
+    color: var(--ink-soft);
+    opacity: 0.5;
+  }
+
+  .science-jump {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-top: var(--space-6);
+  }
+
+  .science-jump__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+
+  .science-jump__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .science-jump__link {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+    text-decoration: none;
+    background: color-mix(in oklch, var(--bg-2) 40%, transparent);
+    transition: all var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .science-jump__link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .science-topics {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .science-closing {
+    margin-top: var(--space-16);
+    padding: var(--space-6);
+    background: color-mix(in oklch, var(--bg-2) 50%, transparent);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    text-align: center;
+  }
+
+  .science-closing__text {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .science-page {
+      padding: var(--space-8) 0 var(--space-16);
+    }
+
+    .science-container {
+      padding: 0 var(--space-4);
+    }
+
+    .science-legend {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+
+    .science-legend__sep {
+      display: none;
+    }
+  }
+</style>

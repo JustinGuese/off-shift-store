@@ -271,16 +271,35 @@
 }
 
 @media (min-width: 1024px) {
+  .story-hero {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+  }
+
   .story-hero__inner {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     gap: var(--space-8);
+    align-items: center;
   }
 
+  /* text left (cols 1–6), suit-up figure overlapping on the right (cols 6–12) */
   .story-hero__content {
-    grid-column: 2 / 10; /* cols 2–9 */
+    grid-column: 1 / 7;
+    grid-row: 1;
     align-items: flex-start;
     text-align: left;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .story-hero__content > * {
+    pointer-events: auto;
+  }
+
+  .story-hero__heading {
+    font-size: clamp(3rem, 1.4rem + 4.2vw, 5.75rem);
   }
 }
 

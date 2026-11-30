@@ -1,0 +1,60 @@
+---
+import type { Strength } from '../../data/science';
+
+interface Props {
+  strength: Strength;
+}
+
+const { strength } = Astro.props;
+
+const labels: Record<Strength, string> = {
+  moderate: 'Moderate evidence',
+  limited: 'Limited evidence',
+  early: 'Early evidence',
+};
+---
+
+<span class:list={['strength-badge', `strength-badge--${strength}`]}>
+  <span class="strength-badge__dot" aria-hidden="true"></span>
+  <span class="strength-badge__label">{labels[strength]}</span>
+</span>
+
+<style>
+  .strength-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
+    background: color-mix(in oklch, var(--bg-2) 65%, transparent);
+    color: var(--ink-soft);
+    line-height: 1.2;
+    white-space: nowrap;
+    width: fit-content;
+  }
+
+  .strength-badge__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: var(--radius-full);
+    background: var(--ink-soft);
+    flex-shrink: 0;
+  }
+
+  .strength-badge--moderate .strength-badge__dot {
+    background: var(--accent);
+  }
+
+  .strength-badge--limited .strength-badge__dot {
+    background: var(--ink-soft);
+  }
+
+  .strength-badge--early .strength-badge__dot {
+    background: color-mix(in oklch, var(--ink-soft) 60%, transparent);
+  }
+</style>
