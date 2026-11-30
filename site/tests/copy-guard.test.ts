@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { catalog } from '../src/data/catalog';
+import { evidence, highlights } from '../src/data/science';
+import { competitors, priceNote } from '../src/data/competitors';
 
 // Banned claims per policy / instructions:
 // cure, treat(s/ment), heal(s/ing), pain relief, relieves pain, fixes/corrects posture,
@@ -19,6 +21,8 @@ const BANNED_PATTERNS: { name: string; regex: RegExp; allowedException?: RegExp 
   { name: 'FDA', regex: /\bFDA\b/ },
   { name: 'doctor-recommended', regex: /\bdoctor[\s-]+recommended\b/i },
   { name: 'anti-aging', regex: /\banti[\s-]+aging\b/i },
+  // Studies are about device types, never proof for our product.
+  { name: 'proof/proven', regex: /\b(proof|proven|proves)\b/i },
   {
     name: 'therapy',
     regex: /\btherap(y|ies|eutic)\b/i,
@@ -78,6 +82,37 @@ describe('Copy Guard', () => {
       const strings = extractStrings(catalog);
       for (const str of strings) {
         checkBannedClaims(str, 'catalog data');
+      }
+    });
+  });
+
+  describe('Research + competitor data (guarded fields only)', () => {
+    // Exempt on purpose: study title/journal/design/found/limits/industryLink (third-party
+    // research, rendered verbatim) and competitor name/regulatoryStatus/notVerified (brand facts).
+    it('topic labels, verdicts, caveats, device notes and highlights are clean', () => {
+      for (const t of evidence) {
+        for (const str of [t.label, t.verdict, t.ourDevice, ...t.caveats]) {
+          checkBannedClaims(str, `science.ts topic ${t.slug}`);
+        }
+      }
+      for (const [slug, str] of Object.entries(highlights)) {
+        checkBannedClaims(str, `science.ts highlight ${slug}`);
+      }
+    });
+
+    it('competitor specs and the price note are clean', () => {
+      checkBannedClaims(priceNote, 'competitors.ts priceNote');
+      for (const c of competitors) {
+        for (const str of c.specs) checkBannedClaims(str, `competitors.ts ${c.id} specs`);
+      }
+    });
+  });
+
+  describe('Journal articles check', () => {
+    it('contains no banned claims in any journal .mdx file', () => {
+      const dir = path.resolve(__dirname, '../src/content/journal');
+      for (const file of findFilesRecursive(dir, '.mdx')) {
+        checkBannedClaims(fs.readFileSync(file, 'utf-8'), `journal ${path.basename(file)}`);
       }
     });
   });

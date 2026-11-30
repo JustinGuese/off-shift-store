@@ -11,11 +11,15 @@
     "stripe:prices": "node scripts/stripe-prices.ts"
   },
   "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
     "@fontsource/instrument-serif": "^5.3.0",
     "@justinguese/astro-kit": "^0.6.0",
-    "astro": "^7.1.6"
+    "@types/three": "^0.187.0",
+    "astro": "^7.1.6",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "jsdom": "^26.0.0",

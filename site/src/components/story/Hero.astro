@@ -1,5 +1,32 @@
 ---
 // Hero component: Chapter 0 (09:00, morning)
+// Right side: "suit-up" figure — the five tools assemble onto a clay bust in
+// ritual-time order; every piece is clickable and explains what it is for.
+// Hotspots + detail card are real server-rendered HTML (keyboard / SR / no-WebGL
+// fallback); src/scripts/hero-figure.ts only positions them and draws the 3D.
+import { products } from '../../data/catalog';
+import '../../styles/hero-figure.css';
+
+const parts = [...products]
+  .sort((a, b) => a.ritualTime.localeCompare(b.ritualTime))
+  .map((p, i) => ({
+    n: String(i + 1).padStart(2, '0'),
+    slug: p.slug,
+    name: p.name,
+    ritualTime: p.ritualTime,
+    chapterTitle: p.chapterTitle,
+    tagline: p.tagline,
+    story: p.story,
+    priceUsd: p.priceUsd,
+  }));
+
+const short: Record<string, string> = {
+  'posture-brace': 'Posture reminder',
+  'neck-massager': 'Neck warmth',
+  'scalp-massager': 'Scalp massager',
+  'red-light-mask': 'LED light mask',
+  'heated-eye-mask': 'Heated eye mask',
+};
 ---
 <section
   class="story-chapter story-hero"
@@ -34,5 +61,94 @@
         </a>
       </div>
     </div>
+
+    <div class="hf" data-hero-figure data-parts={JSON.stringify(parts)}>
+      <div class="hf__stage" data-hf-stage>
+        <div class="hf__floor" aria-hidden="true"></div>
+        <canvas class="hf__canvas" data-hf-canvas aria-hidden="true"></canvas>
+
+        <ul class="hf__spots" role="list" aria-label="The five tools, in the order you'd use them">
+          {parts.map((p) => (
+            <li class="hf__spot-item">
+              <button
+                type="button"
+                class="hf__spot"
+                data-hf-spot={p.slug}
+                aria-expanded="false"
+                aria-controls="hf-card"
+              >
+                <span class="hf__spot-dot" aria-hidden="true">{p.n}</span>
+                <span class="hf__spot-label">
+                  <span class="hf__spot-time">{p.ritualTime}</span>
+                  <span class="hf__spot-name">{short[p.slug] ?? p.name}</span>
+                </span>
+                <span class="sr-only">: {p.name}. What it's for.</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div class="hf__toolbar">
+          <p class="hf__hint" data-hf-hint>Tap a piece to see what it's for</p>
+          <button type="button" class="hf__toggle" data-hf-toggle hidden>
+            <span class="hf__toggle-icon" aria-hidden="true"></span>
+            <span data-hf-toggle-label>Take it apart</span>
+          </button>
+        </div>
+
+        <article
+          class="hf__card"
+          id="hf-card"
+          data-hf-card
+          aria-live="polite"
+          hidden
+        >
+          <header class="hf__card-head">
+            <p class="hf__card-meta">
+              <span data-hf-card-n>01</span>
+              <span aria-hidden="true">·</span>
+              <span data-hf-card-time>11:40</span>
+              <span aria-hidden="true">·</span>
+              <span data-hf-card-chapter>The lean</span>
+            </p>
+            <button type="button" class="hf__card-close" data-hf-close aria-label="Close">
+              <span aria-hidden="true">×</span>
+            </button>
+          </header>
+          <h2 class="hf__card-name" data-hf-card-name tabindex="-1">Name</h2>
+          <p class="hf__card-kicker">What it's for</p>
+          <p class="hf__card-tagline" data-hf-card-tagline></p>
+          <p class="hf__card-story" data-hf-card-story></p>
+          <footer class="hf__card-foot">
+            <a class="hf__card-link" data-hf-card-link href="/shop">
+              <span data-hf-card-price>$0</span>
+              <span>See details →</span>
+            </a>
+            <button type="button" class="hf__card-next" data-hf-next>
+              Next piece
+            </button>
+          </footer>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  import { initHeroFigureUI } from '../../scripts/hero-figure-ui';
+
+  const root = document.querySelector<HTMLElement>('[data-hero-figure]');
+  if (root) {
+    const ui = initHeroFigureUI(root);
+    const start = () => {
+      import('../../scripts/hero-figure')
+        .then((m) => m.mountHeroFigure(root, ui))
+        .catch(() => ui.fallback());
+    };
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(start, { timeout: 900 });
+    } else {
+      setTimeout(start, 200);
+    }
+  }
+</script>

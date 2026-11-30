@@ -1,0 +1,557 @@
+/* Hero suit-up figure (Hero.astro + scripts/hero-figure*.ts) */
+
+.hf {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--space-10);
+  --hf-dot: 1.625rem;
+}
+
+.hf__stage {
+  position: relative;
+  width: 100%;
+  height: min(118vw, 34rem);
+}
+
+@media (min-width: 1024px) {
+  .hf {
+    grid-column: 6 / 13;
+    grid-row: 1;
+    margin-top: 0;
+    margin-right: calc(var(--space-6) * -1);
+  }
+
+  .hf__stage {
+    height: clamp(34rem, 80vh, 52rem);
+  }
+}
+
+/* soft halo + blueprint rings behind the bust */
+.hf__floor {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(92%, 40rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklch, var(--glow) 60%, transparent),
+    color-mix(in oklch, var(--glow) 18%, transparent) 60%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.hf__floor::before,
+.hf__floor::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in oklch, var(--ink) 22%, transparent);
+  opacity: 0;
+  scale: 0.92;
+  transition: opacity var(--duration-slow) var(--ease-smooth), scale var(--duration-luxurious) var(--ease-out-expo);
+}
+
+.hf__floor::after {
+  inset: 26%;
+  border-style: solid;
+  border-color: color-mix(in oklch, var(--ink) 10%, transparent);
+}
+
+.hf--exploded .hf__floor::before,
+.hf--exploded .hf__floor::after {
+  opacity: 1;
+  scale: 1;
+}
+
+.hf__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity var(--duration-luxurious) var(--ease-smooth);
+}
+
+.hf--ready .hf__canvas {
+  opacity: 1;
+}
+
+.hf--dragging .hf__canvas {
+  cursor: grabbing;
+}
+
+/* ── hotspots ─────────────────────────────────────────────────────────── */
+
+.hf__spots {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.hf__spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: -22px 0 0 -22px; /* centre the 44px hit area on the anchor */
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 0 0 calc((44px - var(--hf-dot)) / 2);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-normal) var(--ease-smooth);
+  will-change: transform;
+}
+
+.hf--ready .hf__spot {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+.hf--ready .hf__spot.is-back:not(.is-active),
+.hf--ready .hf__spot.is-dim {
+  opacity: 0.35;
+}
+
+.hf__spot-dot {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--hf-dot);
+  height: var(--hf-dot);
+  border-radius: var(--radius-full);
+  background: color-mix(in oklch, var(--bg) 88%, transparent);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 2px 10px -2px color-mix(in oklch, var(--ink) 25%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  transition: background-color var(--duration-fast) var(--ease-out-expo),
+              color var(--duration-fast) var(--ease-out-expo),
+              scale var(--duration-normal) var(--ease-out-expo);
+}
+
+/* a quiet ping so people discover the pieces are clickable */
+.hf__spot-dot::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--accent);
+  opacity: 0;
+}
+
+.hf--ready:not(.hf--has-selection):not(.hf--exploded) .hf__spot-dot::after {
+  animation: hfPing 2.8s var(--ease-smooth) 1.2s infinite;
+}
+
+.hf__spot-item:nth-child(2) .hf__spot-dot::after { animation-delay: 1.5s; }
+.hf__spot-item:nth-child(3) .hf__spot-dot::after { animation-delay: 1.8s; }
+.hf__spot-item:nth-child(4) .hf__spot-dot::after { animation-delay: 2.1s; }
+.hf__spot-item:nth-child(5) .hf__spot-dot::after { animation-delay: 2.4s; }
+
+@keyframes hfPing {
+  0% { opacity: 0.8; scale: 1; }
+  60%, 100% { opacity: 0; scale: 1.9; }
+}
+
+.hf__spot:hover .hf__spot-dot,
+.hf__spot.is-hover .hf__spot-dot,
+.hf__spot:focus-visible .hf__spot-dot {
+  scale: 1.12;
+  border-color: var(--accent);
+}
+
+.hf__spot.is-active .hf__spot-dot {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  scale: 1.12;
+}
+
+.hf__spot:focus-visible {
+  outline: none;
+}
+
+.hf__spot:focus-visible .hf__spot-dot {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.hf__spot-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: color-mix(in oklch, var(--bg) 86%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+  opacity: 0;
+  translate: -6px 0;
+  pointer-events: none;
+  transition: opacity var(--duration-normal) var(--ease-smooth),
+              translate var(--duration-normal) var(--ease-out-expo);
+}
+
+.hf__spot-time {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-time);
+}
+
+.hf__spot-name {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hf--exploded .hf__spot-label,
+.hf__spot:hover .hf__spot-label,
+.hf__spot.is-hover .hf__spot-label,
+.hf__spot:focus-visible .hf__spot-label {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.hf--has-selection .hf__spot-label {
+  opacity: 0 !important;
+}
+
+/* ── toolbar ──────────────────────────────────────────────────────────── */
+
+.hf__toolbar {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-2);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  white-space: nowrap;
+  transition: opacity var(--duration-normal) var(--ease-smooth);
+}
+
+.hf--has-selection .hf__toolbar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hf__hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.hf__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background: color-mix(in oklch, var(--bg) 80%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.hf__toggle:hover {
+  border-color: var(--ink);
+}
+
+.hf__toggle:focus-visible,
+.hf__card-close:focus-visible,
+.hf__card-next:focus-visible,
+.hf__card-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* four-arrow glyph that points in when exploded, out when assembled */
+.hf__toggle-icon {
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  border-radius: 1px;
+  transition: rotate var(--duration-slow) var(--ease-out-expo);
+}
+
+.hf__toggle[aria-pressed='true'] .hf__toggle-icon {
+  rotate: 45deg;
+}
+
+/* ── detail card ──────────────────────────────────────────────────────── */
+
+.hf__card {
+  position: absolute;
+  right: var(--space-2);
+  top: 50%;
+  translate: 0 -50%;
+  width: min(21rem, 48%);
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: color-mix(in oklch, var(--bg) 82%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 24px 60px -24px color-mix(in oklch, var(--ink) 35%, transparent);
+  z-index: 3;
+}
+
+.hf__card[hidden] {
+  display: none;
+}
+
+.hf__card.is-in {
+  animation: hfCardIn 520ms var(--ease-out-expo) both;
+}
+
+@keyframes hfCardIn {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hf__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.hf__card-meta {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.hf__card-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: calc(var(--space-3) * -1) calc(var(--space-3) * -1) calc(var(--space-3) * -1) 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--ink-soft);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hf__card-close:hover {
+  color: var(--ink);
+  background: color-mix(in oklch, var(--ink) 6%, transparent);
+}
+
+.hf__card-name {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-serif);
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.hf__card-name:focus {
+  outline: none;
+}
+
+.hf__card-kicker {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-time);
+}
+
+.hf__card-tagline {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.hf__card-story {
+  margin: 0 0 var(--space-6);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.hf__card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.hf__card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.hf__card-link:hover {
+  background: var(--accent-hover);
+}
+
+.hf__card-link span:first-child {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hf__card-next {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-strong);
+  cursor: pointer;
+}
+
+.hf__card-next:hover {
+  color: var(--ink);
+}
+
+/* narrow stage: card becomes a bottom sheet over the figure */
+@media (max-width: 767px) {
+  .hf__card {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    translate: none;
+    width: auto;
+    padding: var(--space-5);
+  }
+
+  @keyframes hfCardIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .hf__hint {
+    display: none;
+  }
+}
+
+/* ── no-WebGL fallback: a plain list of the five buttons ─────────────── */
+
+.hf--static .hf__stage {
+  height: auto;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.hf--static .hf__canvas,
+.hf--static .hf__floor,
+.hf--static .hf__toolbar {
+  display: none;
+}
+
+.hf--static .hf__spots {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.hf--static .hf__spot {
+  position: static;
+  margin: 0;
+  transform: none !important;
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+.hf--static .hf__spot-label {
+  opacity: 1;
+  translate: none;
+}
+
+.hf--static .hf__card {
+  position: relative;
+  inset: auto;
+  translate: none;
+  width: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hf__spot-dot::after {
+    animation: none !important;
+  }
+
+  .hf__card.is-in {
+    animation-duration: 1ms;
+  }
+}
