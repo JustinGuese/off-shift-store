@@ -63,7 +63,7 @@ const {
     </main>
     <Footer />
     <Grain />
-    <CookieBanner privacyHref="/privacy" />
+    {(site.ga4Id || site.metaPixelId) && <CookieBanner privacyHref="/privacy" />}
     <script>
       import '../scripts/buy';
     </script>

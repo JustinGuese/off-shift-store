@@ -36,10 +36,10 @@ const PHASE_COLORS: Record<string, ColorStop> = {
     glow: [0.88, 0.08, 90],
   },
   dusk: {
-    bg: [0.62, 0.11, 50],
-    bg2: [0.55, 0.12, 48],
-    ink: [0.18, 0.03, 40],
-    inkSoft: [0.30, 0.04, 42],
+    bg: [0.82, 0.07, 62],
+    bg2: [0.77, 0.08, 56],
+    ink: [0.20, 0.03, 40],
+    inkSoft: [0.34, 0.03, 40],
     glow: [0.80, 0.14, 60],
   },
   evening: {
@@ -136,15 +136,26 @@ export function initDayCycle(): void {
 
   let checkpoints = getCheckpoints();
 
+  function getHeaderHeight(): number {
+    const header = document.querySelector<HTMLElement>('.site-header') || document.querySelector<HTMLElement>('header');
+    return header ? header.getBoundingClientRect().height || header.offsetHeight || 80 : 80;
+  }
+
   window.addEventListener('resize', () => {
     checkpoints = getCheckpoints();
+  }, { passive: true });
+
+  window.addEventListener('load', () => {
+    checkpoints = getCheckpoints();
+    update();
   }, { passive: true });
 
   function update() {
     ticking = false;
     const scrollY = window.scrollY;
     const viewportHeight = window.innerHeight;
-    const focusPoint = scrollY + viewportHeight * 0.35;
+    const headerHeight = getHeaderHeight();
+    const focusPoint = scrollY + headerHeight;
 
     // Find bounding checkpoints
     let prevIndex = 0;
@@ -165,8 +176,19 @@ export function initDayCycle(): void {
       t = Math.max(0, Math.min(1, (focusPoint - prev.top) / (next.top - prev.top)));
     }
 
-    // Time interpolation
-    const interpolatedMinutes = prev.minutes + (next.minutes - prev.minutes) * t;
+    // Clamp hero to 09:00
+    let interpolatedMinutes: number;
+    let dominantPhase: string;
+
+    if (scrollY <= 0 || focusPoint <= checkpoints[0].top) {
+      interpolatedMinutes = checkpoints[0].minutes;
+      dominantPhase = checkpoints[0].phase;
+      t = 0;
+    } else {
+      interpolatedMinutes = prev.minutes + (next.minutes - prev.minutes) * t;
+      dominantPhase = t >= 0.5 ? next.phase : prev.phase;
+    }
+
     const timeDisplay = formatMinutesToTime(interpolatedMinutes);
 
     if (clockTimeEl) {
@@ -174,7 +196,6 @@ export function initDayCycle(): void {
     }
 
     // Active phase
-    const dominantPhase = t >= 0.5 ? next.phase : prev.phase;
     if (root.getAttribute('data-phase') !== dominantPhase) {
       root.setAttribute('data-phase', dominantPhase);
     }

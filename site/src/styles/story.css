@@ -117,6 +117,16 @@
   align-items: center;
 }
 
+/* Mobile ordering of product chapters: below 768px, image plinth comes before text block */
+@media (max-width: 767px) {
+  .story-grid__media {
+    order: 1;
+  }
+  .story-grid__text {
+    order: 2;
+  }
+}
+
 @media (min-width: 1024px) {
   .story-grid {
     grid-template-columns: repeat(12, 1fr);
@@ -125,9 +135,11 @@
 
   .story-grid--default .story-grid__text {
     grid-column: 2 / 7;
+    order: 1;
   }
   .story-grid--default .story-grid__media {
     grid-column: 7 / 13;
+    order: 2;
   }
 
   .story-grid--reverse .story-grid__text {
@@ -138,6 +150,14 @@
     grid-column: 1 / 7;
     order: 1;
   }
+
+  /* 11:40 Beat sits left: cols 2–7, media cols 8–13 */
+  .story-beat-chapter .story-grid--default .story-grid__text {
+    grid-column: 2 / 8;
+  }
+  .story-beat-chapter .story-grid--default .story-grid__media {
+    grid-column: 8 / 13;
+  }
 }
 
 /* Plinth / Soft Card */
@@ -145,13 +165,13 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  background: radial-gradient(circle at 50% 50%, color-mix(in oklch, var(--bg-2) 60%, transparent), var(--bg-2));
+  background: oklch(0.96 0.008 60);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-8);
+  padding: 8%;
   box-shadow: var(--shadow-subtle);
   overflow: hidden;
   transition: transform var(--duration-slow) var(--ease-smooth),
@@ -188,7 +208,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-time, var(--accent));
   letter-spacing: 0.05em;
 }
 
@@ -236,12 +256,32 @@
 }
 
 .story-hero__inner {
-  max-width: 68rem;
+  max-width: 74rem;
   margin: 0 auto;
-  text-align: center;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.story-hero__content {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+  text-align: left;
+}
+
+@media (min-width: 1024px) {
+  .story-hero__inner {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-8);
+  }
+
+  .story-hero__content {
+    grid-column: 2 / 10; /* cols 2–9 */
+    align-items: flex-start;
+    text-align: left;
+  }
 }
 
 .story-hero__stamp {
@@ -266,8 +306,9 @@
   line-height: 1.02;
   letter-spacing: -0.025em;
   color: var(--ink);
+  text-align: left;
   margin-bottom: var(--space-8);
-  max-width: 20ch;
+  max-width: 18ch;
 }
 
 .story-hero__sub {
@@ -275,6 +316,7 @@
   font-size: var(--text-xl);
   line-height: 1.5;
   color: var(--ink-soft);
+  text-align: left;
   max-width: 40ch;
   margin-bottom: var(--space-12);
 }
@@ -283,7 +325,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--space-4);
 }
 
@@ -341,17 +383,17 @@
   min-height: 70vh;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: var(--space-20) var(--space-6);
+  padding: var(--space-20) 0;
+  width: 100%;
 }
 
 .story-beat__card {
-  max-width: 52rem;
-  margin: 0 auto;
-  text-align: center;
+  width: 100%;
+  max-width: 44rem;
+  text-align: left;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .story-beat__headline {
@@ -360,6 +402,7 @@
   font-style: italic;
   line-height: 1.15;
   color: var(--ink);
+  text-align: left;
   margin-bottom: var(--space-6);
 }
 
@@ -368,8 +411,41 @@
   font-size: var(--text-lg);
   line-height: 1.6;
   color: var(--ink-soft);
+  text-align: left;
   max-width: 42ch;
   margin-bottom: var(--space-8);
+}
+
+.story-beat__link {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  display: inline-flex;
+  align-items: center;
+  transition: color var(--duration-fast) var(--ease-out-expo);
+}
+
+.story-beat__link:hover {
+  color: var(--accent-hover);
+}
+
+@media (min-width: 1024px) {
+  .story-beat {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-8);
+  }
+
+  .story-beat--left .story-beat__card {
+    grid-column: 2 / 8; /* cols 2–7 */
+  }
+
+  .story-beat--right .story-beat__card {
+    grid-column: 6 / 12; /* cols 6–11 */
+  }
 }
 
 /* Clock Out Moment (18:00) */
@@ -396,9 +472,16 @@
   font-family: var(--font-mono);
   font-size: var(--text-lg);
   letter-spacing: 0.15em;
-  color: var(--accent);
+  color: var(--accent-time, var(--accent));
   margin-bottom: var(--space-4);
   text-transform: uppercase;
+}
+
+/* Ensure AA contrast for small timestamp text and beat links on morning, afternoon, dusk */
+:is([data-phase="morning"], [data-phase="afternoon"], [data-phase="dusk"]) .story-meta__time,
+:is([data-phase="morning"], [data-phase="afternoon"], [data-phase="dusk"]) .story-clockout__time,
+:is([data-phase="morning"], [data-phase="afternoon"], [data-phase="dusk"]) .story-beat__link {
+  color: color-mix(in oklch, var(--accent) 65%, var(--ink));
 }
 
 .story-clockout__title {
@@ -452,13 +535,14 @@
   z-index: 2;
   aspect-ratio: 1 / 1;
   border-radius: var(--radius-xl);
-  background: radial-gradient(circle at 50% 50%, color-mix(in oklch, var(--glow) 30%, transparent), color-mix(in oklch, var(--bg-2) 90%, transparent));
-  border: 1px solid color-mix(in oklch, var(--glow) 60%, transparent);
+  background: oklch(0.96 0.008 60);
+  border: 1px solid color-mix(in oklch, var(--glow) 40%, var(--border));
   box-shadow: 0 0 80px -10px var(--glow);
-  padding: var(--space-10);
+  padding: 8%;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 .story-glow-ritual__title {
@@ -524,7 +608,7 @@
   background-color: var(--plinth-bg);
   border: 1px solid var(--plinth-border);
   border-radius: var(--radius-lg);
-  padding: var(--space-4);
+  padding: 8%;
   display: flex;
   align-items: center;
   justify-content: center;

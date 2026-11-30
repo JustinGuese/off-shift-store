@@ -10,6 +10,7 @@ interface Props {
   title: string;
   headline: string;
   copy: string;
+  align?: 'left' | 'right';
   product?: CatalogItem;
   teaserProduct?: CatalogItem;
   teaserTargetId?: string;
@@ -23,9 +24,10 @@ const {
   title,
   headline,
   copy,
+  align = 'left',
   product,
   teaserProduct,
-  teaserTargetId = 'evening',
+  teaserTargetId,
   imageLoading = 'lazy',
 } = Astro.props;
 ---
@@ -86,9 +88,9 @@ const {
         </div>
       </div>
     ) : teaserProduct ? (
-      <div class="story-beat">
+      <div class={`story-beat ${align === 'right' ? 'story-beat--right' : 'story-beat--left'}`}>
         <div class="story-beat__card">
-          <div class="story-meta" style="justify-content: center;">
+          <div class="story-meta">
             <span class="story-meta__time">{time}</span>
             <span class="story-meta__dot"></span>
             <span class="story-meta__tag">{chapterNumber} · {title}</span>
@@ -102,15 +104,15 @@ const {
             {copy}
           </p>
 
-          <a href={`#${teaserTargetId}`} class="story-cta-secondary" style="margin-top: var(--space-2);">
-            Awaiting evening ritual ↓
+          <a href={`#${teaserTargetId || teaserProduct.slug}`} class="story-beat__link">
+            Tonight, {teaserProduct.ritualTime} &rarr; {teaserProduct.name}
           </a>
         </div>
       </div>
     ) : (
-      <div class="story-beat">
+      <div class={`story-beat ${align === 'right' ? 'story-beat--right' : 'story-beat--left'}`}>
         <div class="story-beat__card">
-          <div class="story-meta" style="justify-content: center;">
+          <div class="story-meta">
             <span class="story-meta__time">{time}</span>
             <span class="story-meta__dot"></span>
             <span class="story-meta__tag">{chapterNumber} · {title}</span>

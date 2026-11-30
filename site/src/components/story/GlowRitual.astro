@@ -10,6 +10,7 @@ interface Props {
 const { product } = Astro.props;
 ---
 <section
+  id={product.slug}
   class="story-chapter story-glow-ritual"
   data-time="22:00"
   data-phase="glow"
@@ -25,7 +26,7 @@ const { product } = Astro.props;
         <div class="story-meta">
           <span class="story-meta__time" style="color: var(--glow); font-weight: 700;">22:00</span>
           <span class="story-meta__dot"></span>
-          <span class="story-meta__tag" style="letter-spacing: 0.15em;">Chapter 07 · The Climax</span>
+          <span class="story-meta__tag" style="letter-spacing: 0.15em;">Chapter 07 · {product.chapterTitle}</span>
         </div>
 
         <h2 id="glow-ritual-heading" class="story-glow-ritual__title">
