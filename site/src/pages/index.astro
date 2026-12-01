@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import Clock from '../components/story/Clock.astro';
 import Hero from '../components/story/Hero.astro';
-import Beat from '../components/story/Beat.astro';
+import ProductChapter from '../components/story/ProductChapter.astro';
+import Afternoon from '../components/story/Afternoon.astro';
 import ClockOut from '../components/story/ClockOut.astro';
-import Ritual from '../components/story/Ritual.astro';
-import GlowRitual from '../components/story/GlowRitual.astro';
 import Kits from '../components/story/Kits.astro';
+import ReviewsStrip from '../components/story/ReviewsStrip.astro';
 import StraightTalk from '../components/story/StraightTalk.astro';
 import ResearchTeaser from '../components/story/ResearchTeaser.astro';
 import Faq from '../components/story/Faq.astro';
@@ -57,97 +56,59 @@ const itemListSchema = {
 const pageSchemas = [organizationSchema, itemListSchema];
 ---
 <Base
-  title="Off-Shift — Five small tools for the hours after the laptop closes"
-  description="A scroll-driven evening routine for screen workers. Five tactile tools to ease tight muscles, rest tired eyes, and slow down before sleep."
+  title="Off-Shift — Comfort tools for screen workers, from desk to lights out"
+  description="Five small comfort tools for screen workers: a posture nudge at the desk, then neck warmth, a scalp reset, soft light and warm darkness for the evening."
   phase="morning"
   schemas={pageSchemas}
 >
   <div class="story-container">
-    <Clock />
-
-    {/* Chapter 0: 09:00 Morning - Hero */}
     <Hero />
 
-    {/* Chapter 1: 11:40 Morning - The lean (Posture brace) */}
-    <Beat
-      time={postureBrace.ritualTime}
-      phase={postureBrace.phase}
-      chapterNumber="Chapter 01"
-      title={postureBrace.chapterTitle}
-      headline="The lean."
-      copy={postureBrace.story}
+    <ProductChapter
       product={postureBrace}
+      headline="The lean."
       imageLoading="eager"
-      align="left"
     />
 
-    {/* Chapter 2: 14:15 Afternoon - The knot (Tease neck massager) */}
-    <Beat
-      time="14:15"
-      phase="afternoon"
-      chapterNumber="Chapter 02"
-      title="The knot"
-      headline="The knot."
-      copy="By mid-afternoon, quiet tension gathers at the base of the skull. The workday isn't over yet, but the evening is already planned."
-      teaserProduct={neckMassager}
-      teaserTargetId="neck-massager"
-      align="right"
-    />
+    <Afternoon />
 
-    {/* Chapter 3: 16:50 Afternoon - The stare (Tease eye mask) */}
-    <Beat
-      time="16:50"
-      phase="afternoon"
-      chapterNumber="Chapter 03"
-      title="The stare"
-      headline="The stare."
-      copy="Eyes locked at arm's length since breakfast. Monitors emit a relentless glare as the final meetings wind down."
-      teaserProduct={heatedEyeMask}
-      teaserTargetId="heated-eye-mask"
-      align="left"
-    />
-
-    {/* Chapter 4: 18:00 Dusk - Clock out (Anchor: #evening) */}
     <ClockOut />
 
-    {/* Chapter 5: 18:30 Dusk - Ritual: warmth (Neck massager) */}
-    <Ritual
+    <ProductChapter
       product={neckMassager}
-      chapterNumber="Chapter 05"
+      headline="Laptop shut."
       imageLoading="eager"
     />
 
-    {/* Chapter 6: 21:00 Evening - Ritual: slow down (Scalp massager) */}
-    <Ritual
+    <ProductChapter
       product={scalpMassager}
-      chapterNumber="Chapter 06"
+      headline="Slow down."
       reverse={true}
       imageLoading="lazy"
     />
 
-    {/* Chapter 7: 22:00 Glow - The glow (LED red light mask, Climax) */}
-    <GlowRitual
+    <ProductChapter
       product={redLightMask}
+      headline="The glow."
+      glow={true}
+      imageLoading="lazy"
     />
 
-    {/* Chapter 8: 22:30 Night - Ritual: lights out (Heated eye mask) */}
-    <Ritual
+    <ProductChapter
       product={heatedEyeMask}
-      chapterNumber="Chapter 08"
+      headline="Lights out."
       reverse={true}
       imageLoading="lazy"
     />
 
-    {/* Chapter 9: 23:00 Night - Kits (Desk Relief Kit, Wind-Down Kit) */}
     <Kits />
 
-    {/* Chapter 10: Straight talk */}
+    <ReviewsStrip />
+
     <StraightTalk />
 
-    {/* The science behind it */}
     <ResearchTeaser />
 
-    {/* Chapter 11: FAQ */}
     <Faq />
   </div>
 

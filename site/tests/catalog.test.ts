@@ -93,3 +93,30 @@ describe('Catalog Integrity', () => {
     });
   });
 });
+
+describe('Homepage Clarity Contract', () => {
+  it('verifies every product has a non-empty job and a lifestyleImage under public/', () => {
+    for (const product of products) {
+      expect(product.job, `Product "${product.slug}" is missing job`).toBeTruthy();
+      expect(product.job!.trim().length, `Product "${product.slug}" has blank job`).toBeGreaterThan(0);
+      expect(product.lifestyleImage, `Product "${product.slug}" is missing lifestyleImage`).toBeTruthy();
+      expect(product.lifestyleImage!.startsWith('/')).toBe(true);
+
+      const relativePath = product.lifestyleImage!.replace(/^\//, '');
+      const diskPath = path.resolve(__dirname, '../public', relativePath);
+      expect(
+        fs.existsSync(diskPath),
+        `Lifestyle image "${product.lifestyleImage}" for "${product.slug}" does not exist at "${diskPath}"`
+      ).toBe(true);
+    }
+  });
+
+  it('verifies every bundle has a non-empty label and all labels are distinct', () => {
+    const labels = bundles.map((bundle) => {
+      expect(bundle.label, `Bundle "${bundle.slug}" is missing label`).toBeTruthy();
+      expect(bundle.label!.trim().length, `Bundle "${bundle.slug}" has blank label`).toBeGreaterThan(0);
+      return bundle.label!;
+    });
+    expect(new Set(labels).size).toBe(bundles.length);
+  });
+});

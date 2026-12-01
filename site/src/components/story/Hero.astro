@@ -5,6 +5,7 @@
 // Hotspots + detail card are real server-rendered HTML (keyboard / SR / no-WebGL
 // fallback); src/scripts/hero-figure.ts only positions them and draws the 3D.
 import { products } from '../../data/catalog';
+import ProductStrip from './ProductStrip.astro';
 import '../../styles/hero-figure.css';
 
 const parts = [...products]
@@ -39,17 +40,17 @@ const short: Record<string, string> = {
   <div class="story-hero__inner">
     <div class="story-hero__content">
       <div class="story-hero__stamp">
-        <span>Chapter 00</span>
-        <span>·</span>
-        <span>09:00 Morning</span>
+        <span>09:00</span>
+        <span aria-hidden="true">·</span>
+        <span>Morning</span>
       </div>
 
       <h1 class="story-hero__heading">
-        Your shift ends at six. Your neck's doesn't.
+        Your shift ends at six. Your body's doesn't.
       </h1>
 
       <p class="story-hero__sub">
-        Five small tools for the hours after the laptop closes.
+        Five small comfort tools for screen workers: one for the desk, four for the evening after.
       </p>
 
       <div class="story-hero__actions">
@@ -131,6 +132,8 @@ const short: Record<string, string> = {
         </footer>
       </article>
     </div>
+
+    <ProductStrip />
   </div>
 </section>
 

@@ -32,7 +32,10 @@ const usd = (n: number) =>
           {sets.map((s) => (
             <th scope="col" class:list={['night-off__size', s.size === 'L' && 'is-best']}>
               {s.size === 'L' && <span class="night-off__flag">Best value</span>}
-              <a href={`/shop/${s.slug}`} class="night-off__letter" aria-label={s.name}>{s.size}</a>
+              <a href={`/shop/${s.slug}`} class="night-off__head" aria-label={`${s.name} — ${s.label ?? ''}`}>
+                <span class="night-off__letter">{s.size}<span class="sr-only"> · </span></span>
+                <span class="night-off__label">{s.label ?? s.name}</span>
+              </a>
               <span class="night-off__for">{s.tagline}</span>
             </th>
           ))}
@@ -95,7 +98,7 @@ const usd = (n: number) =>
           <td></td>
           {sets.map((s) => (
             <td class:list={['night-off__cell', s.size === 'L' && 'is-best']}>
-              <BuyButton slug={s.slug} price={s.priceUsd} label={`Get ${s.size}`} />
+              <BuyButton slug={s.slug} price={s.priceUsd} label={`Get ${s.label ?? s.size}`} />
             </td>
           ))}
         </tr>
@@ -154,7 +157,7 @@ const usd = (n: number) =>
     border-bottom: 1px solid var(--border-strong);
   }
 
-  /* Column header: the size letter */
+  /* Column header: size letter above bundle label */
   .night-off__size {
     position: relative;
     padding-top: var(--space-8);
@@ -162,13 +165,31 @@ const usd = (n: number) =>
     font-weight: 400;
   }
 
-  .night-off__letter {
+  .night-off__head {
     display: block;
-    font-family: var(--font-serif);
-    font-size: clamp(3rem, 2rem + 4vw, 5rem);
-    line-height: 1;
     color: var(--ink);
     text-decoration: none;
+  }
+
+  .night-off__head:hover .night-off__label {
+    text-decoration: underline;
+  }
+
+  .night-off__letter {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-bottom: var(--space-1);
+  }
+
+  .night-off__label {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(1.375rem, 1.1rem + 1.4vw, 2rem);
+    line-height: 1.1;
+    color: var(--ink);
   }
 
   .night-off__for {
@@ -303,7 +324,14 @@ const usd = (n: number) =>
 
   .night-off__row-buy :global(.buy-button) {
     padding-inline: var(--space-3);
-    white-space: nowrap;
+    line-height: 1.25;
+    min-height: 44px;
+  }
+
+  @media (min-width: 768px) {
+    .night-off__row-buy :global(.buy-button) {
+      white-space: nowrap;
+    }
   }
 
   .night-off__ship {
@@ -341,7 +369,7 @@ const usd = (n: number) =>
     .night-off__corner,
     .night-off__piece,
     tfoot th {
-      width: 34%;
+      width: 31%;
     }
 
     th,
@@ -349,17 +377,25 @@ const usd = (n: number) =>
       padding-inline: var(--space-1);
     }
 
+    .night-off__label {
+      font-size: clamp(0.875rem, 3.6vw, 1.0625rem);
+    }
+
     .night-off__thumb {
       display: none;
     }
 
     .night-off__row-buy :global(.buy-button) {
-      padding-inline: var(--space-2);
+      padding-inline: var(--space-1);
+      padding-block: var(--space-2);
+      font-size: 0.75rem;
+      white-space: normal;
+      overflow-wrap: break-word;
     }
 
     .night-off__row-pay th,
     .night-off__row-pay td {
-      font-size: var(--text-lg);
+      font-size: clamp(1rem, 4.2vw, 1.1875rem);
     }
 
     .night-off__flag {

@@ -1,0 +1,80 @@
+---
+import { visibleReviews } from '../../data/reviews';
+import { getItem } from '../../data/catalog';
+
+const isDev = Boolean(import.meta.env.DEV);
+const items = visibleReviews(isDev);
+---
+{items.length > 0 && (
+  <section class="story-reviews" aria-labelledby="reviews-strip-heading">
+    <div class="story-reviews__inner">
+      <div class="story-reviews__header">
+        <h2 id="reviews-strip-heading" class="story-title story-reviews__heading">
+          From the evening shift.
+        </h2>
+        <a href="/reviews" class="story-reviews__all">
+          All reviews →
+        </a>
+      </div>
+
+      <ul class="story-reviews__track" role="list" aria-label="Customer reviews">
+        {items.map((rev) => {
+          const product = getItem(rev.slug);
+          const productName = product ? product.name : rev.slug;
+          return (
+            <li class="story-reviews__item">
+              <article class="story-review-card">
+                <header class="story-review-card__head">
+                  <div
+                    class="story-review-card__rating"
+                    aria-label={`Rating: ${rev.rating} out of 5 stars`}
+                  >
+                    <div class="story-review-card__stars" aria-hidden="true">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <span
+                          class:list={[
+                            'story-review-card__star',
+                            star <= rev.rating ? 'is-filled' : 'is-empty',
+                          ]}
+                        >
+                          ★
+                        </span>
+                      ))}
+                    </div>
+                    <span class="story-review-card__score">{rev.rating} / 5</span>
+                  </div>
+
+                  <div class="story-review-card__badges">
+                    {!rev.sample && (
+                      <span class="story-review-badge story-review-badge--verified">
+                        Verified order
+                      </span>
+                    )}
+                    {rev.sample && (
+                      <span class="story-review-badge story-review-badge--sample">
+                        Sample
+                      </span>
+                    )}
+                  </div>
+                </header>
+
+                {rev.title && <h3 class="story-review-card__title">{rev.title}</h3>}
+                <p class="story-review-card__body">{rev.body}</p>
+
+                <footer class="story-review-card__foot">
+                  <p class="story-review-card__author">
+                    <span>{rev.author}</span>
+                    {rev.location && <span> · {rev.location}</span>}
+                  </p>
+                  <a href={`/shop/${rev.slug}`} class="story-review-card__product">
+                    {productName}
+                  </a>
+                </footer>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+)}
