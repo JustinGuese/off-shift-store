@@ -26,7 +26,7 @@ export const site = defineSiteConfig({
   name: 'Off-Shift',
   legalName: 'Off-Shift',
   url: 'https://off-shift.example',
-  description: 'Five small tools for the hours after the laptop closes.',
+  description: 'Five small comfort tools for screen workers: one for the desk, four for the evening after.',
   locale: 'en_US',
   lang: 'en',
   privacyHref: '/privacy',

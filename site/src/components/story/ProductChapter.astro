@@ -1,0 +1,92 @@
+---
+import type { CatalogItem } from '../../data/catalog';
+import Price from '../shop/Price.astro';
+import BuyButton from '../shop/BuyButton.astro';
+
+interface Props {
+  product: CatalogItem;
+  headline: string;
+  reverse?: boolean;
+  glow?: boolean;
+  imageLoading?: 'eager' | 'lazy';
+}
+
+const {
+  product,
+  headline,
+  reverse = false,
+  glow = false,
+  imageLoading = 'lazy',
+} = Astro.props;
+
+const gridClass = reverse ? 'story-grid story-grid--reverse' : 'story-grid story-grid--default';
+const mediaSrc = product.lifestyleImage ?? product.images[0];
+const mediaAlt = product.lifestyleImage ? `${product.name} in use` : product.name;
+const headingId = `product-title-${product.slug}`;
+---
+<section
+  id={product.slug}
+  class:list={['story-chapter', 'story-product-chapter', { 'story-glow-ritual': glow }]}
+  data-time={product.ritualTime}
+  data-phase={product.phase}
+  data-climax={glow ? 'glow' : undefined}
+  aria-labelledby={headingId}
+>
+  {glow && <div class="story-glow-ritual__backdrop" aria-hidden="true"></div>}
+  <div class="story-chapter__ambient-time" aria-hidden="true">{product.ritualTime}</div>
+
+  <div class="story-chapter__inner">
+    <div class={gridClass}>
+      <div class="story-grid__text">
+        <div class="story-meta">
+          <span class="story-meta__time">{product.ritualTime}</span>
+          <span class="story-meta__dot" aria-hidden="true"></span>
+          <span class="story-meta__tag">{product.chapterTitle}</span>
+        </div>
+
+        <h2
+          id={headingId}
+          class:list={[glow ? 'story-glow-ritual__title' : 'story-title', 'story-product__headline']}
+        >
+          {headline}
+        </h2>
+
+        <div class="story-product__identity">
+          <a href={`/shop/${product.slug}`} class="story-product__name">
+            {product.name}
+          </a>
+          <p class="story-product__tagline">{product.tagline}</p>
+        </div>
+
+        <p class="story-copy story-product__story">
+          {product.story}
+        </p>
+
+        <div class="story-product__price-row">
+          <Price value={product.priceUsd} />
+          <a href={`/shop/${product.slug}`} class="story-product__details">
+            Details →
+          </a>
+        </div>
+
+        <div class="story-product__buy">
+          <BuyButton slug={product.slug} price={product.priceUsd} />
+        </div>
+      </div>
+
+      <div class="story-grid__media">
+        <div class:list={['story-product__media', { 'story-product__media--glow': glow }]}>
+          <img
+            src={mediaSrc}
+            alt={mediaAlt}
+            width="800"
+            height="1000"
+            loading={imageLoading}
+            decoding="async"
+            class="story-product__image"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

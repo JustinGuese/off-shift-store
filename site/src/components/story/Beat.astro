@@ -1,34 +1,20 @@
 ---
-import type { CatalogItem } from '../../data/catalog';
-import Price from '../shop/Price.astro';
-import BuyButton from '../shop/BuyButton.astro';
-
 interface Props {
   time: string;
   phase: string;
-  chapterNumber: string;
   title: string;
   headline: string;
   copy: string;
   align?: 'left' | 'right';
-  product?: CatalogItem;
-  teaserProduct?: CatalogItem;
-  teaserTargetId?: string;
-  imageLoading?: 'eager' | 'lazy';
 }
 
 const {
   time,
   phase,
-  chapterNumber,
   title,
   headline,
   copy,
   align = 'left',
-  product,
-  teaserProduct,
-  teaserTargetId,
-  imageLoading = 'lazy',
 } = Astro.props;
 ---
 <section
@@ -40,93 +26,22 @@ const {
   <div class="story-chapter__ambient-time" aria-hidden="true">{time}</div>
 
   <div class="story-chapter__inner">
-    {product ? (
-      <div class="story-grid story-grid--default">
-        <div class="story-grid__text">
-          <div class="story-meta">
-            <span class="story-meta__time">{time}</span>
-            <span class="story-meta__dot"></span>
-            <span class="story-meta__tag">{chapterNumber} · {title}</span>
-          </div>
-
-          <h2 id={`beat-title-${time.replace(':', '-')}`} class="story-title">
-            {headline}
-          </h2>
-
-          <p class="story-copy">
-            {copy}
-          </p>
-
-          <p class="story-note" style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent); margin-bottom: var(--space-6); text-transform: uppercase; letter-spacing: 0.08em;">
-            The only daytime tool — wear it while you work
-          </p>
-
-          <div style="display: flex; align-items: baseline; gap: var(--space-4); margin-bottom: var(--space-6);">
-            <Price value={product.priceUsd} />
-            <a href={`/shop/${product.slug}`} style="font-family: var(--font-sans); font-size: var(--text-sm); color: var(--ink-soft); text-decoration: underline;">
-              View details →
-            </a>
-          </div>
-
-          <div style="max-width: 240px;">
-            <BuyButton slug={product.slug} price={product.priceUsd} />
-          </div>
+    <div class={`story-beat ${align === 'right' ? 'story-beat--right' : 'story-beat--left'}`}>
+      <div class="story-beat__card">
+        <div class="story-meta">
+          <span class="story-meta__time">{time}</span>
+          <span class="story-meta__dot" aria-hidden="true"></span>
+          <span class="story-meta__tag">{title}</span>
         </div>
 
-        <div class="story-grid__media">
-          <div class="story-plinth">
-            <img
-              src={product.images[0]}
-              alt={product.name}
-              width="800"
-              height="586"
-              loading={imageLoading}
-              decoding="async"
-              class="story-plinth__image"
-            />
-          </div>
-        </div>
+        <h2 id={`beat-title-${time.replace(':', '-')}`} class="story-beat__headline">
+          {headline}
+        </h2>
+
+        <p class="story-beat__sub">
+          {copy}
+        </p>
       </div>
-    ) : teaserProduct ? (
-      <div class={`story-beat ${align === 'right' ? 'story-beat--right' : 'story-beat--left'}`}>
-        <div class="story-beat__card">
-          <div class="story-meta">
-            <span class="story-meta__time">{time}</span>
-            <span class="story-meta__dot"></span>
-            <span class="story-meta__tag">{chapterNumber} · {title}</span>
-          </div>
-
-          <h2 id={`beat-title-${time.replace(':', '-')}`} class="story-beat__headline">
-            {headline}
-          </h2>
-
-          <p class="story-beat__sub">
-            {copy}
-          </p>
-
-          <a href={`#${teaserTargetId || teaserProduct.slug}`} class="story-beat__link">
-            Tonight, {teaserProduct.ritualTime} &rarr; {teaserProduct.name}
-          </a>
-        </div>
-      </div>
-    ) : (
-      <div class={`story-beat ${align === 'right' ? 'story-beat--right' : 'story-beat--left'}`}>
-        <div class="story-beat__card">
-          <div class="story-meta">
-            <span class="story-meta__time">{time}</span>
-            <span class="story-meta__dot"></span>
-            <span class="story-meta__tag">{chapterNumber} · {title}</span>
-          </div>
-
-          <h2 id={`beat-title-${time.replace(':', '-')}`} class="story-beat__headline">
-            {headline}
-          </h2>
-
-          <p class="story-beat__sub">
-            {copy}
-          </p>
-        </div>
-      </div>
-    )}
+    </div>
   </div>
 </section>

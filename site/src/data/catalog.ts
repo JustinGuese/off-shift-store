@@ -16,8 +16,11 @@ export interface CatalogItem {
   specs: { label: string; value: string }[];   // only facts from cj-manifest.json
   inBox: string[];
   images: string[];          // public paths, best first (from cj-manifest.json)
+  lifestyleImage?: string;  // products only: in-use photo for the homepage chapter
+  job?: string;             // products only: 2–3 word job for the homepage product strip
   includes?: string[];       // bundles only: product slugs
   size?: 'S' | 'M' | 'L';    // bundles only: Night Off size
+  label?: string;           // bundles only: plain-words name of the set, e.g. "Neck + Eyes"
 }
 
 export const catalog: CatalogItem[] = [
@@ -29,6 +32,7 @@ export const catalog: CatalogItem[] = [
     ritualTime: '11:40',
     phase: 'morning',
     chapterTitle: 'The lean',
+    job: 'Sit back',
     tagline: 'A gentle vibration reminder for long desk sessions',
     story: 'Shoulders slowly creep toward the screen by late morning. A soft buzz reminds you to sit back and reset.',
     description: [
@@ -58,6 +62,7 @@ export const catalog: CatalogItem[] = [
       '/img/products/posture-brace/05.jpg',
       '/img/products/posture-brace/06.jpg',
     ],
+    lifestyleImage: '/img/products/posture-brace/lifestyle.jpg',
   },
   {
     slug: 'neck-massager',
@@ -67,6 +72,7 @@ export const catalog: CatalogItem[] = [
     ritualTime: '18:30',
     phase: 'dusk',
     chapterTitle: 'Ritual: warmth',
+    job: 'Neck warmth',
     tagline: 'Targeted soothing warmth and gentle rhythmic pulses',
     story: 'Laptop shut. Fifteen minutes of warmth and gentle pulses where the day collected, right at the base of your neck.',
     description: [
@@ -95,6 +101,7 @@ export const catalog: CatalogItem[] = [
       '/img/products/neck-massager/04.jpg',
       '/img/products/neck-massager/05.jpg',
     ],
+    lifestyleImage: '/img/products/neck-massager/lifestyle.jpg',
   },
   {
     slug: 'scalp-massager',
@@ -104,6 +111,7 @@ export const catalog: CatalogItem[] = [
     ritualTime: '21:00',
     phase: 'evening',
     chapterTitle: 'Ritual: slow down',
+    job: 'Scalp reset',
     tagline: 'Rhythmic vibration claws for a five-minute head reset',
     story: 'A five-minute quiet reset as the evening deepens. Eight flexible claws glide through hair with rhythmic vibration.',
     description: [
@@ -134,6 +142,7 @@ export const catalog: CatalogItem[] = [
       '/img/products/scalp-massager/06.jpg',
       '/img/products/scalp-massager/07.jpg',
     ],
+    lifestyleImage: '/img/products/scalp-massager/lifestyle.jpg',
   },
   {
     slug: 'red-light-mask',
@@ -143,6 +152,7 @@ export const catalog: CatalogItem[] = [
     ritualTime: '22:00',
     phase: 'glow',
     chapterTitle: 'The glow',
+    job: 'Soft light',
     tagline: 'Seven tones of light to drench your evening wind-down',
     story: 'Ten minutes, eyes closed, phone face-down. Seven tones of soft light and nothing left to answer.',
     description: [
@@ -170,6 +180,7 @@ export const catalog: CatalogItem[] = [
       '/img/products/red-light-mask/03.jpg',
       '/img/products/red-light-mask/04.jpg',
     ],
+    lifestyleImage: '/img/products/red-light-mask/lifestyle.jpg',
   },
   {
     slug: 'heated-eye-mask',
@@ -179,6 +190,7 @@ export const catalog: CatalogItem[] = [
     ritualTime: '22:30',
     phase: 'night',
     chapterTitle: 'Ritual: lights out',
+    job: 'Warm darkness',
     tagline: 'Constant soothing warmth and complete darkness',
     story: 'Warmth over closed eyes, total darkness, and a timer that switches itself off. The last thing before lights out.',
     description: [
@@ -208,17 +220,19 @@ export const catalog: CatalogItem[] = [
       '/img/products/heated-eye-mask/05.jpeg',
       '/img/products/heated-eye-mask/06.jpeg',
     ],
+    lifestyleImage: '/img/products/heated-eye-mask/lifestyle.jpg',
   },
   {
     slug: 'night-off-s',
     kind: 'bundle',
     size: 'S',
+    label: 'Neck + Eyes',
     name: 'Night Off S',
     priceUsd: 54.99,
     ritualTime: '23:00',
     phase: 'night',
     chapterTitle: 'Night Off',
-    tagline: 'For when today ran long.',
+    tagline: 'Warmth after work, warmth at lights out.',
     story: 'Warmth for the neck when the laptop shuts, warmth for the eyes when the lights go out.',
     description: [
       'The small one. Two pieces for the two moments that matter most: right after work, and right before sleep.',
@@ -248,12 +262,13 @@ export const catalog: CatalogItem[] = [
     slug: 'night-off-m',
     kind: 'bundle',
     size: 'M',
+    label: 'The Evening',
     name: 'Night Off M',
     priceUsd: 74.99,
     ritualTime: '23:00',
     phase: 'night',
     chapterTitle: 'Night Off',
-    tagline: 'For when the whole week ran long.',
+    tagline: 'Neck, scalp and eyes: the whole evening.',
     story: 'Everything in S, plus five slow minutes of scalp massage in the middle of the evening.',
     description: [
       'The middle one. Everything in Night Off S, plus the Eight-Claw Scalp Massager.',
@@ -286,12 +301,13 @@ export const catalog: CatalogItem[] = [
     slug: 'night-off-l',
     kind: 'bundle',
     size: 'L',
+    label: 'Everything',
     name: 'Night Off L',
     priceUsd: 159.99,
     ritualTime: '23:00',
     phase: 'night',
     chapterTitle: 'Night Off',
-    tagline: 'For when the whole quarter ran long.',
+    tagline: 'All five, desk to lights out.',
     story: 'All five. The full evening, from the first nudge at your desk to the last light before sleep.',
     description: [
       'The whole thing. All five Off-Shift pieces, including the LED Light Face Mask.',

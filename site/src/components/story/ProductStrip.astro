@@ -1,0 +1,32 @@
+---
+import { products } from '../../data/catalog';
+import Price from '../shop/Price.astro';
+
+const ordered = [...products].sort((a, b) => a.ritualTime.localeCompare(b.ritualTime));
+---
+<div class="story-strip">
+  <ul class="story-strip__list" role="list" aria-label="The five tools">
+    {ordered.map((product) => (
+      <li class="story-strip__item">
+        <a href={`/shop/${product.slug}`} class="story-strip__card">
+          <div class="story-strip__media">
+            <img
+              src={product.images[0]}
+              alt={product.name}
+              width="400"
+              height="400"
+              loading="eager"
+              decoding="async"
+              class="story-strip__image"
+            />
+          </div>
+          <div class="story-strip__meta">
+            {product.job && <span class="story-strip__job">{product.job}</span>}
+            <span class="story-strip__name">{product.name}</span>
+            <Price value={product.priceUsd} class="story-strip__price" />
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

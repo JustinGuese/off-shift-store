@@ -189,10 +189,8 @@ export function initDayCycle(): void {
       dominantPhase = t >= 0.5 ? next.phase : prev.phase;
     }
 
-    const timeDisplay = formatMinutesToTime(interpolatedMinutes);
-
     if (clockTimeEl) {
-      clockTimeEl.textContent = timeDisplay;
+      clockTimeEl.textContent = formatMinutesToTime(interpolatedMinutes);
     }
 
     // Active phase

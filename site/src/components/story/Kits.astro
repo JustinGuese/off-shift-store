@@ -10,18 +10,33 @@ import NightOffTable from '../shop/NightOffTable.astro';
   <div class="story-chapter__ambient-time" aria-hidden="true">23:00</div>
 
   <div class="story-kits__header">
-    <div class="story-meta" style="justify-content: center;">
+    <div class="story-meta story-kits__meta">
       <span class="story-meta__time">23:00</span>
       <span class="story-meta__dot"></span>
-      <span class="story-meta__tag">Chapter 09 · Night Off</span>
+      <span class="story-meta__tag">Night Off</span>
     </div>
-    <h2 id="kits-heading" class="story-title" style="font-size: var(--text-5xl); margin-bottom: var(--space-4);">
+    <h2 id="kits-heading" class="story-title story-kits__title">
       You've earned a night off.
     </h2>
-    <p class="story-copy" style="margin: 0 auto;">
-      Pick a size. The bigger the size, the more you keep.
+    <p class="story-copy story-kits__copy">
+      Three sets, shipped together. The bigger the set, the more you keep.
     </p>
   </div>
 
   <NightOffTable />
 </section>
+
+<style>
+  .story-kits__meta {
+    justify-content: center;
+  }
+
+  .story-kits__title {
+    font-size: var(--text-5xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .story-kits__copy {
+    margin: 0 auto;
+  }
+</style>
