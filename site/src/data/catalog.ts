@@ -62,7 +62,7 @@ export const catalog: CatalogItem[] = [
       '/img/products/posture-brace/05.jpg',
       '/img/products/posture-brace/06.jpg',
     ],
-    lifestyleImage: '/img/products/posture-brace/02.png',
+    lifestyleImage: '/img/products/posture-brace/lifestyle.jpg',
   },
   {
     slug: 'neck-massager',
@@ -101,7 +101,7 @@ export const catalog: CatalogItem[] = [
       '/img/products/neck-massager/04.jpg',
       '/img/products/neck-massager/05.jpg',
     ],
-    lifestyleImage: '/img/products/neck-massager/05.jpg',
+    lifestyleImage: '/img/products/neck-massager/lifestyle.jpg',
   },
   {
     slug: 'scalp-massager',
@@ -142,7 +142,7 @@ export const catalog: CatalogItem[] = [
       '/img/products/scalp-massager/06.jpg',
       '/img/products/scalp-massager/07.jpg',
     ],
-    lifestyleImage: '/img/products/scalp-massager/05.jpg',
+    lifestyleImage: '/img/products/scalp-massager/lifestyle.jpg',
   },
   {
     slug: 'red-light-mask',
@@ -220,7 +220,7 @@ export const catalog: CatalogItem[] = [
       '/img/products/heated-eye-mask/05.jpeg',
       '/img/products/heated-eye-mask/06.jpeg',
     ],
-    lifestyleImage: '/img/products/heated-eye-mask/03.jpg',
+    lifestyleImage: '/img/products/heated-eye-mask/lifestyle.jpg',
   },
   {
     slug: 'night-off-s',

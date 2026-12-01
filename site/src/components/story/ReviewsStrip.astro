@@ -3,7 +3,17 @@ import { visibleReviews } from '../../data/reviews';
 import { getItem } from '../../data/catalog';
 
 const isDev = Boolean(import.meta.env.DEV);
-const items = visibleReviews(isDev);
+// Interleave products (best-rated first within each) so the first cards show different pieces.
+const byProduct = new Map<string, ReturnType<typeof visibleReviews>>();
+for (const r of visibleReviews(isDev)) {
+  if (!byProduct.has(r.slug)) byProduct.set(r.slug, []);
+  byProduct.get(r.slug)!.push(r);
+}
+const queues = [...byProduct.values()].map((list) => [...list].sort((a, b) => b.rating - a.rating));
+const items: ReturnType<typeof visibleReviews> = [];
+while (queues.some((q) => q.length)) {
+  for (const q of queues) if (q.length) items.push(q.shift()!);
+}
 ---
 {items.length > 0 && (
   <section class="story-reviews" aria-labelledby="reviews-strip-heading">

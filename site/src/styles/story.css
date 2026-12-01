@@ -273,6 +273,12 @@
   text-align: left;
 }
 
+/* Below the two-column breakpoint: real product photos come before the 3D figure. */
+@media (max-width: 1023px) {
+  .story-hero__inner > .story-strip { order: 1; }
+  .story-hero__inner > .hf { order: 2; }
+}
+
 @media (min-width: 1024px) {
   .story-hero {
     padding-top: var(--space-8);
