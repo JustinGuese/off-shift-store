@@ -186,3 +186,20 @@ a {
   white-space: nowrap;
   border-width: 0;
 }
+
+/* Keep the kit's cookie banner short on phones: equal-width buttons side by side. */
+@media (max-width: 639px) {
+  #df-cookie-banner {
+    padding-block: var(--space-3) calc(env(safe-area-inset-bottom) + var(--space-3));
+  }
+  #df-cookie-banner .df-banner__inner {
+    gap: var(--space-3);
+  }
+  #df-cookie-banner .df-banner__actions {
+    flex-direction: row;
+  }
+  #df-cookie-banner .df-btn {
+    flex: 1;
+    min-height: 44px;
+  }
+}

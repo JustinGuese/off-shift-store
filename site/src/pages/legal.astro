@@ -1,0 +1,102 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { store } from '../config/site';
+
+const legalPages = [
+  {
+    href: '/imprint',
+    title: 'Imprint',
+    summary: 'Operator identification, corporate register details, VAT ID, and contact information under § 5 DDG.',
+  },
+  {
+    href: '/privacy',
+    title: 'Privacy Policy',
+    summary: 'GDPR Art. 13 disclosures covering hosting, checkout, fulfillment recipients, analytics consent, retention, and your rights.',
+  },
+  {
+    href: '/cookies',
+    title: 'Cookies',
+    summary: 'Table of browser storage and cookies used on this site, plus a button to update your consent choice.',
+  },
+  {
+    href: '/terms',
+    title: 'Terms of Service',
+    summary: 'Store terms, pricing, checkout, governing law, and operator details.',
+  },
+  {
+    href: '/returns',
+    title: 'Returns & Refunds',
+    summary: `${store.returnsDays}-day return window, eligibility guidelines, and how to request return instructions by email.`,
+  },
+  {
+    href: '/shipping',
+    title: 'Shipping Policy',
+    summary: `Processing times, ${store.shippingDays} delivery estimates, and tracking details.`,
+  },
+];
+---
+
+<LegalPage
+  title="Legal"
+  description="All legal, privacy, cookie, shipping, return, and store policy pages for Off-Shift."
+>
+  <p>
+    Find all statutory disclosures and store policies for Off-Shift ({store.legal.entity}) below.
+  </p>
+
+  <ul class="legal-hub" role="list">
+    {legalPages.map((page) => (
+      <li class="legal-hub__item">
+        <a href={page.href} class="legal-hub__link">
+          <span class="legal-hub__title">{page.title}</span>
+          <span class="legal-hub__summary">{page.summary}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</LegalPage>
+
+<style>
+  .legal-hub {
+    list-style: none;
+    padding-left: 0 !important;
+    margin: var(--space-8) 0 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .legal-hub__item {
+    margin-bottom: 0 !important;
+  }
+
+  .legal-hub__link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-5);
+    background-color: color-mix(in oklch, var(--bg-2) 60%, transparent);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    text-decoration: none !important;
+    transition: border-color var(--duration-fast) var(--ease-out-expo),
+                background-color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .legal-hub__link:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-2);
+    color: var(--ink) !important;
+  }
+
+  .legal-hub__title {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    color: var(--ink);
+  }
+
+  .legal-hub__summary {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+</style>
