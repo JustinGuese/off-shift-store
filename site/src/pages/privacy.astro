@@ -26,7 +26,7 @@ import { store, site } from '../config/site';
       <strong>Website Hosting (GitHub Pages):</strong> Our static storefront is hosted on GitHub Pages, operated by GitHub Inc. (USA). When you access our pages, GitHub Pages logs your IP address and standard request metadata to deliver the site and maintain operational security.
     </li>
     <li>
-      <strong>Checkout API Proxy (Cloudflare):</strong> Traffic to our checkout API passes through Cloudflare in front of our checkout API for network routing and security protection.
+      <strong>Checkout API (Cloudflare and server hosting):</strong> Our checkout API runs on a server rented from a hosting provider. Traffic to it passes through Cloudflare for network routing and security protection.
     </li>
     <li>
       <strong>Self-Hosted Fonts:</strong> All fonts on this site are self-hosted. Your browser does not make requests to third-party font services when loading our pages.
@@ -58,7 +58,13 @@ import { store, site } from '../config/site';
     <li>
       <strong>Shipping Carriers:</strong> Relevant delivery details (name and shipping address, plus contact information where needed for delivery) are passed to shipping carriers to deliver your parcel.
     </li>
+    <li>
+      <strong>Email Service Provider:</strong> After a payment, an order notice with your email address, name, phone number and shipping address is sent to us by email so we can place the shipment. Messages you send us pass through the same kind of service.
+    </li>
   </ul>
+  <p>
+    Where GitHub, Cloudflare or Stripe process data in the USA, the transfer relies on the EU-US Data Privacy Framework or the European Commission's Standard Contractual Clauses.
+  </p>
 
   {(site.metaPixelId || site.ga4Id) && (
     <>
