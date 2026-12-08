@@ -1,10 +1,6 @@
 import { FUNNEL_SITE, apiUrl } from '../config/site';
-
-declare global {
-  interface Window {
-    fbq?: (...args: unknown[]) => void;
-  }
-}
+import { getItem } from '../data/catalog';
+import { hasAdsConsent, productParams, rememberPurchase, track } from './pixel';
 
 function readCookie(name: string): string | null {
   const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
@@ -22,13 +18,9 @@ export async function startCheckout(slug: string): Promise<CheckoutResult> {
   const fbp = readCookie('_fbp');
   const fbc = readCookie('_fbc');
 
-  if (typeof window.fbq === 'function') {
-    window.fbq(
-      'track',
-      'InitiateCheckout',
-      { content_name: slug, currency: 'USD' },
-      { eventID: eventId }
-    );
+  const item = getItem(slug);
+  if (item) {
+    track('InitiateCheckout', productParams(item), eventId);
   }
 
   let response: Response;
@@ -43,6 +35,7 @@ export async function startCheckout(slug: string): Promise<CheckoutResult> {
         fbp,
         fbc,
         page: window.location.href,
+        ads_consent: hasAdsConsent(),
       }),
     });
   } catch {
@@ -61,6 +54,9 @@ export async function startCheckout(slug: string): Promise<CheckoutResult> {
   }
 
   const data = (await response.json()) as { url: string };
+  if (item) {
+    rememberPurchase(item, eventId);
+  }
   window.location.href = data.url;
   return { ok: true };
 }

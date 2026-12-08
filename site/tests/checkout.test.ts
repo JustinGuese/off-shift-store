@@ -56,6 +56,7 @@ describe('startCheckout', () => {
       fbp: 'fb.1.1680000000.123456789',
       fbc: 'fb.1.1680000000.987654321',
       page: initialUrl,
+      ads_consent: false,
     });
 
     expect(window.location.href).toBe(checkoutUrl);
@@ -88,7 +89,14 @@ describe('startCheckout', () => {
     expect(fbqMock).toHaveBeenCalledWith(
       'track',
       'InitiateCheckout',
-      { content_name: 'neck-massager', currency: 'USD' },
+      {
+        content_ids: ['neck-massager'],
+        content_type: 'product',
+        content_name: 'EMS Pulse Neck Massager',
+        value: 34.99,
+        currency: 'USD',
+        num_items: 1,
+      },
       { eventID: capturedEventId }
     );
   });

@@ -60,6 +60,12 @@ import { store } from '../config/site';
   </div>
 </Base>
 
+<script>
+  import { trackPendingPurchase } from '../lib/pixel';
+
+  trackPendingPurchase();
+</script>
+
 <style>
   .thanks-wrapper {
     min-height: 70vh;

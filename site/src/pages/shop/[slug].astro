@@ -194,4 +194,16 @@ if (summary) {
     <!-- Kit Upsell Section -->
     <KitUpsell item={item} />
   </div>
+
+  <div id="view-content" data-slug={item.slug} hidden></div>
 </Base>
+
+<script>
+  import { getItem } from '../../data/catalog';
+  import { productParams, track, whenConsented } from '../../lib/pixel';
+
+  const item = getItem(document.getElementById('view-content')?.dataset.slug ?? '');
+  if (item) {
+    whenConsented(() => track('ViewContent', productParams(item)));
+  }
+</script>
