@@ -32,16 +32,16 @@ import { store } from '../config/site';
       Email our support desk at <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a> with your order number and the item you wish to return.
     </li>
     <li>
-      Our team will review your request and provide step-by-step instructions and return address details.
+      Our team will review your request and send the return address and step-by-step instructions by email on request.
     </li>
     <li>
-      Package your return securely. We recommend using a trackable shipping service, as we cannot be responsible for packages lost in transit back to our facility.
+      Package your return securely and send it to the return address provided in our email. We recommend using a trackable shipping service, as we cannot be responsible for packages lost in transit.
     </li>
   </ol>
 
   <h2>Refunds & Processing</h2>
   <p>
-    Once your return is received and inspected at our facility, we will notify you of the status. If approved, your refund will be processed back to your original payment method via Stripe. Please note that banks and card issuers typically take 5–10 business days to post the credit to your statement.
+    Once your return is received and inspected, we will notify you of the status by email. If approved, your refund will be processed back to your original payment method via Stripe. Please note that banks and card issuers typically take 5–10 business days to post the credit to your statement.
   </p>
 
   <h2>Damaged or Defective Items</h2>
@@ -50,6 +50,9 @@ import { store } from '../config/site';
   </p>
 
   <h2>Contact</h2>
+  <p>
+    Do not ship returns to our business address below—email <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a> first so we can send you the return address on request.
+  </p>
   <address>
     {store.legal.entity}<br />
     {store.legal.address}<br />

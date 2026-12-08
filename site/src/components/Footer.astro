@@ -1,4 +1,5 @@
 ---
+import { CONSENT_REOPEN_ATTR } from '@justinguese/astro-kit/lib/consent';
 import { store } from '../config/site';
 
 const currentYear = new Date().getFullYear();
@@ -42,8 +43,19 @@ const currentYear = new Date().getFullYear();
             <li><a href="/shipping" class="site-footer__link">Shipping</a></li>
             <li><a href="/returns" class="site-footer__link">Returns</a></li>
             <li><a href="/privacy" class="site-footer__link">Privacy Policy</a></li>
+            <li><a href="/cookies" class="site-footer__link">Cookies</a></li>
             <li><a href="/terms" class="site-footer__link">Terms of Service</a></li>
             <li><a href="/imprint" class="site-footer__link">Imprint</a></li>
+            <li><a href="/legal" class="site-footer__link">Legal</a></li>
+            <li>
+              <button
+                type="button"
+                class="site-footer__link site-footer__button"
+                {...{ [CONSENT_REOPEN_ATTR]: '' }}
+              >
+                Cookie settings
+              </button>
+            </li>
           </ul>
         </div>
       </div>
@@ -149,6 +161,14 @@ const currentYear = new Date().getFullYear();
 
   .site-footer__link:hover {
     color: var(--ink);
+  }
+
+  .site-footer__button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
   }
 
   .site-footer__bottom {

@@ -50,7 +50,7 @@ const {
       noindex={noindex}
       schemas={schemas}
     />
-    <Consent />
+    <Consent ga4Id={site.ga4Id} metaPixelId={site.metaPixelId} />
     {schemas && schemas.length > 0 && schemas.map((schema) => (
       <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
     ))}
@@ -63,7 +63,13 @@ const {
     </main>
     <Footer />
     <Grain />
-    {(site.ga4Id || site.metaPixelId) && <CookieBanner privacyHref="/privacy" />}
+    <CookieBanner
+      privacyHref="/privacy"
+      strings={{
+        message:
+          'We use browser storage to save your cookie choice and only load optional measurement and advertising cookies if you accept.',
+      }}
+    />
     <script>
       import '../scripts/buy';
     </script>

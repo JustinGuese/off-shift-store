@@ -14,11 +14,15 @@ export const store = {
   shippingDays: '7–13 business days',
   freeShipping: true,
   returnsDays: 30,
-  supportEmail: 'TODO@off-shift.example',
+  supportEmail: 'info@off-shift.shop',
   legal: {
-    entity: 'TODO',
-    address: 'TODO',
-    country: 'TODO',
+    entity: 'DataFortress.cloud GmbH',
+    address: 'Gewerbestraße 13, 82064 Straßlach-Dingharting',
+    country: 'Germany',
+    representative: 'Justin Guese',
+    registerCourt: 'Amtsgericht München',
+    registerNumber: 'HRB 307721',
+    vatId: 'DE345185498',
   },
 };
 
@@ -30,4 +34,6 @@ export const site = defineSiteConfig({
   locale: 'en_US',
   lang: 'en',
   privacyHref: '/privacy',
+  ga4Id: import.meta.env.PUBLIC_GA4_ID || undefined,
+  metaPixelId: import.meta.env.PUBLIC_META_PIXEL_ID || undefined,
 });

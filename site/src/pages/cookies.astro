@@ -1,0 +1,140 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { CONSENT_REOPEN_ATTR } from '@justinguese/astro-kit/lib/consent';
+---
+
+<LegalPage
+  title="Cookies & Storage"
+  description="Overview of browser storage and cookies used on Off-Shift and how to manage your consent preferences."
+>
+  <p>
+    Off-Shift keeps browser storage minimal. Necessary storage remembers your consent choice, while optional measurement and advertising cookies are only set if configured and after you explicitly accept them in the cookie banner.
+  </p>
+
+  <div class="cookie-actions">
+    <button
+      type="button"
+      class="cookie-reopen-btn"
+      {...{ [CONSENT_REOPEN_ATTR]: '' }}
+    >
+      Manage cookie settings
+    </button>
+  </div>
+
+  <h2>What Is Stored</h2>
+  <div class="cookie-table-wrap">
+    <table class="cookie-table">
+      <thead>
+        <tr>
+          <th scope="col">Name / Key</th>
+          <th scope="col">Storage</th>
+          <th scope="col">Category</th>
+          <th scope="col">Purpose &amp; When Set</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>cookie-consent</code></td>
+          <td><code>localStorage</code></td>
+          <td>Necessary</td>
+          <td>Stores your cookie banner choice (<code>true</code> or <code>false</code>) so we remember whether you accepted or declined optional cookies.</td>
+        </tr>
+        <tr>
+          <td><code>_fbp</code>, <code>_fbc</code></td>
+          <td>Cookie</td>
+          <td>Optional (Advertising)</td>
+          <td>Meta Pixel identifiers for ad conversion measurement. Stored only after you click Accept, and only if Meta Pixel is configured.</td>
+        </tr>
+        <tr>
+          <td><code>_ga*</code></td>
+          <td>Cookie</td>
+          <td>Optional (Measurement)</td>
+          <td>Google Analytics (GA4) identifiers for aggregate site usage measurement. Stored only after you click Accept, and only if Google Analytics is configured.</td>
+        </tr>
+        <tr>
+          <td>Stripe cookies</td>
+          <td>Cookie (third-party)</td>
+          <td>Payment checkout</td>
+          <td>When you proceed to payment, Stripe sets its own cookies on its hosted checkout page for payment processing and fraud prevention.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Changing or Withdrawing Consent</h2>
+  <p>
+    You can reopen the cookie banner at any time using the button above or the <strong>Cookie settings</strong> link in the footer. If you withdraw consent after previously accepting, existing optional tracker cookies are cleared and those scripts will not load on subsequent page views.
+  </p>
+  <p>
+    For full details on how we handle personal data, see our <a href="/privacy">Privacy Policy</a>.
+  </p>
+</LegalPage>
+
+<style>
+  .cookie-actions {
+    margin: var(--space-6) 0 var(--space-8);
+  }
+
+  .cookie-reopen-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-5);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--accent-ink);
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out-expo),
+                border-color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .cookie-reopen-btn:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .cookie-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: var(--space-4) 0 var(--space-8);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .cookie-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    text-align: left;
+  }
+
+  .cookie-table th,
+  .cookie-table td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .cookie-table thead th {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    background-color: color-mix(in oklch, var(--bg-2) 60%, transparent);
+  }
+
+  .cookie-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .cookie-table code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink);
+  }
+</style>

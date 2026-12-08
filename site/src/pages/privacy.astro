@@ -5,78 +5,110 @@ import { store, site } from '../config/site';
 
 <LegalPage
   title="Privacy Policy"
-  description="How Off-Shift collects, uses, and protects your data with EU-hosted infrastructure and privacy-conscious design."
+  description="How Off-Shift handles personal data under the GDPR, including hosting, checkout, fulfillment, analytics, and your rights."
 >
   <p>
-    {store.legal.entity} ("Off-Shift", "we", "us", or "our") respects your privacy and is committed to being transparent about how your information is handled. This Privacy Policy explains our data practices when you visit {site.url} (the "Site") or purchase from our catalog.
+    This Privacy Policy explains how {store.legal.entity} ("Off-Shift", "we", "us", or "our") handles personal data in accordance with the General Data Protection Regulation (GDPR, Art. 13) when you visit {site.url} or place an order.
   </p>
 
-  <h2>1. Data We Collect</h2>
-  <p>
-    We minimize data collection to only what is strictly necessary to display our site and fulfill your purchases:
-  </p>
-  <ul>
-    <li>
-      <strong>Order & Payment Information:</strong> When you start checkout, your payment and billing details are processed securely and directly by <strong>Stripe</strong>. Off-Shift does not store or have direct access to complete credit card numbers.
-    </li>
-    <li>
-      <strong>Fulfillment Data:</strong> Your name, shipping address, email address, and phone number are gathered to fulfill your order, transmit tracking updates, and provide customer support.
-    </li>
-    <li>
-      <strong>Technical & Log Data:</strong> Standard server logs (IP address, user agent, requested URLs) collected automatically for operational stability and security.
-    </li>
-  </ul>
-
-  <h2>2. How We Process Data & Infrastructure</h2>
-  <p>
-    Our commerce backend uses a modern, privacy-focused architecture:
-  </p>
-  <ul>
-    <li>
-      <strong>Funnel API:</strong> Checkout sessions and server-side conversion records are managed by our secure funnel API hosted on European infrastructure (EU-hosted). Data transfers comply with applicable data protection standards.
-    </li>
-    <li>
-      <strong>Payment Processing (Stripe):</strong> Stripe acts as an independent data controller for payment processing and fraud prevention. You can consult Stripe's Privacy Policy for details on their security practices.
-    </li>
-    <li>
-      <strong>Partner Fulfillment:</strong> We share necessary shipping details (name and address) with our warehouse and logistics partners solely to pack and deliver your order in {store.shippingDays}.
-    </li>
-  </ul>
-
-  <h2>3. Analytics & Cookie Banner</h2>
-  <p>
-    We believe in respectful browsing:
-  </p>
-  <ul>
-    <li>
-      <strong>Consent-Gated Analytics:</strong> We do not load non-essential tracking pixels or marketing cookies unless you explicitly grant permission through our cookie banner.
-    </li>
-    <li>
-      <strong>Cookie Banner:</strong> When you first arrive, you are presented with options to accept or reject optional measurement. You can adjust your consent choices at any time.
-    </li>
-    <li>
-      <strong>Self-Hosted Typography:</strong> Fonts on our site are self-hosted. Your browser does not make requests to third-party font networks like Google Fonts when viewing our pages.
-    </li>
-  </ul>
-
-  <h2>4. Data Retention</h2>
-  <p>
-    We retain order-related records for the period required by law to satisfy accounting, tax, and reporting obligations. Technical logs are purged on rolling schedules.
-  </p>
-
-  <h2>5. Your Rights</h2>
-  <p>
-    Depending on your jurisdiction, you have the right to request access to your personal information, request corrections or deletion, or withdraw previously granted consent. To exercise these rights, please email us at <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>.
-  </p>
-
-  <h2>6. Contact Us</h2>
-  <p>
-    If you have questions about this Privacy Policy or our data practices, please reach out to:
-  </p>
+  <h2>1. Data Controller</h2>
   <address>
-    {store.legal.entity}<br />
+    <strong>{store.legal.entity}</strong><br />
+    Represented by: {store.legal.representative}<br />
     {store.legal.address}<br />
     {store.legal.country}<br />
     Email: <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>
   </address>
+
+  <h2>2. Hosting &amp; Technical Infrastructure</h2>
+  <ul>
+    <li>
+      <strong>Website Hosting (GitHub Pages):</strong> Our static storefront is hosted on GitHub Pages, operated by GitHub Inc. (USA). When you access our pages, GitHub Pages logs your IP address and standard request metadata to deliver the site and maintain operational security.
+    </li>
+    <li>
+      <strong>Checkout API Proxy (Cloudflare):</strong> Traffic to our checkout API passes through Cloudflare in front of our checkout API for network routing and security protection.
+    </li>
+    <li>
+      <strong>Self-Hosted Fonts:</strong> All fonts on this site are self-hosted. Your browser does not make requests to third-party font services when loading our pages.
+    </li>
+  </ul>
+
+  <h2>3. Checkout API &amp; Order Data</h2>
+  <p>
+    When you start a checkout, our checkout API stores the following details to create and track your checkout session:
+  </p>
+  <ul>
+    <li>Checkout ID (and event ID)</li>
+    <li>Selected product</li>
+    <li>Email address</li>
+    <li>IP address</li>
+    <li>Browser string (User-Agent)</li>
+    <li>Page URL</li>
+    <li>Meta cookie IDs (<code>_fbp</code> and <code>_fbc</code>), if present</li>
+  </ul>
+
+  <h2>4. Recipients &amp; International Data Transfers</h2>
+  <ul>
+    <li>
+      <strong>Stripe (Payment Processing):</strong> Payments are processed on Stripe's hosted checkout page. Stripe collects and processes your payment and billing details and confirms payment status to us.
+    </li>
+    <li>
+      <strong>CJ Dropshipping (Fulfillment, China):</strong> To pack and ship your order, we transfer your name, shipping address, and phone number to CJ Dropshipping in China. This transfer is necessary for the performance of our contract with you under <strong>Art. 49(1)(b) GDPR</strong>.
+    </li>
+    <li>
+      <strong>Shipping Carriers:</strong> Relevant delivery details (name and shipping address, plus contact information where needed for delivery) are passed to shipping carriers to deliver your parcel.
+    </li>
+  </ul>
+
+  {(site.metaPixelId || site.ga4Id) && (
+    <>
+      <h2>5. Consent-Based Measurement &amp; Advertising</h2>
+      <p>
+        Optional measurement and advertising scripts never load before you click "Accept all" in our cookie banner (legal basis: your consent under <strong>Art. 6(1)(a) GDPR</strong>). You can withdraw or change your decision at any time on our <a href="/cookies">Cookies</a> page.
+      </p>
+      <ul>
+        {site.metaPixelId && (
+          <li>
+            <strong>Meta Pixel:</strong> Only if you accept optional cookies, the Meta Pixel loads to measure ad performance and conversions and may set <code>_fbp</code> and <code>_fbc</code> cookies.
+          </li>
+        )}
+        {site.ga4Id && (
+          <li>
+            <strong>Google Analytics (GA4):</strong> Only if you accept optional cookies, Google Analytics loads with IP anonymization enabled and may set <code>_ga*</code> cookies to measure site usage.
+          </li>
+        )}
+      </ul>
+    </>
+  )}
+
+  <h2>{site.metaPixelId || site.ga4Id ? '6.' : '5.'} Legal Bases</h2>
+  <ul>
+    <li><strong>Art. 6(1)(b) GDPR (Contract):</strong> Processing checkout sessions, handling payments, and fulfilling and delivering your order.</li>
+    <li><strong>Art. 6(1)(c) GDPR (Legal obligation):</strong> Retaining commercial and tax records as required by German law.</li>
+    <li><strong>Art. 6(1)(f) GDPR (Legitimate interests):</strong> Operating a reliable storefront, securing our checkout API, and preventing fraud or abuse.</li>
+    <li><strong>Art. 6(1)(a) GDPR (Consent):</strong> Storing and reading optional measurement or advertising cookies when configured and accepted by you.</li>
+  </ul>
+
+  <h2>{site.metaPixelId || site.ga4Id ? '7.' : '6.'} Data Retention</h2>
+  <p>
+    We keep order and accounting records for up to <strong>10 years</strong> in line with statutory German commercial and tax retention duties (<strong>§ 147 AO</strong> / <strong>§ 257 HGB</strong>). Technical and session records are kept only as long as necessary for operations, security, and legal obligations.
+  </p>
+
+  <h2>{site.metaPixelId || site.ga4Id ? '8.' : '7.'} Your Rights &amp; Supervisory Authority</h2>
+  <p>Under the GDPR, you have the right to:</p>
+  <ul>
+    <li><strong>Access</strong> your personal data (Art. 15 GDPR)</li>
+    <li><strong>Rectification</strong> of inaccurate personal data (Art. 16 GDPR)</li>
+    <li><strong>Erasure</strong> of your personal data (Art. 17 GDPR)</li>
+    <li><strong>Restriction</strong> of processing (Art. 18 GDPR)</li>
+    <li><strong>Data portability</strong> (Art. 20 GDPR)</li>
+    <li><strong>Object</strong> to processing based on legitimate interests (Art. 21 GDPR)</li>
+    <li><strong>Withdraw consent</strong> at any time with effect for the future (Art. 7(3) GDPR), without affecting the lawfulness of processing prior to withdrawal</li>
+  </ul>
+  <p>
+    To exercise any of these rights, contact us at <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>.
+  </p>
+  <p>
+    You also have the right to lodge a complaint with a data protection supervisory authority. The supervisory authority responsible for our registered office is the <strong>Bavarian Data Protection Authority (BayLDA — Bayerisches Landesamt für Datenschutzaufsicht)</strong>.
+  </p>
 </LegalPage>

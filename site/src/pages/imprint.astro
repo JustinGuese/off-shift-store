@@ -5,9 +5,9 @@ import { store, site } from '../config/site';
 
 <LegalPage
   title="Imprint / Legal Notice"
-  description="Legal notice, operator identification, and business information for Off-Shift."
+  description="Legal notice, operator identification, and corporate disclosure for Off-Shift under § 5 DDG."
 >
-  <h2>Information According to Legal Disclosure Requirements</h2>
+  <h2>Information According to § 5 DDG</h2>
   <p>
     This website ({site.url}) is operated by:
   </p>
@@ -18,26 +18,31 @@ import { store, site } from '../config/site';
     {store.legal.country}
   </address>
 
-  <h2>Contact Information</h2>
+  <h2>Representation &amp; Registration</h2>
+  <ul>
+    <li><strong>Managing Director:</strong> {store.legal.representative}</li>
+    <li><strong>Register Court:</strong> {store.legal.registerCourt}</li>
+    <li><strong>Registration Number:</strong> {store.legal.registerNumber}</li>
+    <li><strong>VAT ID:</strong> {store.legal.vatId}</li>
+  </ul>
+
+  <h2>Contact</h2>
   <p>
-    Electronic contact:<br />
     Email: <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>
   </p>
 
-  <h2>Online Dispute Resolution</h2>
+  <h2>Consumer Dispute Resolution</h2>
   <p>
-    The European Commission provides a platform for online dispute resolution (ODR):
-    <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr</a>.<br />
-    We are neither obligated nor willing to participate in dispute resolution proceedings before a consumer arbitration board.
+    We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.
   </p>
 
   <h2>Liability for Content</h2>
   <p>
-    As a service provider, we are responsible for our own content on these pages under general statutory laws. While we make every effort to keep the information on our website accurate and up-to-date, we cannot assume liability for any temporary inaccuracy or completeness of information.
+    As a service provider, we are responsible for our own content on these pages under general statutory laws. While we strive to keep the information on this site accurate and up to date, we cannot assume liability for temporary inaccuracies or incompleteness.
   </p>
 
   <h2>Liability for External Links</h2>
   <p>
-    Our website may contain links to external third-party websites over whose content we have no influence. Therefore, we cannot accept any responsibility for these external contents. The respective provider or operator of the linked pages is always responsible for their content.
+    Our website may contain links to external third-party websites over whose content we have no influence. We cannot accept responsibility for such external content; the respective operator of the linked pages is responsible for their content.
   </p>
 </LegalPage>
