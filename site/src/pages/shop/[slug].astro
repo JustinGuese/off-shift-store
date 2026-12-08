@@ -31,13 +31,13 @@ const productSchema: Record<string, any> = {
   '@type': 'Product',
   name: item.name,
   description: item.description.join(' '),
-  image: item.images.map((img) => new URL(img, 'https://off-shift.example').toString()),
+  image: item.images.map((img) => new URL(img, 'https://off-shift.shop').toString()),
   offers: {
     '@type': 'Offer',
     price: item.priceUsd.toFixed(2),
     priceCurrency: 'USD',
     availability: 'https://schema.org/InStock',
-    url: `https://off-shift.example/shop/${item.slug}`,
+    url: `https://off-shift.shop/shop/${item.slug}`,
   },
 };
 

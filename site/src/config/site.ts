@@ -25,7 +25,7 @@ export const store = {
 export const site = defineSiteConfig({
   name: 'Off-Shift',
   legalName: 'Off-Shift',
-  url: 'https://off-shift.example',
+  url: 'https://off-shift.shop',
   description: 'Five small comfort tools for screen workers: one for the desk, four for the evening after.',
   locale: 'en_US',
   lang: 'en',

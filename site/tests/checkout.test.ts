@@ -3,7 +3,7 @@ import { startCheckout } from '../src/lib/checkout';
 import { apiUrl, FUNNEL_SITE } from '../src/config/site';
 
 describe('startCheckout', () => {
-  const initialUrl = 'https://off-shift.example/products/posture-brace';
+  const initialUrl = 'https://off-shift.shop/products/posture-brace';
 
   beforeEach(() => {
     vi.stubGlobal('location', {

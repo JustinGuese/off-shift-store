@@ -16,7 +16,7 @@ const itemListSchema = {
   itemListElement: sortedProducts.map((item, index) => ({
     '@type': 'ListItem',
     position: index + 1,
-    url: `https://off-shift.example/shop/${item.slug}`,
+    url: `https://off-shift.shop/shop/${item.slug}`,
     name: item.name,
   })),
 };

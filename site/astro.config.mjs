@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
-  site: 'https://off-shift.example',
+  site: 'https://off-shift.shop',
   trailingSlash: 'ignore',
   integrations: [mdx(), sitemap()],
 });
