@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Checkout — Off-Shift"
+  description="Taking you to secure checkout."
+  noindex={true}
+  phase="night"
+>
+  <section class="handoff" aria-live="polite">
+    <p id="handoff-status">Taking you to secure checkout…</p>
+    <p id="handoff-fallback" hidden>
+      We couldn't open checkout. <a href="/shop/">Browse the shop</a> and try again.
+    </p>
+  </section>
+</Base>
+
+<script>
+  // Meta Shops checkout URL: /checkout?products=<id>:<qty>,<id>:<qty>&coupon=<code>
+  // Product ids are the catalog feed ids, which equal our product slugs.
+  // Checkout is one product per session, so the first valid id wins.
+  import { getItem } from '../data/catalog';
+  import { startCheckout } from '../lib/checkout';
+
+  const params = new URLSearchParams(window.location.search);
+  const ids = (params.get('products') ?? '')
+    .split(',')
+    .map((part) => part.split(':')[0].trim())
+    .filter(Boolean);
+  const slug = ids.find((id) => getItem(id));
+
+  const fail = () => {
+    document.getElementById('handoff-status')?.setAttribute('hidden', '');
+    document.getElementById('handoff-fallback')?.removeAttribute('hidden');
+  };
+
+  if (!slug) {
+    window.location.replace('/shop/');
+  } else {
+    startCheckout(slug).then((res) => {
+      if (!res.ok) fail();
+    }, fail);
+  }
+</script>
+
+<style>
+  .handoff {
+    min-height: 50vh;
+    display: grid;
+    place-items: center;
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+</style>
