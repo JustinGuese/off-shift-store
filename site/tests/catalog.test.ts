@@ -66,6 +66,21 @@ describe('Catalog Integrity', () => {
     });
   });
 
+  describe('Videos', () => {
+    it('verifies every video and poster referenced in catalog exists under site/public', () => {
+      for (const item of catalog) {
+        for (const v of item.videos ?? []) {
+          for (const p of [v.src, v.poster]) {
+            expect(p.startsWith('/')).toBe(true);
+            const diskPath = path.resolve(__dirname, '../public', p.replace(/^\//, ''));
+            expect(fs.existsSync(diskPath), `"${p}" for "${item.slug}" does not exist`).toBe(true);
+          }
+          expect(v.label.length).toBeGreaterThan(0);
+        }
+      }
+    });
+  });
+
   describe('Margins', () => {
     it('verifies gross margin >= 40% for every item using sourcing data', () => {
       for (const item of catalog) {

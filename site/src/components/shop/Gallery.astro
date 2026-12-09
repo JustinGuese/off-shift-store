@@ -1,48 +1,77 @@
 ---
+import type { ProductVideo } from '../../data/catalog';
+
 interface Props {
   images: string[];
   alt: string;
+  videos?: ProductVideo[];
 }
 
-const { images, alt } = Astro.props;
+const { images, alt, videos = [] } = Astro.props;
 const displayImages = images.length > 0 ? images : ['/img/products/posture-brace/01.jpg'];
-const mainImage = displayImages[0];
+
+// Videos come first in the gallery; images follow.
+interface Slide { kind: 'video' | 'image'; src: string; poster?: string; label: string }
+const slides: Slide[] = [
+  ...videos.map((v): Slide => ({ kind: 'video', src: v.src, poster: v.poster, label: v.label })),
+  ...displayImages.map((src): Slide => ({ kind: 'image', src, label: alt })),
+];
+const first = slides[0]!;
 ---
 
 <div class="gallery" data-gallery>
   <div class="gallery__stage">
-    <div class="gallery__plinth">
+    <div class={`gallery__plinth ${first.kind === 'video' ? 'is-video' : ''}`} data-gallery-plinth>
       <img
-        src={mainImage}
+        src={first.kind === 'image' ? first.src : (first.poster ?? '')}
         alt={alt}
         width="600"
         height="600"
         class="gallery__main-image"
         data-gallery-main
+        hidden={first.kind === 'video'}
       />
+      {videos.length > 0 && (
+        <video
+          class="gallery__main-video"
+          data-gallery-video
+          src={first.kind === 'video' ? first.src : undefined}
+          poster={first.kind === 'video' ? first.poster : undefined}
+          aria-label={first.kind === 'video' ? first.label : alt}
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"
+          hidden={first.kind !== 'video'}
+        ></video>
+      )}
     </div>
   </div>
 
-  {displayImages.length > 1 && (
+  {slides.length > 1 && (
     <div
       class="gallery__thumbnails"
       role="tablist"
-      aria-label={`${alt} image gallery`}
+      aria-label={`${alt} gallery`}
     >
-      {displayImages.map((img, idx) => (
+      {slides.map((slide, idx) => (
         <button
           type="button"
           role="tab"
-          class={`gallery__thumb ${idx === 0 ? 'is-active' : ''}`}
+          class={`gallery__thumb ${idx === 0 ? 'is-active' : ''} ${slide.kind === 'video' ? 'is-video' : ''}`}
           aria-selected={idx === 0 ? 'true' : 'false'}
-          aria-label={`View image ${idx + 1} of ${displayImages.length}`}
-          data-thumb-src={img}
+          aria-label={slide.kind === 'video' ? `Play video: ${slide.label}` : `View image ${idx + 1 - videos.length} of ${displayImages.length}`}
+          data-thumb-kind={slide.kind}
+          data-thumb-src={slide.src}
+          data-thumb-poster={slide.poster}
+          data-thumb-label={slide.label}
           data-thumb-index={idx}
           tabindex={idx === 0 ? 0 : -1}
         >
           <span class="gallery__thumb-plinth">
             <img
-              src={img}
+              src={slide.kind === 'video' ? slide.poster : slide.src}
               alt=""
               width="100"
               height="100"
@@ -50,6 +79,7 @@ const mainImage = displayImages[0];
               decoding="async"
               class="gallery__thumb-image"
             />
+            {slide.kind === 'video' && <span class="gallery__thumb-play" aria-hidden="true">▶</span>}
           </span>
         </button>
       ))}
@@ -63,9 +93,18 @@ const mainImage = displayImages[0];
 
     galleries.forEach((gallery) => {
       const mainImg = gallery.querySelector<HTMLImageElement>('[data-gallery-main]');
+      const mainVideo = gallery.querySelector<HTMLVideoElement>('[data-gallery-video]');
+      const plinth = gallery.querySelector<HTMLElement>('[data-gallery-plinth]');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // First slide is a video: start it muted, unless the visitor prefers reduced motion.
+      if (mainVideo && !mainVideo.hidden && !reduceMotion) {
+        mainVideo.play().catch(() => {});
+      }
       const thumbs = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-thumb-src]'));
 
       if (!mainImg || thumbs.length === 0) return;
+      const stillEl: HTMLImageElement = mainImg;
 
       function selectThumb(thumb: HTMLButtonElement) {
         thumbs.forEach((t) => {
@@ -79,8 +118,25 @@ const mainImage = displayImages[0];
         thumb.setAttribute('tabindex', '0');
 
         const src = thumb.dataset.thumbSrc;
-        if (src && mainImg) {
-          mainImg.src = src;
+        const isVideo = thumb.dataset.thumbKind === 'video';
+        if (!src) return;
+
+        plinth?.classList.toggle('is-video', isVideo);
+        if (isVideo && mainVideo) {
+          stillEl.hidden = true;
+          mainVideo.hidden = false;
+          mainVideo.poster = thumb.dataset.thumbPoster ?? '';
+          mainVideo.src = src;
+          mainVideo.setAttribute('aria-label', thumb.dataset.thumbLabel ?? '');
+          mainVideo.currentTime = 0;
+          if (!reduceMotion) mainVideo.play().catch(() => {});
+        } else {
+          if (mainVideo) {
+            mainVideo.pause();
+            mainVideo.hidden = true;
+          }
+          stillEl.hidden = false;
+          stillEl.src = src;
         }
       }
 

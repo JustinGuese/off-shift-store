@@ -16,11 +16,18 @@ export interface CatalogItem {
   specs: { label: string; value: string }[];   // only facts from cj-manifest.json
   inBox: string[];
   images: string[];          // public paths, best first (from cj-manifest.json)
+  videos?: ProductVideo[];  // products only: UGC clips, shown first in the product-page gallery (never used as og/card image)
   lifestyleImage?: string;  // products only: in-use photo for the homepage chapter
   job?: string;             // products only: 2–3 word job for the homepage product strip
   includes?: string[];       // bundles only: product slugs
   size?: 'S' | 'M' | 'L';    // bundles only: Night Off size
   label?: string;           // bundles only: plain-words name of the set, e.g. "Neck + Eyes"
+}
+
+export interface ProductVideo {
+  src: string;     // public path to .mp4
+  poster: string;  // public path to still frame (thumbnail + poster)
+  label: string;   // accessible description
 }
 
 export const catalog: CatalogItem[] = [
@@ -63,6 +70,10 @@ export const catalog: CatalogItem[] = [
       '/img/products/posture-brace/06.jpg',
     ],
     lifestyleImage: '/img/products/posture-brace/lifestyle.jpg',
+    videos: [
+      { src: '/img/products/posture-brace/ugc_crouching.mp4', poster: '/img/products/posture-brace/ugc_crouching.jpg', label: 'Video: wearing the posture reminder at a desk' },
+      { src: '/img/products/posture-brace/ugc_backpain.mp4', poster: '/img/products/posture-brace/ugc_backpain.jpg', label: 'Video: a desk worker talks about the posture reminder' },
+    ],
   },
   {
     slug: 'neck-massager',
@@ -102,6 +113,9 @@ export const catalog: CatalogItem[] = [
       '/img/products/neck-massager/05.jpg',
     ],
     lifestyleImage: '/img/products/neck-massager/lifestyle.jpg',
+    videos: [
+      { src: '/img/products/neck-massager/ugc_neckmassager.mp4', poster: '/img/products/neck-massager/ugc_neckmassager.jpg', label: 'Video: unwinding on the sofa with the neck massager' },
+    ],
   },
   {
     slug: 'scalp-massager',
