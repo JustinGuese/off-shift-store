@@ -62,6 +62,39 @@ describe('startCheckout', () => {
     expect(window.location.href).toBe(checkoutUrl);
   });
 
+  it('sends a multi-line cart as items and reports the whole cart to the pixel', async () => {
+    const fbqMock = vi.fn();
+    window.fbq = fbqMock;
+    let body: Record<string, unknown> = {};
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, options: RequestInit) => {
+        body = JSON.parse(options.body as string);
+        return { ok: true, status: 200, json: async () => ({ url: 'https://x.test' }) } as unknown as Response;
+      })
+    );
+
+    await startCheckout([
+      { slug: 'neck-massager', quantity: 3 },
+      { slug: 'posture-brace', quantity: 1 },
+    ]);
+
+    expect(body.produkt).toBe('neck-massager');
+    expect(body.items).toEqual([
+      { produkt: 'neck-massager', quantity: 3 },
+      { produkt: 'posture-brace', quantity: 1 },
+    ]);
+    const [, event, params] = fbqMock.mock.calls[0];
+    expect(event).toBe('InitiateCheckout');
+    expect(params).toMatchObject({
+      content_ids: ['neck-massager', 'posture-brace'],
+      num_items: 4,
+      value: 134.96,
+      currency: 'USD',
+    });
+  });
+
   it('calls fbq with the same eventID as the posted event_id when window.fbq exists', async () => {
     const fbqMock = vi.fn();
     window.fbq = fbqMock;

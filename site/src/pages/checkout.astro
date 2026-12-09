@@ -19,26 +19,30 @@ import Base from '../layouts/Base.astro';
 <script>
   // Meta Shops checkout URL: /checkout?products=<id>:<qty>,<id>:<qty>&coupon=<code>
   // Product ids are the catalog feed ids, which equal our product slugs.
-  // Checkout is one product per session, so the first valid id wins.
+  // Unknown ids are skipped; quantities are clamped to 1-10 (the API's limit).
   import { getItem } from '../data/catalog';
   import { startCheckout } from '../lib/checkout';
 
   const params = new URLSearchParams(window.location.search);
-  const ids = (params.get('products') ?? '')
+  const lines = (params.get('products') ?? '')
     .split(',')
-    .map((part) => part.split(':')[0].trim())
-    .filter(Boolean);
-  const slug = ids.find((id) => getItem(id));
+    .map((part) => {
+      const [id, qty] = part.split(':');
+      const quantity = Math.min(10, Math.max(1, Math.floor(Number(qty)) || 1));
+      return { slug: (id ?? '').trim(), quantity };
+    })
+    .filter((line) => line.slug && getItem(line.slug))
+    .slice(0, 10);
 
   const fail = () => {
     document.getElementById('handoff-status')?.setAttribute('hidden', '');
     document.getElementById('handoff-fallback')?.removeAttribute('hidden');
   };
 
-  if (!slug) {
+  if (lines.length === 0) {
     window.location.replace('/shop/');
   } else {
-    startCheckout(slug).then((res) => {
+    startCheckout(lines).then((res) => {
       if (!res.ok) fail();
     }, fail);
   }

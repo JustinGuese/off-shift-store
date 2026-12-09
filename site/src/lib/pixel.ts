@@ -29,6 +29,25 @@ export function productParams(item: CatalogItem) {
   };
 }
 
+export interface CartLine {
+  slug: string;
+  quantity: number;
+}
+
+/** Pixel params for a multi-line cart; one unit of one product matches `productParams`. */
+export function cartParams(lines: { item: CatalogItem; quantity: number }[]) {
+  if (lines.length === 1 && lines[0].quantity === 1) return productParams(lines[0].item);
+  return {
+    content_ids: lines.map((l) => l.item.slug),
+    contents: lines.map((l) => ({ id: l.item.slug, quantity: l.quantity })),
+    content_type: 'product',
+    content_name: lines.map((l) => l.item.name).join(', '),
+    value: Math.round(lines.reduce((sum, l) => sum + l.item.priceUsd * l.quantity, 0) * 100) / 100,
+    currency: 'USD',
+    num_items: lines.reduce((sum, l) => sum + l.quantity, 0),
+  };
+}
+
 export function track(event: string, params: object, eventID?: string): void {
   if (typeof window.fbq !== 'function') return;
   window.fbq('track', event, params, ...(eventID ? [{ eventID }] : []));
@@ -49,12 +68,9 @@ export function whenConsented(fn: () => void): void {
 }
 
 /** Kept across the redirect to Stripe, for the Purchase event on /thanks. */
-export function rememberPurchase(item: CatalogItem, eventId: string): void {
+export function rememberPurchase(params: object, eventId: string): void {
   try {
-    sessionStorage.setItem(
-      PENDING_PURCHASE_KEY,
-      JSON.stringify({ eventId, params: productParams(item) })
-    );
+    sessionStorage.setItem(PENDING_PURCHASE_KEY, JSON.stringify({ eventId, params }));
   } catch {
     // Storage blocked: the server-side Purchase still reports the sale.
   }
