@@ -7,6 +7,7 @@ import KitUpsell from '../../components/shop/KitUpsell.astro';
 import ResearchNote from '../../components/shop/ResearchNote.astro';
 import Reviews from '../../components/shop/Reviews.astro';
 import { catalog, bundleSavings, type CatalogItem } from '../../data/catalog';
+import { store } from '../../config/site';
 import { reviews, reviewSummary } from '../../data/reviews';
 import '../../styles/shop.css';
 
@@ -106,7 +107,7 @@ if (summary) {
           <BuyButton slug={item.slug} price={item.priceUsd} />
 
           <p class="product-shipping-note">
-            Free US standard shipping · 7–13 business days · 30-day return window
+            Free standard shipping · {store.shippingDays} · 30-day return window
           </p>
         </div>
 
@@ -165,8 +166,8 @@ if (summary) {
           <h2 class="product-section-heading">Shipping & returns</h2>
           <div class="shipping-block">
             <div class="shipping-detail-item">
-              <strong>Free US standard shipping</strong>
-              <span>Dispatched from our partner warehouse; delivered in 7–13 business days with tracking.</span>
+              <strong>Free standard shipping</strong>
+              <span>Dispatched from our partner warehouse; delivered in {store.shippingDays} with tracking.</span>
             </div>
             <div class="shipping-detail-item">
               <strong>30-day returns</strong>

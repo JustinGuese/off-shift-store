@@ -5,6 +5,7 @@
  * Savings are computed from the real single prices, never typed in.
  */
 import BuyButton from './BuyButton.astro';
+import { store } from '../../config/site';
 import { bundles, products, bundleSum, bundleSavings } from '../../data/catalog';
 
 interface Props {
@@ -106,7 +107,7 @@ const usd = (n: number) =>
     </table>
   </div>
 
-  <p class="night-off__ship">Free US shipping on every size · 7–13 business days · 30-day returns</p>
+  <p class="night-off__ship">Free shipping on every size · {store.shippingDays} · 30-day returns</p>
 
   <aside class="night-off__expense" aria-label="Paying with a work budget">
     <p class="night-off__expense-title">Got a wellness budget at work?</p>

@@ -5,7 +5,7 @@ import { store } from '../config/site';
 
 <LegalPage
   title="Shipping Policy"
-  description={`Details on our honest delivery timeline and free US shipping in ${store.shippingDays}.`}
+  description={`Details on our honest delivery timeline and free shipping in ${store.shippingDays}.`}
 >
   <p>
     At Off-Shift, we value calm, honest expectations. Here is how your items make their way to your home.
@@ -22,13 +22,16 @@ import { store } from '../config/site';
   <h2>Shipping Rates & Coverage</h2>
   <p>
     {store.freeShipping ? (
-      <>We are pleased to offer <strong>free standard shipping</strong> on all orders within the United States.</>
+      <>We are pleased to offer <strong>free standard shipping</strong> on all orders.</>
     ) : (
-      <>Standard shipping rates apply at checkout for all domestic destinations.</>
+      <>Standard shipping rates apply at checkout for all destinations.</>
     )}
   </p>
   <p>
-    Currently, Off-Shift fulfills and delivers orders exclusively within the United States. We do not support international shipments at this time.
+    We deliver to {store.shipsTo}.
+  </p>
+  <p>
+    {store.importFeesNote}
   </p>
 
   <h2>Tracking Your Package</h2>

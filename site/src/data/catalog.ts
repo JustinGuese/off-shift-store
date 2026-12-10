@@ -251,7 +251,7 @@ export const catalog: CatalogItem[] = [
     description: [
       'The small one. Two pieces for the two moments that matter most: right after work, and right before sleep.',
       'The EMS Pulse Neck Massager for fifteen warm minutes when the laptop closes. The Heated Blackout Eye Mask for the last fifteen minutes of the day.',
-      'Shipped together, free US shipping, 30-day returns.',
+      'Shipped together, free shipping, 30-day returns.',
     ],
     howToUse: [
       'Laptop shut: neck massager on, lowest setting, fifteen minutes.',
@@ -259,7 +259,7 @@ export const catalog: CatalogItem[] = [
     ],
     specs: [
       { label: 'Includes', value: 'EMS Pulse Neck Massager + Heated Blackout Eye Mask' },
-      { label: 'Shipping', value: 'Free US standard shipping (7–13 business days)' },
+      { label: 'Shipping', value: 'Free standard shipping (7–15 business days)' },
     ],
     inBox: [
       'EMS Pulse Neck Massager x1',
@@ -287,7 +287,7 @@ export const catalog: CatalogItem[] = [
     description: [
       'The middle one. Everything in Night Off S, plus the Eight-Claw Scalp Massager.',
       'Neck warmth after work, a five-minute head reset around nine, eye warmth at lights out. Three small moments that turn a weeknight into an evening off.',
-      'Shipped together, free US shipping, 30-day returns.',
+      'Shipped together, free shipping, 30-day returns.',
     ],
     howToUse: [
       'Laptop shut: neck massager, fifteen minutes.',
@@ -296,7 +296,7 @@ export const catalog: CatalogItem[] = [
     ],
     specs: [
       { label: 'Includes', value: 'Neck Massager + Scalp Massager + Heated Eye Mask' },
-      { label: 'Shipping', value: 'Free US standard shipping (7–13 business days)' },
+      { label: 'Shipping', value: 'Free standard shipping (7–15 business days)' },
     ],
     inBox: [
       'EMS Pulse Neck Massager x1',
@@ -326,7 +326,7 @@ export const catalog: CatalogItem[] = [
     description: [
       'The whole thing. All five Off-Shift pieces, including the LED Light Face Mask.',
       'A posture nudge during the workday, neck warmth when the laptop shuts, a scalp reset around nine, ten minutes of soft light, and warm darkness at lights out.',
-      'The biggest saving of the three. Shipped together, free US shipping, 30-day returns.',
+      'The biggest saving of the three. Shipped together, free shipping, 30-day returns.',
     ],
     howToUse: [
       'Workday: wear the posture reminder and let it nudge you to sit back.',
@@ -337,7 +337,7 @@ export const catalog: CatalogItem[] = [
     ],
     specs: [
       { label: 'Includes', value: 'All five Off-Shift pieces' },
-      { label: 'Shipping', value: 'Free US standard shipping (7–13 business days)' },
+      { label: 'Shipping', value: 'Free standard shipping (7–15 business days)' },
     ],
     inBox: [
       'Smart Posture Reminder x1',

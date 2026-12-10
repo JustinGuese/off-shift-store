@@ -11,7 +11,11 @@ export function apiUrl(path: string): string {
 }
 
 export const store = {
-  shippingDays: '7–13 business days',
+  shippingDays: '7–15 business days',
+  // Must match `shipping_countries` for offshift in the funnel API's sites.yaml.
+  shipsTo: 'the United States, Canada, the United Kingdom, Australia, Switzerland and the European Union',
+  importFeesNote:
+    'Orders delivered outside the United States may be charged import taxes, duties or handling fees by customs or the local carrier. These are not included in our prices and are paid by the recipient.',
   freeShipping: true,
   returnsDays: 30,
   supportEmail: 'info@off-shift.shop',
