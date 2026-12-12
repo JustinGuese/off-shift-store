@@ -1,6 +1,6 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
-import { store, site } from '../config/site';
+import { store, site, TIKTOK_PIXEL_ID } from '../config/site';
 ---
 
 <LegalPage
@@ -66,7 +66,7 @@ import { store, site } from '../config/site';
     Where GitHub, Cloudflare or Stripe process data in the USA, the transfer relies on the EU-US Data Privacy Framework or the European Commission's Standard Contractual Clauses.
   </p>
 
-  {(site.metaPixelId || site.ga4Id) && (
+  {(site.metaPixelId || site.ga4Id || TIKTOK_PIXEL_ID) && (
     <>
       <h2>5. Consent-Based Measurement &amp; Advertising</h2>
       <p>
@@ -78,6 +78,11 @@ import { store, site } from '../config/site';
             <strong>Meta Pixel:</strong> Only if you accept optional cookies, the Meta Pixel loads to measure ad performance and conversions and may set <code>_fbp</code> and <code>_fbc</code> cookies. It reports the products you view and buy. If you accepted and start a checkout or buy, our server also sends that event to Meta (Conversions API) with your IP address, browser user agent and the cookie identifiers; after a purchase it adds your email address, name, phone number, city, state, postal code and country in hashed form (SHA-256), plus the order value. Meta Platforms Ireland Ltd. may transfer this data to the USA under the EU-US Data Privacy Framework.
           </li>
         )}
+        {TIKTOK_PIXEL_ID && (
+          <li>
+            <strong>TikTok Pixel:</strong> Only if you accept optional cookies, the TikTok Pixel loads to measure ad performance and conversions and may set <code>_ttp</code> and related cookies. It reports the pages you visit, the products you view and buy, and your checkout starts, together with your IP address and browser information. Provider: TikTok Technology Limited, Ireland. TikTok may process this data outside the European Economic Area, relying on the European Commission's Standard Contractual Clauses.
+          </li>
+        )}
         {site.ga4Id && (
           <li>
             <strong>Google Analytics (GA4):</strong> Only if you accept optional cookies, Google Analytics loads with IP anonymization enabled and may set <code>_ga*</code> cookies to measure site usage.
@@ -87,7 +92,7 @@ import { store, site } from '../config/site';
     </>
   )}
 
-  <h2>{site.metaPixelId || site.ga4Id ? '6.' : '5.'} Legal Bases</h2>
+  <h2>{site.metaPixelId || site.ga4Id || TIKTOK_PIXEL_ID ? '6.' : '5.'} Legal Bases</h2>
   <ul>
     <li><strong>Art. 6(1)(b) GDPR (Contract):</strong> Processing checkout sessions, handling payments, and fulfilling and delivering your order.</li>
     <li><strong>Art. 6(1)(c) GDPR (Legal obligation):</strong> Retaining commercial and tax records as required by German law.</li>
@@ -95,12 +100,12 @@ import { store, site } from '../config/site';
     <li><strong>Art. 6(1)(a) GDPR (Consent):</strong> Storing and reading optional measurement or advertising cookies when configured and accepted by you.</li>
   </ul>
 
-  <h2>{site.metaPixelId || site.ga4Id ? '7.' : '6.'} Data Retention</h2>
+  <h2>{site.metaPixelId || site.ga4Id || TIKTOK_PIXEL_ID ? '7.' : '6.'} Data Retention</h2>
   <p>
     We keep order and accounting records for up to <strong>10 years</strong> in line with statutory German commercial and tax retention duties (<strong>§ 147 AO</strong> / <strong>§ 257 HGB</strong>). Technical and session records are kept only as long as necessary for operations, security, and legal obligations.
   </p>
 
-  <h2>{site.metaPixelId || site.ga4Id ? '8.' : '7.'} Your Rights &amp; Supervisory Authority</h2>
+  <h2>{site.metaPixelId || site.ga4Id || TIKTOK_PIXEL_ID ? '8.' : '7.'} Your Rights &amp; Supervisory Authority</h2>
   <p>Under the GDPR, you have the right to:</p>
   <ul>
     <li><strong>Access</strong> your personal data (Art. 15 GDPR)</li>

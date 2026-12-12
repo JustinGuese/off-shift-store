@@ -41,3 +41,6 @@ export const site = defineSiteConfig({
   ga4Id: import.meta.env.PUBLIC_GA4_ID || undefined,
   metaPixelId: import.meta.env.PUBLIC_META_PIXEL_ID || undefined,
 });
+
+// Not part of the astro-kit config: the TikTok pixel is loaded by lib/pixel.ts.
+export const TIKTOK_PIXEL_ID = import.meta.env.PUBLIC_TIKTOK_PIXEL_ID || undefined;
