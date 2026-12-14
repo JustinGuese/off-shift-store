@@ -337,6 +337,38 @@
   gap: var(--space-6);
 }
 
+/* Phones: title, price and Buy come before the gallery, so they show on the first screen. */
+@media (max-width: 899px) {
+  .product-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .product-details {
+    display: contents;
+  }
+
+  .product-details > * {
+    order: 2;
+    min-width: 0;
+  }
+
+  .product-details > .product-meta-badge,
+  .product-details > .product-title,
+  .product-details > .product-tagline,
+  .product-details > .product-purchase-box {
+    order: 0;
+  }
+
+  .product-hero > .gallery {
+    order: 1;
+  }
+
+  .shop-breadcrumb {
+    margin-bottom: var(--space-4);
+  }
+}
+
 .product-meta-badge {
   display: flex;
   align-items: center;
