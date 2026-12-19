@@ -4,56 +4,174 @@ import Base from '../layouts/Base.astro';
 
 <Base
   title="Checkout — Off-Shift"
-  description="Taking you to secure checkout."
+  description="Your order, ready for secure payment."
   noindex={true}
   phase="night"
 >
-  <section class="handoff" aria-live="polite">
-    <p id="handoff-status">Taking you to secure checkout…</p>
-    <p id="handoff-fallback" hidden>
-      We couldn't open checkout. <a href="/shop/">Browse the shop</a> and try again.
-    </p>
+  <!-- Meta Shops checkout URL. Meta's check needs the order (names, quantities,
+       total) on this page before the hand-off to Stripe. -->
+  <section class="checkout" aria-live="polite">
+    <h1>Your order</h1>
+    <p id="checkout-loading">Loading your order…</p>
+    <p id="checkout-coupon" hidden></p>
+    <div id="checkout-summary" hidden>
+      <ul id="checkout-lines"></ul>
+      <p class="row total"><span>Subtotal</span><span id="checkout-subtotal"></span></p>
+      <p class="note">Free standard shipping · 7–15 business days · 30-day returns</p>
+      <button type="button" id="checkout-pay">Continue to secure payment</button>
+      <p id="checkout-error" hidden></p>
+      <p class="note"><a href="/shop/">Keep shopping</a></p>
+    </div>
   </section>
+
+  <template id="checkout-line">
+    <li class="line">
+      <img alt="" width="64" height="64" />
+      <span class="line__name"></span>
+      <span class="line__qty"></span>
+      <span class="line__price"></span>
+    </li>
+  </template>
 </Base>
 
 <script>
-  // Meta Shops checkout URL: /checkout?products=<id>:<qty>,<id>:<qty>&coupon=<code>
-  // Product ids are the catalog feed ids, which equal our product slugs.
-  // Unknown ids are skipped; quantities are clamped to 1-10 (the API's limit).
-  import { getItem } from '../data/catalog';
+  import { parseCart, subtotalUsd } from '../lib/cart';
   import { startCheckout } from '../lib/checkout';
 
-  const params = new URLSearchParams(window.location.search);
-  const lines = (params.get('products') ?? '')
-    .split(',')
-    .map((part) => {
-      const [id, qty] = part.split(':');
-      const quantity = Math.min(10, Math.max(1, Math.floor(Number(qty)) || 1));
-      return { slug: (id ?? '').trim(), quantity };
-    })
-    .filter((line) => line.slug && getItem(line.slug))
-    .slice(0, 10);
+  const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const usd = (value: number) =>
+    new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
 
-  const fail = () => {
-    document.getElementById('handoff-status')?.setAttribute('hidden', '');
-    document.getElementById('handoff-fallback')?.removeAttribute('hidden');
-  };
+  const { lines, coupon } = parseCart(window.location.search);
 
   if (lines.length === 0) {
     window.location.replace('/shop/');
   } else {
-    startCheckout(lines).then((res) => {
-      if (!res.ok) fail();
-    }, fail);
+    const template = byId<HTMLTemplateElement>('checkout-line');
+    for (const { item, quantity } of lines) {
+      const row = template.content.cloneNode(true) as DocumentFragment;
+      row.querySelector('img')!.src = item.images[0];
+      row.querySelector('.line__name')!.textContent = item.name;
+      row.querySelector('.line__qty')!.textContent = `Qty ${quantity}`;
+      row.querySelector('.line__price')!.textContent = usd(item.priceUsd * quantity);
+      byId('checkout-lines').append(row);
+    }
+    byId('checkout-subtotal').textContent = usd(subtotalUsd(lines));
+    if (coupon) {
+      byId('checkout-coupon').textContent = `The code “${coupon}” isn’t valid. Your total is shown without it.`;
+      byId('checkout-coupon').hidden = false;
+    }
+    byId('checkout-loading').hidden = true;
+    byId('checkout-summary').hidden = false;
+
+    const button = byId<HTMLButtonElement>('checkout-pay');
+    const label = button.textContent;
+    const reset = () => {
+      button.disabled = false;
+      button.textContent = label;
+    };
+    const fail = (message: string) => {
+      reset();
+      byId('checkout-error').textContent = message;
+      byId('checkout-error').hidden = false;
+    };
+    // Coming back from Stripe restores the page with the button still disabled.
+    window.addEventListener('pageshow', reset);
+    button.addEventListener('click', () => {
+      button.disabled = true;
+      button.textContent = 'Preparing payment…';
+      byId('checkout-error').hidden = true;
+      startCheckout(lines.map((l) => ({ slug: l.item.slug, quantity: l.quantity }))).then(
+        (res) => {
+          if (!res.ok) fail(res.message);
+        },
+        () => fail('Checkout is temporarily unavailable. Please try again.')
+      );
+    });
   }
 </script>
 
 <style>
-  .handoff {
-    min-height: 50vh;
+  .checkout {
+    max-width: 28rem;
+    margin: 0 auto;
+    min-height: 60vh;
+    padding: var(--space-6);
+  }
+
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin-bottom: var(--space-4);
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  .line {
     display: grid;
-    place-items: center;
-    padding: 4rem 1.5rem;
+    grid-template-columns: 64px 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-3) 0;
+  }
+
+  img {
+    grid-row: 1 / 3;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  .line__qty {
+    grid-column: 2;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  .line__price {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  .total {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--ink-soft);
+  }
+
+  .note {
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+    margin-bottom: var(--space-4);
+    text-align: center;
+  }
+
+  button {
+    width: 100%;
+    padding: var(--space-3) var(--space-6);
+    margin-bottom: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-full);
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  #checkout-error,
+  #checkout-coupon {
+    color: var(--accent);
+    font-size: var(--text-sm);
     text-align: center;
   }
 </style>
